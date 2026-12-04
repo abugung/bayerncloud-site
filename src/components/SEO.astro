@@ -19,6 +19,8 @@ const {
 } = Astro.props;
 
 const fullUrl = canonical || Astro.url.href;
+// Astro.site = VITE_APP_BASE_URL (public domain); the request origin is the internal proxy port behind nginx.
+const siteOrigin = Astro.site?.origin ?? Astro.url.origin;
 const siteTitle = "BayernCloud Tourismus";
 const fullTitle = `${title} | ${siteTitle}`;
 ---
@@ -37,7 +39,7 @@ const fullTitle = `${title} | ${siteTitle}`;
 <!-- Open Graph / Social Meta Tags -->
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
-<meta property="og:image" content={new URL(ogImage, Astro.url.origin).href} />
+<meta property="og:image" content={new URL(ogImage, siteOrigin).href} />
 <meta property="og:image:alt" content={title} />
 <meta property="og:url" content={fullUrl} />
 <meta property="og:type" content={ogType} />
@@ -47,7 +49,7 @@ const fullTitle = `${title} | ${siteTitle}`;
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
-<meta name="twitter:image" content={new URL(ogImage, Astro.url.origin).href} />
+<meta name="twitter:image" content={new URL(ogImage, siteOrigin).href} />
 
 <!-- Favicon -->
 <link rel="icon" type="image/png" href="/favicon.png" />

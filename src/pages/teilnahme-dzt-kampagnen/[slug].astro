@@ -17,19 +17,21 @@ const { entry } = Astro.props;
 const { data } = entry;
 const { Content } = await render(entry);
 
+const siteOrigin = Astro.site?.origin ?? Astro.url.origin;
+
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "NewsArticle",
   "headline": data.title,
   "description": data.description,
-  ...(data.image && { "image": new URL(data.image, Astro.url.origin).href }),
+  ...(data.image && { "image": new URL(data.image, siteOrigin).href }),
   "datePublished": new Date().toISOString(),
   "publisher": {
     "@type": "Organization",
     "name": "BayernCloud Tourismus",
     "logo": {
       "@type": "ImageObject",
-      "url": new URL("/bayern-cloud-logo/logo.png", Astro.url.origin).href
+      "url": new URL("/bayern-cloud-logo/logo.png", siteOrigin).href
     }
   }
 };
