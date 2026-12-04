@@ -1,0 +1,446 @@
+# Pages CMS configuration (https://pagescms.org/docs/configuration/)
+#
+# Editable content:
+# - Markdown/MDX collections in src/content/ (Anleitungen, API-Beispiele, DZT-Kampagnen)
+# - Page texts as JSON in src/content/data/ (imported by the thin wrappers in src/data/*.ts)
+#
+# Files with a regular structure get a form. Files with mixed or optional structures
+# (e.g. lists that hold both plain text and link objects) open in a JSON source editor,
+# so saving can never drop keys the form does not know about.
+
+media:
+  input: public
+  output: /
+
+settings:
+  content:
+    merge: true # keep keys that are not described by the fields below
+
+components:
+  contact:
+    type: object
+    label: Kontakt
+    fields:
+      - { name: heading, label: Überschrift, type: string }
+      - { name: organization, label: Organisation, type: string }
+      - { name: address, label: Straße, type: string }
+      - { name: zipCity, label: PLZ und Ort, type: string }
+      - { name: phone, label: Telefon, type: string }
+      - { name: email, label: E-Mail, type: string }
+  newsletter:
+    type: object
+    label: Newsletter
+    fields:
+      - { name: heading, label: Überschrift, type: string }
+      - { name: description, label: Beschreibung, type: text }
+      - { name: link, label: Link, type: string }
+  resources:
+    type: object
+    label: Ressourcen
+    fields:
+      - { name: heading, label: Überschrift, type: string }
+      - name: items
+        label: Links
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Titel, type: string }
+          - { name: url, label: URL, type: string }
+  network:
+    type: object
+    label: Netzwerk
+    fields:
+      - { name: heading, label: Überschrift, type: string }
+      - { name: description, label: Beschreibung, type: text }
+      - { name: link, label: Link, type: string }
+  privacyNotice:
+    type: object
+    label: Datenschutzhinweis
+    fields:
+      - { name: title, label: Titel, type: string }
+      - { name: content, label: Text, type: text }
+      - { name: textProposal, label: Textvorschlag, type: text }
+      - { name: privacyLink, label: Link zur Datenschutzerklärung, type: string }
+  improvement:
+    type: object
+    label: Kontinuierliche Verbesserung
+    fields:
+      - { name: title, label: Titel, type: string }
+      - { name: content, label: Text, type: text }
+  # Shared structure of the Entdecker-, Karten- and Veranstaltungswidget pages.
+  # The dataset-selection section (texts with GIFs) is assembled in src/data/*widget.ts.
+  widgetOverview:
+    type: object
+    label: Übersicht
+    fields:
+      - { name: title, label: Titel, type: string }
+      - { name: subtitle, label: Untertitel, type: string }
+      - { name: description, label: Beschreibung, type: text }
+  widgetUseCases:
+    type: object
+    label: Anwendungsfälle
+    list: true
+    fields:
+      - { name: icon, label: Icon, type: string }
+      - { name: title, label: Titel, type: string }
+      - { name: description, label: Beschreibung, type: text }
+  widgetConfiguration:
+    type: object
+    label: Konfiguration
+    fields:
+      - name: endpoint
+        label: Endpunkt
+        type: object
+        fields:
+          - { name: title, label: Titel, type: string }
+          - { name: description, label: Beschreibung, type: text }
+          - { name: requirement, label: Voraussetzung, type: text }
+          - { name: contact, label: Kontakthinweis, type: text }
+      - name: widget
+        label: Widget-Optionen
+        type: object
+        fields:
+          - { name: title, label: Titel, type: string }
+          - name: tabs
+            label: Tabs
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: "{fields.name}" }
+            fields:
+              - { name: name, label: Tab-Name, type: string }
+              - name: configItems
+                label: Optionen
+                type: object
+                list:
+                  collapsible: { collapsed: true, summary: "{fields.title}" }
+                fields:
+                  - { name: title, label: Titel, type: string }
+                  - { name: description, label: Beschreibung, type: text }
+  widgetIntegration:
+    type: object
+    label: Einbindung
+    fields:
+      - { name: title, label: Titel, type: string }
+      - name: steps
+        label: Schritte
+        type: object
+        list: true
+        fields:
+          - { name: number, label: Nummer, type: number }
+          - { name: title, label: Titel, type: string }
+          - { name: description, label: Beschreibung, type: text }
+  faqId:
+    label: ID
+    type: string
+    description: Eindeutige ID (z. B. item-7). Wird für Links auf diese Frage verwendet, bitte bestehende IDs nicht ändern.
+    required: true
+  faqQuestion:
+    label: Frage
+    type: string
+    required: true
+  faqAnswer:
+    label: Antwort (Absätze)
+    type: text
+    list: true
+    description: Ein Eintrag pro Absatz. Markdown-Links wie [Text](https://…) sind erlaubt; ein Bild wird als (/faq/bild.png) eingetragen.
+
+content:
+  # ---------------------------------------------------------------- Markdown
+  - name: anleitungen
+    label: Anleitungen
+    type: collection
+    path: src/content/anleitungen
+    filename: "{primary}.md"
+    view:
+      fields: [title, order]
+      primary: title
+      sort: [order, title]
+      default: { sort: order, order: asc }
+    fields:
+      - { name: title, label: Titel, type: string, required: true }
+      - { name: description, label: Beschreibung, type: text, required: true }
+      - { name: order, label: Reihenfolge, type: number }
+      - { name: body, label: Inhalt, type: code, options: { format: markdown } }
+
+  - name: api-examples
+    label: API-Beispiele
+    type: collection
+    path: src/content/api-examples
+    filename: "{primary}.md"
+    exclude:
+      # Dot files are hidden drafts (not picked up by the site)
+      - .facettierte-abfrage.md
+      - .parkauslastungen.md
+      - .skigebiete-mit-snowpark.md
+    view:
+      fields: [title, method, order]
+      primary: title
+      sort: [order, title]
+      default: { sort: order, order: asc }
+    fields:
+      - { name: title, label: Titel, type: string, required: true }
+      - { name: description, label: Beschreibung, type: text, required: true }
+      - name: endpoint
+        label: Endpunkt
+        type: string
+        required: true
+        description: "Platzhalter {BASE_URL} und {BASE_API_URL} werden beim Rendern ersetzt."
+      - name: method
+        label: HTTP-Methode
+        type: select
+        default: GET
+        options: { values: [GET, POST, PUT, DELETE] }
+      - { name: order, label: Reihenfolge, type: number }
+      - { name: body, label: Inhalt, type: code, options: { format: markdown } }
+
+  - name: kampagnen
+    label: DZT-Kampagnen
+    type: collection
+    path: src/content/teilnahme-dzt-kampagnen
+    filename: "{primary}.mdx"
+    view:
+      fields: [title, order]
+      primary: title
+      sort: [order, title]
+      default: { sort: order, order: asc }
+    fields:
+      - { name: title, label: Titel, type: string, required: true }
+      - { name: description, label: Beschreibung, type: text, required: true }
+      - name: image
+        label: Social-Media-Bild (Pfad)
+        type: string
+        description: Pfad des Bildes für Vorschauen in sozialen Medien, z. B. /images/bild.webp
+      - { name: order, label: Reihenfolge, type: number }
+      - name: body
+        label: Inhalt (MDX)
+        type: code
+        options: { format: mdx }
+        description: MDX mit eingebundenen Komponenten. Import-Zeilen und <Komponenten> bitte unverändert lassen.
+
+  # ---------------------------------------------------------------- Seiten (Formulare)
+  - name: startseite
+    label: Startseite
+    type: file
+    path: src/content/data/startpage-data.json
+    fields:
+      - name: intro
+        label: Einleitung
+        type: object
+        fields:
+          - { name: title, label: Titel, type: string }
+          - { name: subtitle, label: Untertitel, type: string }
+          - { name: paragraphs, label: Absätze, type: text, list: true }
+
+  - name: footer
+    label: Footer (alle Seiten)
+    type: file
+    path: src/content/data/footer-content.json
+    fields:
+      - { name: contact, component: contact }
+      - { name: newsletter, component: newsletter }
+      - { name: resources, component: resources }
+      - { name: network, component: network }
+
+  - name: anleitungen-seite
+    label: Anleitungen (Übersichtsseite)
+    type: file
+    path: src/content/data/anleitungen-page.json
+    fields:
+      - { name: title, label: Titel, type: string }
+      - { name: tagline, label: Tagline, type: string }
+      - { name: intro, label: Einleitung, type: text }
+      - { name: contact, component: contact }
+      - { name: newsletter, component: newsletter }
+      - { name: resources, component: resources }
+      - { name: network, component: network }
+
+  - name: datenqualitaetskriterien
+    label: Datenqualitätskriterien
+    type: file
+    path: src/content/data/datenqualitaetskriterien-page.json
+    fields:
+      - { name: title, label: Titel, type: string }
+      - { name: description, label: Meta-Beschreibung, type: text }
+      - { name: intro, label: Einleitung, type: text }
+
+  - name: kategoriebaum
+    label: Kategoriebaum
+    type: file
+    path: src/content/data/kategoriebaum-page.json
+    fields:
+      - { name: title, label: Titel, type: string }
+      - { name: description, label: Meta-Beschreibung, type: text }
+      - { name: intro, label: Einleitung, type: text }
+      - { name: subtitle, label: Untertitel, type: string }
+      - { name: note, label: Hinweis, type: text }
+
+  - name: datenstandards
+    label: Datenstandards
+    type: file
+    path: src/content/data/datenstandards-page.json
+    fields:
+      - { name: title, label: Titel, type: string }
+      - { name: description, label: Meta-Beschreibung, type: text }
+      - { name: intro, label: Einleitung, type: text }
+      - name: sections
+        label: Abschnitte
+        type: object
+        list: true
+        fields:
+          - { name: heading, label: Überschrift, type: string }
+          - { name: content, label: Text, type: text }
+      - name: specInfo
+        label: Spezifikation
+        type: object
+        fields:
+          - { name: title, label: Titel, type: string }
+          - { name: description, label: Beschreibung, type: text }
+
+  # ---------------------------------------------------------------- Widgets
+  - name: entdeckerwidget
+    label: Entdecker-Widget
+    type: file
+    path: src/content/data/entdeckerwidget.json
+    fields:
+      - { name: overview, component: widgetOverview }
+      - { name: useCases, component: widgetUseCases }
+      - { name: configuration, component: widgetConfiguration }
+      - { name: integration, component: widgetIntegration }
+      - { name: privacyNotice, component: privacyNotice }
+      - { name: improvement, component: improvement }
+
+  - name: kartenwidget
+    label: Karten-Widget
+    type: file
+    path: src/content/data/kartenwidget.json
+    fields:
+      - { name: overview, component: widgetOverview }
+      - { name: useCases, component: widgetUseCases }
+      - { name: configuration, component: widgetConfiguration }
+      - { name: integration, component: widgetIntegration }
+      - { name: privacyNotice, component: privacyNotice }
+      - { name: improvement, component: improvement }
+
+  - name: veranstaltungswidget
+    label: Veranstaltungswidget
+    type: file
+    path: src/content/data/veranstaltungswidget.json
+    fields:
+      - { name: overview, component: widgetOverview }
+      - { name: useCases, component: widgetUseCases }
+      - { name: configuration, component: widgetConfiguration }
+      - { name: integration, component: widgetIntegration }
+      - { name: privacyNotice, component: privacyNotice }
+      - { name: improvement, component: improvement }
+
+  - name: wintersportwidget
+    label: Wintersport-Widget
+    type: file
+    path: src/content/data/wintersportwidget.json
+    fields:
+      - name: overview
+        label: Übersicht
+        type: object
+        fields:
+          - { name: title, label: Titel, type: string }
+          - { name: subtitle, label: Untertitel, type: string }
+          - { name: description, label: Beschreibung, type: text }
+      - name: widgetTypes
+        label: Widget-Typen
+        type: object
+        list: true
+        fields:
+          - { name: icon, label: Icon, type: string }
+          - { name: title, label: Titel, type: string }
+          - { name: description, label: Beschreibung, type: text }
+          - { name: link, label: Link, type: string }
+          - { name: linkText, label: Linktext, type: string }
+      - name: features
+        label: Funktionen
+        type: object
+        list: true
+        fields:
+          - { name: icon, label: Icon, type: string }
+          - { name: title, label: Titel, type: string }
+          - { name: description, label: Beschreibung, type: text }
+      - name: dataPlatforms
+        label: Datenplattformen
+        type: object
+        fields:
+          - { name: title, label: Titel, type: string }
+          - { name: description, label: Beschreibung, type: text }
+          - name: platforms
+            label: Plattformen
+            type: object
+            list: true
+            fields:
+              - { name: name, label: Name, type: string }
+              - { name: url, label: URL, type: string }
+      - name: integration
+        label: Einbindung
+        type: object
+        fields:
+          - { name: title, label: Titel, type: string }
+          - { name: description, label: Beschreibung, type: text }
+          - { name: linkText, label: Linktext, type: string }
+          - { name: linkUrl, label: Link, type: string }
+      - { name: privacyNotice, component: privacyNotice }
+      - { name: improvement, component: improvement }
+
+  # ---------------------------------------------------------------- FAQ
+  - name: faq-allgemein
+    label: "FAQ: Allgemein"
+    type: file
+    path: src/content/data/faq/allgemein.json
+    list: true
+    fields:
+      - { name: id, component: faqId }
+      - { name: question, component: faqQuestion }
+      - { name: answer, component: faqAnswer }
+  - name: faq-datenmanagement
+    label: "FAQ: Datenmanagement"
+    type: file
+    path: src/content/data/faq/datenmanagement.json
+    list: true
+    fields:
+      - { name: id, component: faqId }
+      - { name: question, component: faqQuestion }
+      - { name: answer, component: faqAnswer }
+  - name: faq-datenlizenzvertrag
+    label: "FAQ: Datenlizenzvertrag"
+    type: file
+    path: src/content/data/faq/datenlizenzvertrag.json
+    list: true
+    fields:
+      - { name: id, component: faqId }
+      - { name: question, component: faqQuestion }
+      - { name: answer, component: faqAnswer }
+  - name: faq-rechtliches
+    label: "FAQ: Rechtliches"
+    type: file
+    path: src/content/data/faq/rechtliches.json
+    list: true
+    fields:
+      - { name: id, component: faqId }
+      - { name: question, component: faqQuestion }
+      - { name: answer, component: faqAnswer }
+  - name: faq-technisches
+    label: "FAQ: Technisches"
+    type: file
+    path: src/content/data/faq/technisches.json
+    list: true
+    fields:
+      - { name: id, component: faqId }
+      - { name: question, component: faqQuestion }
+      - { name: answer, component: faqAnswer }
+
+  # ---------------------------------------------------------------- Seiten (JSON-Editor)
+  # Mixed structures: edited as JSON source. Keep the JSON valid (quotes, commas).
+  - { name: json-anbindung-systeme, label: "JSON: Anbindung von Systemen", type: file, path: src/content/data/anbindung-systeme-page.json }
+  - { name: json-datensatz, label: "JSON: Datensatz", type: file, path: src/content/data/datensatz-page.json }
+  - { name: json-datenqualitaet, label: "JSON: Datenqualität für BCT", type: file, path: src/content/data/datenqualitaet-page.json }
+  - { name: json-datenpflege-strategie, label: "JSON: Datenpflegestrategie", type: file, path: src/content/data/datenpflege-strategie-page.json }
+  - { name: json-datenpflege-accordion, label: "JSON: Datenpflegestrategie (Akkordeon)", type: file, path: src/content/data/datenpflege-strategie-accordion.json }
+  - { name: json-beschreibungstexte, label: "JSON: KI-Beschreibungstexte", type: file, path: src/content/data/ki-beschreibungstexte-page.json }
+  - { name: json-open-data-bildmaterial, label: "JSON: Open-Data-Bildmaterial", type: file, path: src/content/data/open-data-bildmaterial-page.json }
+  - { name: json-widgets, label: "JSON: Widgets (Übersicht)", type: file, path: src/content/data/widgets-page.json }

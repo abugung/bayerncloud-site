@@ -36,6 +36,15 @@ There's nothing special about `src/components/`, but that's where we like to put
 
 Any static assets, like images, can be placed in the `public/` directory.
 
+## ✏️ Inhalte bearbeiten (Pages CMS)
+
+Inhalte lassen sich ohne Code über [Pages CMS](https://app.pagescms.org) bearbeiten. Die Konfiguration liegt in `.pages.yml`; jedes Speichern ist ein Commit.
+
+- Markdown/MDX: `src/content/anleitungen`, `src/content/api-examples`, `src/content/teilnahme-dzt-kampagnen`
+- Seitentexte als JSON: `src/content/data/` (FAQ, Footer, Startseite, Widgets, Datenseiten). Die Dateien in `src/data/*.ts` importieren diese JSON-Dateien nur noch.
+- Dateien mit gemischter Struktur öffnen im JSON-Editor, alle anderen als Formular.
+- Medien: `public/` (Pfade ab `/`).
+
 ## 🧞 Commands
 
 All commands are run from the root of the project, from a terminal:
