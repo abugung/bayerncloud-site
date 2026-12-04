@@ -1,0 +1,12 @@
+---
+interface Props {
+  email?: string;
+  text?: string;
+}
+
+const { email = "bayerncloud@bayern.info", text = "bayerncloud@bayern.info" } = Astro.props;
+---
+
+<a href={`mailto:${email}`} class="text-primary hover:underline">
+  {text}
+</a>

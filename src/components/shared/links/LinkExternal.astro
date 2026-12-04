@@ -1,0 +1,15 @@
+---
+import { ExternalLink } from 'lucide-react';
+
+interface Props {
+  link: string;
+  text: string;
+}
+
+const { link, text } = Astro.props;
+---
+
+<a href={link} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-primary hover:text-primary/80 hover:underline transition-colors">
+  {text}
+  <ExternalLink className="size-4 inline" />
+</a>

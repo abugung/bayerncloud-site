@@ -1,0 +1,82 @@
+---
+import Grid from '@/components/shared/layout/Grid.astro';
+
+const colors = [
+  {
+    name: 'bayern-royalblau',
+    hex: '#001f47',
+    rgb: 'rgb(0, 31, 71)'
+  },
+  {
+    name: 'bayern-himmelblau',
+    hex: '#008ecf',
+    rgb: 'rgb(0, 142, 207)'
+  },
+  {
+    name: 'bayern-lichtblau',
+    hex: '#21b5ea',
+    rgb: 'rgb(33, 181, 234)'
+  },
+  {
+    name: 'bayern-accent-dunkelrot',
+    hex: '#9e092f',
+    rgb: 'rgb(158, 9, 47)'
+  },
+  {
+    name: 'bayern-accent-hellrot',
+    hex: '#e4003a',
+    rgb: 'rgb(228, 0, 58)'
+  },
+  {
+    name: 'bayern-accent-gelb',
+    hex: '#ffce44',
+    rgb: 'rgb(255, 206, 68)'
+  },
+  {
+    name: 'bayern-accent-hellgruen',
+    hex: '#a0c96d',
+    rgb: 'rgb(160, 201, 109)'
+  },
+  {
+    name: 'bayern-accent-dunkelgruen',
+    hex: '#007a62',
+    rgb: 'rgb(0, 122, 98)'
+  },
+  {
+    name: 'bayern-accent-eisenblau',
+    hex: '#d3ddf2',
+    rgb: 'rgb(211, 221, 242)'
+  },
+  {
+    name: 'bayern-accent-steingrau',
+    hex: '#708197',
+    rgb: 'rgb(112, 129, 151)'
+  },
+  {
+    name: 'bayern-accent-nuss-hell',
+    hex: '#aea693',
+    rgb: 'rgb(174, 166, 147)'
+  },
+  {
+    name: 'bayern-accent-nuss-dunkel',
+    hex: '#7f6f5a',
+    rgb: 'rgb(127, 111, 90)'
+  }
+];
+
+export const prerender = true;
+---
+
+{
+  colors.map((c) => {
+    return (
+      <div class='inline-flex flex-col items-center gap-1 md:gap-4 lg:flex-row'>
+        <div class={`border h-8 w-8 border border-gray-400`} style={`background-color: ${c.hex}`} />
+        <div class={`text-sm`}>{c.hex}</div>
+        <div class={`text-sm`}>{c.rgb}</div>
+        <div class={`hidden text-sm lg:block`}>{c.name}</div>
+      </div>
+    );
+  })
+}
+

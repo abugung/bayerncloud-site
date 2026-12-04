@@ -1,0 +1,257 @@
+{
+  "timestamp": "2026-02-25T18:03:48.994Z",
+  "summary": {
+    "total": 17,
+    "active": 12,
+    "broken": 4,
+    "timeout": 0,
+    "error": 1,
+    "skipped": 0
+  },
+  "results": [
+    {
+      "id": "schema-org",
+      "url": "https://schema.org",
+      "category": "Standards",
+      "status": "active",
+      "statusCode": 200,
+      "usedIn": [
+        {
+          "page": "FAQ Technisches",
+          "faqQuestionId": "item-2"
+        }
+      ]
+    },
+    {
+      "id": "odta-alliance",
+      "url": "https://www.opendatatourism.org/",
+      "category": "Standards",
+      "status": "error",
+      "usedIn": [
+        {
+          "page": "FAQ Technisches",
+          "faqQuestionId": "item-3"
+        }
+      ]
+    },
+    {
+      "id": "bct-system-providers",
+      "url": "https://tourismus.bayern/artikel/anbindung-systeme-bct/",
+      "category": "BayernCloud Tourismus",
+      "status": "broken",
+      "statusCode": 404,
+      "usedIn": [
+        {
+          "page": "FAQ Technisches",
+          "faqQuestionId": "item-4"
+        },
+        {
+          "page": "FAQ Datenmanagement",
+          "faqQuestionId": "item-5"
+        }
+      ]
+    },
+    {
+      "id": "bct-data-providers",
+      "url": "https://tourismus.bayern/artikel/datenlieferanten/",
+      "category": "BayernCloud Tourismus",
+      "status": "active",
+      "statusCode": 200,
+      "usedIn": [
+        {
+          "page": "FAQ Allgemein",
+          "faqQuestionId": "item-2"
+        }
+      ]
+    },
+    {
+      "id": "bct-api-schema",
+      "url": "https://tourismus.bayern/artikel/api-schema-bct/",
+      "category": "BayernCloud Tourismus",
+      "status": "broken",
+      "statusCode": 404,
+      "usedIn": [
+        {
+          "page": "FAQ Technisches",
+          "faqQuestionId": "item-7"
+        },
+        {
+          "page": "FAQ Technisches",
+          "faqQuestionId": "item-8"
+        }
+      ]
+    },
+    {
+      "id": "bct-guide-pdf",
+      "url": "https://tourismus.bayern/wp-content/uploads/2023/07/Leitfaden_BCT_final_Doppelseiten.pdf",
+      "category": "BayernCloud Tourismus",
+      "status": "active",
+      "statusCode": 200,
+      "usedIn": [
+        {
+          "page": "FAQ Datenmanagement",
+          "faqQuestionId": "item-3"
+        },
+        {
+          "page": "FAQ Datenmanagement",
+          "faqQuestionId": "item-8"
+        },
+        {
+          "page": "FAQ Datenmanagement",
+          "faqQuestionId": "item-10"
+        },
+        {
+          "page": "FAQ Datenmanagement",
+          "faqQuestionId": "item-12"
+        },
+        {
+          "page": "FAQ Rechtliches",
+          "faqQuestionId": "item-3"
+        }
+      ]
+    },
+    {
+      "id": "bct-open-data-overview",
+      "url": "https://tourismus.bayern/artikel/open-data-ueberblick",
+      "category": "BayernCloud Tourismus",
+      "status": "active",
+      "statusCode": 200,
+      "usedIn": [
+        {
+          "page": "FAQ Rechtliches",
+          "faqQuestionId": "item-7"
+        }
+      ]
+    },
+    {
+      "id": "bct-open-data-image-rights",
+      "url": "https://tourismus.bayern/artikel/open-data-und-bildrechte-im-tourismus",
+      "category": "BayernCloud Tourismus",
+      "status": "active",
+      "statusCode": 200,
+      "usedIn": [
+        {
+          "page": "FAQ Rechtliches",
+          "faqQuestionId": "item-7"
+        }
+      ]
+    },
+    {
+      "id": "course-data-management",
+      "url": "https://tourismuswissen.bayern/mod/scorm/view.php?id=25",
+      "category": "Learning Courses",
+      "status": "broken",
+      "statusCode": 404,
+      "usedIn": [
+        {
+          "page": "FAQ Datenmanagement",
+          "faqQuestionId": "item-10"
+        }
+      ]
+    },
+    {
+      "id": "course-data-quality",
+      "url": "https://tourismuswissen.bayern/mod/scorm/view.php?id=40",
+      "category": "Learning Courses",
+      "status": "broken",
+      "statusCode": 404,
+      "usedIn": [
+        {
+          "page": "FAQ Datenmanagement",
+          "faqQuestionId": "item-12"
+        }
+      ]
+    },
+    {
+      "id": "course-open-data-image-rights",
+      "url": "https://tourismuswissen.bayern/mod/scorm/view.php?id=41",
+      "category": "Learning Courses",
+      "status": "active",
+      "statusCode": 200,
+      "usedIn": [
+        {
+          "page": "FAQ Rechtliches",
+          "faqQuestionId": "item-7"
+        }
+      ]
+    },
+    {
+      "id": "destination-one-integration",
+      "url": "https://help.destination.one/portal/de/kb/articles/datenbereitstellung-aus-destination-data-an-die-bayern-cloud-tourismus",
+      "category": "External Systems",
+      "status": "active",
+      "statusCode": 200,
+      "usedIn": [
+        {
+          "page": "FAQ Rechtliches",
+          "faqQuestionId": "item-11"
+        }
+      ]
+    },
+    {
+      "id": "open-data-germany",
+      "url": "https://open-data-germany.org/die-rechtlichen-auswirkungen-von-open-data",
+      "category": "Legal Resources",
+      "status": "active",
+      "statusCode": 200,
+      "usedIn": [
+        {
+          "page": "FAQ Rechtliches",
+          "faqQuestionId": "item-4"
+        }
+      ]
+    },
+    {
+      "id": "dsgvo-article-6",
+      "url": "https://dsgvo-gesetz.de/art-6-dsgvo/",
+      "category": "Legal Resources",
+      "status": "active",
+      "statusCode": 200,
+      "usedIn": [
+        {
+          "page": "FAQ Rechtliches",
+          "faqQuestionId": "item-12"
+        }
+      ]
+    },
+    {
+      "id": "creative-commons-net",
+      "url": "https://www.creativecommons.net",
+      "category": "Legal Resources",
+      "status": "active",
+      "statusCode": 200,
+      "usedIn": [
+        {
+          "page": "FAQ Rechtliches",
+          "faqQuestionId": "item-22"
+        }
+      ]
+    },
+    {
+      "id": "baytm-image-database",
+      "url": "https://bilder.bayern/portals/bildarchiv/#page/open-data-bilder",
+      "category": "Image Resources",
+      "status": "active",
+      "statusCode": 200,
+      "usedIn": [
+        {
+          "page": "FAQ Rechtliches",
+          "faqQuestionId": "item-16"
+        }
+      ]
+    },
+    {
+      "id": "allgaeu-image-database",
+      "url": "https://b2b.allgaeu.de/marke/markenkommunikation/bilddatenbank",
+      "category": "Image Resources",
+      "status": "active",
+      "statusCode": 200,
+      "usedIn": [
+        {
+          "page": "FAQ Rechtliches",
+          "faqQuestionId": "item-16"
+        }
+      ]
+    }
+  ]
+}

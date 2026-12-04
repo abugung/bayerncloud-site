@@ -1,0 +1,381 @@
+---
+import RootLayout from '@/layouts/RootLayout.astro';
+import PageFooter from '@/components/shared/layout/PageFooter.astro';
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Datenschutz",
+  "description": "Datenschutzerklärung der BayernCloud Tourismus",
+  "url": `${Astro.url.origin}/datenschutz`,
+  "publisher": {
+    "@type": "Organization",
+    "name": "BayernCloud Tourismus"
+  }
+};
+---
+
+<RootLayout 
+  title="Datenschutz" 
+  description="Erfahren Sie, wie wir Ihre Daten schützen und welche Rechte Sie haben. Unsere Datenschutzerklärung informiert Sie umfassend über die Verarbeitung Ihrer personenbezogenen Daten in der BayernCloud."
+  canonical={`${Astro.url.origin}/datenschutz`}
+  structuredData={structuredData}
+>
+  <div>
+    <h1 class="text-4xl font-bold mb-8">Datenschutz</h1>
+    <p class="text-lg text-muted-foreground mb-0">
+      Im Folgenden erklären wir Ihnen, wie wir mit Ihren persönlichen Daten in der BayernCloud umgehen.
+    </p>
+    <p class="text-lg text-muted-foreground mb-12">
+      Hiervon erfasst sind bayerncloud.digital und data.bayerncloud.digital.
+    </p>
+
+    <div class="prose prose-invert max-w-none space-y-8">
+      <!-- § 1 -->
+      <section>
+        <h2 class="text-2xl font-bold mb-4">§ 1 Angaben zum Verantwortlichen</h2>
+        <p>Verantwortlicher im Sinne der Datenschutzgesetze, insbesondere der EU-Datenschutzgrundverordnung (DSGVO), ist:</p>
+        <h3 class="text-xl font-semibold mb-3 mt-4">BAYERN TOURISMUS Marketing GmbH</h3>
+        <p class="mb-6">
+          Arabellastraße 17<br />
+          81925 München<br />
+          <br />
+          Telefon: <a href="tel:+498921239700" class="text-bayern-himmelblau hover:underline">+49 (0) 89 212397-0</a><br />
+          Telefax: +49 (0) 89 212397-99<br />
+          E-Mail: <a href="mailto:tourismus@bayern.info" class="text-bayern-himmelblau hover:underline">tourismus@bayern.info</a>
+        </p>
+      </section>
+
+      <!-- § 2 -->
+      <section>
+        <h2 class="text-2xl font-bold mb-4">§ 2 Angaben zum Datenschutzbeauftragten (DSB)</h2>
+        <p>Als Datenschutzbeauftragten haben wir bestellt:</p>
+        <h3 class="text-xl font-semibold mb-3 mt-4">colenio Compliance Security GmbH &amp; Co. KG</h3>
+        <p>
+          Fenchelweg 6<br />
+          56587 Oberhonnefeld<br />
+          <br />
+          E-Mail: <a href="mailto:dsb@colenio.de" class="text-bayern-himmelblau hover:underline">dsb@colenio.de</a>
+        </p>
+      </section>
+
+      <!-- § 3 -->
+      <section>
+        <h2 class="text-2xl font-bold mb-4">§ 3 Ihre Betroffenenrechte</h2>
+        <p>Unter den angegebenen Kontaktdaten können Sie jederzeit folgende Rechte ausüben:</p>
+        <ul class="list-disc list-inside space-y-2 my-4">
+          <li>Auskunft über Ihre bei uns gespeicherten Daten und deren Verarbeitung (Art. 15 DSGVO)</li>
+          <li>Berichtigung unrichtiger personenbezogener Daten (Art. 16 DSGVO)</li>
+          <li>Löschung Ihrer bei uns gespeicherten Daten (Art. 17 DSGVO)</li>
+          <li>Einschränkung der Datenverarbeitung, sofern wir Ihre Daten aufgrund gesetzlicher Pflichten noch nicht löschen dürfen (Art. 18 DSGVO)</li>
+          <li>Widerspruch gegen die Verarbeitung Ihrer Daten bei uns (Art. 21 DSGVO) und Datenübertragbarkeit, sofern Sie in die Datenverarbeitung eingewilligt haben oder einen Vertrag mit uns abgeschlossen haben (Art. 20 DSGVO)</li>
+        </ul>
+        <p>
+          Sofern Sie uns eine Einwilligung erteilt haben, können Sie diese jederzeit mit Wirkung für die Zukunft widerrufen. Sie können sich jederzeit mit einer Beschwerde an eine Aufsichtsbehörde wenden, z. B. an die zuständige Aufsichtsbehörde des Bundeslands Ihres Wohnsitzes oder an die für uns als verantwortliche Stelle zuständige Behörde.
+        </p>
+        <p>
+          Eine Liste der Aufsichtsbehörden (für den nichtöffentlichen Bereich) mit Anschrift finden Sie unter: <a href="https://www.bfdi.bund.de/DE/Service/Anschriften/anschriften_table.html" class="text-bayern-himmelblau hover:underline" target="_blank">bfdi.bund.de</a>
+        </p>
+      </section>
+
+      <!-- § 4 -->
+      <section>
+        <h2 class="text-2xl font-bold mb-4">§ 4 Information über Ihr Widerspruchsrecht nach Art. 21 DSGVO</h2>
+        
+        <h3 class="text-xl font-semibold mb-3">Einzelfallbezogenes Widerspruchsrecht</h3>
+        <p>
+          Sie haben das Recht, aus Gründen, die sich aus Ihrer besonderen Situation ergeben, jederzeit gegen die Verarbeitung Sie betreffender personenbezogener Daten, die aufgrund Art. 6 Abs. 1 lit. f DSGVO (Datenverarbeitung auf der Grundlage einer Interessenabwägung) erfolgt, Widerspruch einzulegen; dies gilt auch für ein auf diese Bestimmung gestütztes Profiling im Sinne von Art. 4 Nr. 4 DSGVO.
+        </p>
+        <p>
+          Legen Sie Widerspruch ein, werden wir Ihre personenbezogenen Daten nicht mehr verarbeiten, es sei denn, wir können zwingende schutzwürdige Gründe für die Verarbeitung nachweisen, die Ihre Interessen, Rechte und Freiheiten überwiegen, oder die Verarbeitung dient der Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen.
+        </p>
+        
+        <h3 class="text-xl font-semibold mb-3 mt-6">Empfänger eines Widerspruchs</h3>
+        <p>
+          Der Widerspruch kann formfrei mit dem Betreff „Widerspruch" unter Angabe Ihres Namens, Ihrer Adresse oder anderer Identifikationsmerkmale an die unter § 1 und § 2 genannten Stellen erfolgen.
+        </p>
+      </section>
+
+      <!-- § 5 -->
+      <section>
+        <h2 class="text-2xl font-bold mb-4">§ 5 Server-Logfiles</h2>
+        
+        <h3 class="text-xl font-semibold mb-3">(1) Art und Zweck der Verarbeitung:</h3>
+        <p>
+          Wenn Sie auf unsere Website zugreifen, d. h., wenn Sie sich nicht registrieren oder anderweitig Informationen übermitteln, werden automatisch Informationen allgemeiner Natur erfasst. Diese Informationen (Server-Logfiles) beinhalten etwa die Art des Webbrowsers, das verwendete Betriebssystem, den Domainnamen Ihres Internet-Service-Providers, Ihre IP-Adresse und ähnliches.
+        </p>
+        
+        <p class="font-semibold mt-4">Sie werden insbesondere zu folgenden Zwecken verarbeitet:</p>
+        <ul class="list-disc list-inside space-y-2 my-4">
+          <li>Sicherstellung eines problemlosen Verbindungsaufbaus der Website</li>
+          <li>Sicherstellung einer reibungslosen Nutzung unserer Website</li>
+          <li>Sicherstellung und Auswertung der Systemsicherheit und -stabilität, insbesondere zur Missbrauchserkennung</li>
+          <li>Sicherstellung einer fehlerfreien Darstellung und Optimierung unserer Website</li>
+        </ul>
+        <p>
+          Wir verwenden Ihre Daten nicht, um Rückschlüsse auf Ihre Person zu ziehen. Allerdings behalten wir uns vor, die Server-Logfiles nachträglich zu überprüfen, sollten konkrete Anhaltspunkte auf eine rechtswidrige Nutzung hinweisen.
+        </p>
+        
+        <h3 class="text-xl font-semibold mb-2 mt-6">(2) Rechtsgrundlage:</h3>
+        <p>
+          Die Verarbeitung erfolgt gemäß Art. 6 Abs. 1 lit. f DSGVO auf Basis unseres berechtigten Interesses an der Verbesserung der Stabilität und Funktionalität unserer Website sowie der Sicherstellung der Systemsicherheit und Missbrauchserkennung.
+        </p>
+        
+        <h3 class="text-xl font-semibold mb-2 mt-6">(3) Empfänger:</h3>
+        <p>
+          Empfänger der Daten sind ggf. technische Dienstleister, die für den Betrieb und die Wartung unserer Website als Auftragsverarbeiter tätig werden.
+        </p>
+        
+        <h3 class="text-xl font-semibold mb-2 mt-6">(4) Drittlandtransfer:</h3>
+        <p>Es erfolgt kein Drittlandtransfer</p>
+        
+        <h3 class="text-xl font-semibold mb-2 mt-6">(5) Speicherdauer:</h3>
+        <p>
+          Daten werden in Server-Log-Dateien in einer Form, die die Identifizierung der betroffenen Personen ermöglicht, maximal für einen Zeitraum von 7 Tagen gespeichert; es sei denn, dass ein sicherheitsrelevantes Ereignis auftritt (z. B. ein DDoS-Angriff).
+        </p>
+        
+        <h3 class="text-xl font-semibold mb-2 mt-6">(6) Bereitstellung vorgeschrieben oder erforderlich:</h3>
+        <p>
+          Die Bereitstellung der vorgenannten personenbezogenen Daten ist weder gesetzlich noch vertraglich vorgeschrieben. Ohne die IP-Adresse ist jedoch der Dienst und die Funktionsfähigkeit unserer Website nicht gewährleistet. Zudem können einzelne Dienste und Services nicht verfügbar oder eingeschränkt sein.
+        </p>
+        
+        <h3 class="text-xl font-semibold mb-2 mt-6">(7) Widerspruchsrecht:</h3>
+        <p>
+          Lesen Sie dazu die Informationen über Ihr Widerspruchsrecht nach Art. 21 DSGVO in § 4 dieser Datenschutzerklärung.
+        </p>
+      </section>
+
+      <!-- § 6 -->
+      <section>
+        <h2 class="text-2xl font-bold mb-4">§ 6 Kontaktaufnahme</h2>
+        
+        <h3 class="text-xl font-semibold mb-3">(1) Art und Zweck der Verarbeitung:</h3>
+        <p>
+          Auf unserer Website ist ein Kontaktformular vorhanden, welches für die elektronische Kontaktaufnahme genutzt werden kann. Nimmt ein Nutzer diese Möglichkeit wahr, so werden die in der Eingabemaske eingegeben Daten an uns übermittelt und gespeichert.
+        </p>
+        <p>
+          Zum Zeitpunkt der Absendung der Nachricht werden zudem folgende Daten gespeichert:
+        </p>
+        <ul class="list-disc list-inside space-y-2 my-4">
+          <li>Datum und Uhrzeit der Anfrage</li>
+          <li>URL, von der die Anfrage erfolgte</li>
+        </ul>
+        <p>
+          Eine Kontaktaufnahme ist über die bereitgestellten E-Mail-Adressen möglich. In diesem Fall werden die mit der E-Mail übermittelten personenbezogenen Daten des Nutzers gespeichert. Hierzu zählen Datum und Uhrzeit des E-Mailversands, E-Mail-Adresse, IP-Adressen sowie Informationen zu den an der E-Mail-Kommunikation beteiligten Servern.
+        </p>
+        <p>
+          Zudem können Sie über die bereitgestellte Telefonnummer Kontakt zu uns aufnehmen. Hierbei erheben wir Protokolldaten, die Ihre Telefonnummer und die Dauer des Gesprächs beinhalten.
+        </p>
+        <p>
+          Unabhängig von der gewählten Kommunikationsart erheben wir den Inhalt Ihrer Anfrage. Ihre Daten werden zum Zweck der individuellen Kommunikation mit Ihnen gespeichert.
+        </p>
+        
+        <h3 class="text-xl font-semibold mb-2 mt-6">(2) Rechtsgrundlage:</h3>
+        <p>
+          Die Verarbeitung der in das Kontaktformular eingegebenen Daten erfolgt auf der Grundlage eines berechtigten Interesses (Art. 6 Abs. 1 lit. f DSGVO). Unser berechtigtes Interesse an der Verarbeitung Ihrer Daten ist die Ermöglichung einer unkomplizierten Kontaktaufnahme.
+        </p>
+        <p>
+          Sofern Sie mit uns Kontakt aufnehmen, um ein Angebot zu erfragen, erfolgt die Verarbeitung der in das Kontaktformular eingegebenen Daten zur Durchführung vorvertraglicher Maßnahmen (Art. 6 Abs. 1 lit. b DSGVO).
+        </p>
+        
+        <h3 class="text-xl font-semibold mb-2 mt-6">(3) Empfänger:</h3>
+        <p>
+          Empfänger der Daten sind ggf. technische Dienstleister, die für den Betrieb und die Wartung unserer Website als Auftragsverarbeiter tätig werden.
+        </p>
+        
+        <h3 class="text-xl font-semibold mb-2 mt-6">(4) Drittlandtransfer:</h3>
+        <p>Es erfolgt kein Drittlandtransfer</p>
+        
+        <h3 class="text-xl font-semibold mb-2 mt-6">(5) Speicherdauer:</h3>
+        <p>
+          Daten werden spätestens 6 Monate nach Bearbeitung der Anfrage gelöscht. Sofern es zu einem Vertragsverhältnis kommt, unterliegen wir den gesetzlichen Aufbewahrungsfristen. Diese betragen grundsätzlich 6 oder 10 Jahre aus Gründen der ordnungsmäßigen Buchführung und steuerrechtlichen Anforderungen.
+        </p>
+        
+        <h3 class="text-xl font-semibold mb-2 mt-6">(6) Bereitstellung vorgeschrieben oder erforderlich:</h3>
+        <p>
+          Die Bereitstellung Ihrer personenbezogenen Daten erfolgt freiwillig. Wir können Ihre Anfrage jedoch nur bearbeiten, sofern Sie uns erforderlichen Daten und den Grund der Anfrage mitteilen.
+        </p>
+        
+        <h3 class="text-xl font-semibold mb-2 mt-6">(7) Widerspruchsrecht:</h3>
+        <p>
+          Lesen Sie dazu die Informationen über Ihr Widerspruchsrecht nach Art. 21 DSGVO in § 4 dieser Datenschutzerklärung.
+        </p>
+      </section>
+
+      <!-- § 7 -->
+      <section>
+        <h2 class="text-2xl font-bold mb-4">§ 7 Registrierung bei BayernCloud</h2>
+        
+        <h3 class="text-xl font-semibold mb-3">(1) Art und Zweck der Verarbeitung:</h3>
+        <p>
+          Mit Hilfe der Registrierung können Sie sich im Falle einer künftigen Anmeldung direkt mit Ihrer E-Mail-Adresse und Ihrem Passwort in unserem System einloggen, ohne Ihre Kontaktdaten erneut eingeben zu müssen. Sind Sie bei uns registriert, können Sie ihre Daten einsehen und ändern, sowie auf über API auf diese zugreifen. Für diese Zwecke speichern wir das Datum und die Uhrzeit der Registrierung.
+        </p>
+        <p>
+          Bei der Registrierung werden Sie neben der Eingabe der E-Mail-Adresse um die Vergabe eines Passworts gebeten. Als angemeldeter Nutzer haben Sie zudem die Möglichkeit, bei Bedarf die bei Registrierung angegebenen Daten jederzeit zu ändern oder zu löschen:
+        </p>
+        <ul class="list-disc list-inside space-y-2 my-4">
+          <li>Allgemeine Personendaten (persönliche Anrede, Name, Vorname)</li>
+          <li>Zugangsdaten (E-Mail-Adresse, Passwort)</li>
+          <li>Unternehmensanschrift (Firma, Straße, Postleitzahl, Ort)</li>
+        </ul>
+        <p>
+          Ihre Registrierung ist für das Bereithalten bestimmter Inhalte und Leistungen auf unserer Website sowie für die Kommunikation im Zusammenhang mit der Nutzung der Plattform erforderlich.
+        </p>
+        <p>
+          Die abrufbaren touristischen Informationen, die unter einer Open Content Lizenz angeboten werden, setzten keine vorherige Registrierung voraus. Möchte der Nutzer jedoch weitergehende Funktionen nutzen, wie insbesondere die Einsicht in nicht unter einer Open Content Lizenz angebotene touristische Informationen, das Hochladen eigener touristischer Informationen oder den automatisierten Zugriff auf die BayernCloud über eine API, so sind die vorherige Registrierung und damit verbundene Erstellung eines Nutzerkontos erforderlich. Hierfür speichern wir eine vergebene Nutzerrolle in der BayernCloud (Standardbenutzer bzw. Leistungsträger).
+        </p>
+        <p>
+          Weiterhin können von Ihnen erzeugte Inhalte personenbezogene Daten beinhalten (z.B. Nennung von Referenten bei Events oder Nennung von Ansprechpartnern bei Unterkünften).
+        </p>
+        <p>
+          Um zu überprüfen, dass eine Anmeldung tatsächlich durch den Inhaber einer E-Mail-Adresse erfolgt, senden wir Ihnen im Anschluss an Ihre Anmeldung eine E-Mail erhalten, in der Sie Ihre Anmeldung erneut bestätigen müssen. Zum Zeitpunkt der Bestätigung-Mail werden zudem folgende Daten gespeichert:
+        </p>
+        <ul class="list-disc list-inside space-y-2 my-4">
+          <li>Ort, Datum und Uhrzeit der Anmeldung</li>
+          <li>IP-Adresse, Gerät/Browser</li>
+          <li>E-Mail-Adresse</li>
+          <li>ggf. Anrede, Vorname, Nachname</li>
+        </ul>
+      </section>
+
+      <!-- § 8 -->
+      <section>
+        <h2 class="text-2xl font-bold mb-4">§ 8 API-Nutzung</h2>
+        
+        <h3 class="text-xl font-semibold mb-3">(1) Art und Zweck der Verarbeitung:</h3>
+        <p>
+          In der BayernCloud bieten wir Ihnen ein Application Programming Interface (API) an, mit dem Sie jeweils auf den aktuellen Bestand an gespeicherten touristischen Informationen lesend zugreifen können, um diese in Ihre eigenen Dienste einzubinden.
+        </p>
+        <p>
+          Wenn Sie die API benutzen, werden von uns Daten erfasst, die Ihre API-Client-Software an uns übermittelt:
+        </p>
+        <ul class="list-disc list-inside space-y-2 my-4">
+          <li>IP-Adresse</li>
+          <li>Protokolldaten (API-Endpunkte (inkl. Parameter), Datum und Zeit der Zugriffe)</li>
+        </ul>
+        <p>
+          Wir verarbeiten diese Daten sowie die Informationen über die genutzten Parameter und die Anzahl der Anfragen ohne Zuordnung zur Person der Nutzerin bzw. des Nutzers zum Zwecke des Betriebs und der Sicherheit unserer API-Bereitstellung.
+        </p>
+      </section>
+
+      <!-- § 9 -->
+      <section>
+        <h2 class="text-2xl font-bold mb-4">§ 9 Cookies</h2>
+        
+        <p>
+          Wie viele andere Webseiten verwenden wir auch so genannte „Cookies". Bei Cookies handelt es sich um kleine Textdateien, die auf Ihrem Endgerät (Laptop, Tablet, Smartphone o.ä.) gespeichert werden, wenn Sie unsere Webseite besuchen.
+        </p>
+        <p>
+          Sie können Sie einzelne Cookies oder den gesamten Cookie-Bestand löschen. Darüber hinaus erhalten Sie Informationen und Anleitungen, wie diese Cookies gelöscht oder deren Speicherung vorab blockiert werden können. Je nach Anbieter Ihres Browsers finden Sie die notwendigen Informationen unter den nachfolgenden Links:
+        </p>
+        <ul class="list-disc list-inside space-y-2 my-4">
+          <li><a href="https://support.mozilla.org/de/kb/cookies-loeschen-daten-von-websites-entfernen" class="text-bayern-himmelblau hover:underline" target="_blank">Mozilla Firefox</a></li>
+          <li><a href="https://support.microsoft.com/de-de/help/17442/windows-internet-explorer-delete-manage-cookies" class="text-bayern-himmelblau hover:underline" target="_blank">Internet Explorer</a></li>
+          <li><a href="https://support.google.com/accounts/answer/61416?hl=de" class="text-bayern-himmelblau hover:underline" target="_blank">Google Chrome</a></li>
+          <li><a href="http://www.opera.com/de/help" class="text-bayern-himmelblau hover:underline" target="_blank">Opera</a></li>
+          <li><a href="https://support.apple.com/kb/PH17191?locale=de_DE&viewlocale=de_DE" class="text-bayern-himmelblau hover:underline" target="_blank">Safari</a></li>
+        </ul>
+      </section>
+
+      <!-- § 9a -->
+      <section>
+        <h2 class="text-2xl font-bold mb-4">§ 9a Technisch notwendige lokale Speicherung</h2>
+        
+        <h3 class="text-xl font-semibold mb-3">(1) Art und Zweck der Verarbeitung:</h3>
+        <p>
+          Anstelle von Cookies verwenden wir auf dieser Website ausschließlich den lokalen Speicher (localStorage) Ihres Browsers, um technisch notwendige Einstellungen zu speichern. Diese Daten verbleiben ausschließlich auf Ihrem Endgerät und werden nicht an unsere Server übermittelt.
+        </p>
+        
+        <p class="font-semibold">Folgende Einstellungen werden lokal in Ihrem Browser gespeichert:</p>
+        <ul class="list-disc list-inside space-y-2 my-4">
+          <li>Darstellungsmodus (helles oder dunkles Erscheinungsbild)</li>
+          <li>Kenntnisnahme des Cookie-/Datenschutzhinweises</li>
+          <li>Ihre Einwilligung bzw. Ablehnung zur Webanalyse (Google Analytics)</li>
+        </ul>
+        <p>
+          Diese Daten werden nicht an Dritte weitergegeben und dienen ausschließlich der Verbesserung der Nutzererfahrung. Sie können die localStorage-Einträge jederzeit über die Einstellungen Ihres Browsers löschen.
+        </p>
+      </section>
+
+      <!-- § 9b -->
+      <section>
+        <h2 class="text-2xl font-bold mb-4">§ 9b Übersicht der lokalen Speicherung</h2>
+        
+        <p class="font-semibold mb-3">bayerncloud.digital</p>
+        <p class="mb-4">
+          Diese Website setzt <strong>keine Cookies</strong>. Es werden ausschließlich folgende localStorage-Einträge in Ihrem Browser gespeichert:
+        </p>
+        <div class="space-y-4">
+          <p>
+            <span class="font-semibold">Eintrag:</span> theme<br />
+            <span class="font-semibold">Funktion:</span> Speichert Ihre Auswahl des Darstellungsmodus (hell/dunkel)<br />
+            <span class="font-semibold">Speicherort:</span> Lokaler Speicher Ihres Browsers (keine Übermittlung an Server)<br />
+            <span class="font-semibold">Gültig bis:</span> Bis zur manuellen Löschung durch Sie<br />
+            <span class="font-semibold">Kategorie:</span> Technisch notwendig
+          </p>
+          <p>
+            <span class="font-semibold">Eintrag:</span> cookie-consent<br />
+            <span class="font-semibold">Funktion:</span> Speichert, ob Sie den Datenschutzhinweis zur Kenntnis genommen haben<br />
+            <span class="font-semibold">Speicherort:</span> Lokaler Speicher Ihres Browsers (keine Übermittlung an Server)<br />
+            <span class="font-semibold">Gültig bis:</span> Bis zur manuellen Löschung durch Sie<br />
+            <span class="font-semibold">Kategorie:</span> Technisch notwendig
+          </p>
+          <p>
+            <span class="font-semibold">Eintrag:</span> analytics-consent<br />
+            <span class="font-semibold">Funktion:</span> Speichert Ihre Einwilligung oder Ablehnung zur Webanalyse mittels Google Analytics<br />
+            <span class="font-semibold">Speicherort:</span> Lokaler Speicher Ihres Browsers (keine Übermittlung an Server)<br />
+            <span class="font-semibold">Gültig bis:</span> Bis zur manuellen Löschung durch Sie<br />
+            <span class="font-semibold">Kategorie:</span> Einwilligung (Analyse)
+          </p>
+        </div>
+      </section>
+
+      <!-- § 10 -->
+      <section>
+        <h2 class="text-2xl font-bold mb-4">§ 10 Externe Tools und Webanalyse</h2>
+
+        <h3 class="text-xl font-semibold mb-3">Google Analytics 4</h3>
+        <p>
+          Wir nutzen auf dieser Website Google Analytics 4, einen Webanalysedienst der Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland (nachfolgend „Google"). Google Analytics verwendet sogenannte „Cookies" sowie vergleichbare Technologien, die auf Ihrem Endgerät gespeichert werden und eine Analyse Ihrer Nutzung der Website ermöglichen.
+        </p>
+        <p>
+          Wir setzen Google Analytics mit der Erweiterung zur IP-Anonymisierung ein. Ihre IP-Adresse wird von Google innerhalb von Mitgliedstaaten der Europäischen Union oder in anderen Vertragsstaaten des Abkommens über den Europäischen Wirtschaftsraum zuvor gekürzt. Nur in Ausnahmefällen wird die volle IP-Adresse an einen Server von Google in den USA übertragen und dort gekürzt.
+        </p>
+        <p>
+          Wir verwenden den <strong>Google Consent Mode v2</strong>. Das bedeutet, dass Google Analytics erst dann personenbezogene Daten verarbeitet, wenn Sie über unseren Cookie-Banner Ihre ausdrückliche Einwilligung erteilt haben. Ohne Ihre Einwilligung werden keine Analyse-Cookies gesetzt und keine personenbezogenen Nutzungsdaten erfasst.
+        </p>
+        <p>
+          <span class="font-semibold">Rechtsgrundlage:</span> Ihre Einwilligung gemäß Art. 6 Abs. 1 lit. a DSGVO i. V. m. § 25 Abs. 1 TDDDG. Sie können Ihre Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen, indem Sie den localStorage-Eintrag <em>analytics-consent</em> in Ihrem Browser löschen oder die Cookies Ihres Browsers zurücksetzen.
+        </p>
+        <p>
+          <span class="font-semibold">Measurement-ID:</span> G-B9NXJSX2TK<br />
+          <span class="font-semibold">Anbieter:</span> Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland<br />
+          <span class="font-semibold">Datenschutzerklärung von Google:</span> <a href="https://policies.google.com/privacy" class="text-bayern-himmelblau hover:underline" target="_blank" rel="noopener noreferrer">https://policies.google.com/privacy</a><br />
+          <span class="font-semibold">Opt-Out:</span> <a href="https://tools.google.com/dlpage/gaoptout" class="text-bayern-himmelblau hover:underline" target="_blank" rel="noopener noreferrer">Browser-Add-on zur Deaktivierung von Google Analytics</a>
+        </p>
+      </section>
+
+      <!-- § 11 -->
+      <section>
+        <h2 class="text-2xl font-bold mb-4">§ 11 Schlussbestimmungen</h2>
+        
+        <h3 class="text-xl font-semibold mb-3">(1) Datensicherheit (TLS):</h3>
+        <p>
+          Um die Sicherheit Ihrer Daten bei der Übertragung zu schützen, verwenden wir dem aktuellen Stand der Technik entsprechende Verschlüsselungsverfahren (z. B. TLS) über HTTPS.
+        </p>
+        
+        <h3 class="text-xl font-semibold mb-3 mt-6">(2) Änderung unserer Datenschutzbestimmungen:</h3>
+        <p>
+          Wir behalten uns vor, diese Datenschutzerklärung anzupassen, damit sie stets den aktuellen rechtlichen Anforderungen entspricht oder um Änderungen unserer Leistungen in der Datenschutzerklärung umzusetzen, z. B. bei der Einführung neuer Services. Für Ihren erneuten Besuch gilt dann die neue Datenschutzerklärung.
+        </p>
+        
+        <h3 class="text-xl font-semibold mb-3 mt-6">(3) Fragen zum Datenschutz:</h3>
+        <p>
+          Wenn Sie Fragen zum Datenschutz haben, schreiben Sie bitte eine E-Mail an: <a href="mailto:dsb@colenio.de" class="text-bayern-himmelblau hover:underline">dsb@colenio.de</a>
+        </p>
+      </section>
+    </div>
+
+    <PageFooter />
+  </div>
+</RootLayout>

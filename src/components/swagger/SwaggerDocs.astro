@@ -1,0 +1,53 @@
+---
+
+---
+
+<script>
+  import SwaggerUIBundle from 'swagger-ui-dist';
+  import 'swagger-ui-dist/swagger-ui.css';
+
+  SwaggerUIBundle.SwaggerUIBundle({
+    url: '/BayernCloud_API_Documentation_v3.yaml',
+    dom_id: '#swagger-ui'
+  });
+</script>
+
+<div id='swagger-ui' class=''></div>
+
+<style lang='scss' is:inline>
+  .dark {
+    .swagger-ui {
+      filter: invert(88%) hue-rotate(180deg);
+      .microlight {
+        filter: invert(100%) hue-rotate(180deg);
+      }
+
+      .scheme-container {
+        background-color: rgb(255, 255, 255);
+      }
+    }
+  }
+  .swagger-ui:not(.dark .swagger-ui) {
+    .scheme-container {
+      background-color: rgb(255, 255, 255);
+    }
+  }
+
+  .swagger-ui {
+    .info {
+      // margin-top: 0;
+    }
+    .information-container {
+      .title {
+        display: none;
+      }
+    }
+  }
+
+  .info .main .title {
+    color: rgb(20, 20, 20);
+  }
+  .dark .info .main .title {
+    color: rgb(20, 20, 20);
+  }
+</style>

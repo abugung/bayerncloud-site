@@ -1,0 +1,58 @@
+---
+// src/components/SEO.astro
+interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  ogImage?: string;
+  ogType?: string;
+  structuredData?: object;
+}
+
+const { 
+  title, 
+  description, 
+  canonical,
+  ogImage = "/og-image.png",
+  ogType = "website",
+  structuredData
+} = Astro.props;
+
+const fullUrl = canonical || Astro.url.href;
+const siteTitle = "BayernCloud Tourismus";
+const fullTitle = `${title} | ${siteTitle}`;
+---
+
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="index, follow" />
+<meta name="language" content="de" />
+<meta name="geo.region" content="DE-BY" />
+<meta name="geo.placename" content="Bayern" />
+
+<!-- Canonical URL -->
+<link rel="canonical" href={fullUrl} />
+
+<!-- Open Graph / Social Meta Tags -->
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={new URL(ogImage, Astro.url.origin).href} />
+<meta property="og:image:alt" content={title} />
+<meta property="og:url" content={fullUrl} />
+<meta property="og:type" content={ogType} />
+<meta property="og:site_name" content={siteTitle} />
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={new URL(ogImage, Astro.url.origin).href} />
+
+<!-- Favicon -->
+<link rel="icon" type="image/png" href="/favicon.png" />
+
+<!-- Structured Data (JSON-LD) -->
+{structuredData && (
+  <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+)}

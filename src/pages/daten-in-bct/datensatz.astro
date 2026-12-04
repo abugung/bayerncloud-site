@@ -1,0 +1,47 @@
+---
+import { datensatzContent } from "@/data/datensatz-page";
+import RootLayout from "@/layouts/RootLayout.astro";
+import PageFooter from "@/components/shared/layout/PageFooter.astro";
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": datensatzContent.title,
+  "description": datensatzContent.description,
+  "url": `${Astro.url.origin}/daten-in-bct/datensatz`
+};
+---
+
+<RootLayout 
+  title={datensatzContent.title} 
+  description={datensatzContent.description}
+  canonical={`${Astro.url.origin}/daten-in-bct/datensatz`}
+  structuredData={structuredData}
+>
+  <div class="">
+    <h1 class="text-4xl font-bold mb-4">{datensatzContent.title}</h1>
+    <p class="text-lg mb-8 text-muted-foreground leading-relaxed">{datensatzContent.intro}</p>
+
+    <div class="h-8"></div>
+
+    {datensatzContent.sections.map((section, index, arr) => (
+      <section>
+        <h2 class="text-2xl font-bold mb-6">{section.heading}</h2>
+        {section.subsections ? (
+          <div class:list={["grid gap-6", index < arr.length - 1 && "mb-6"]}>
+            {section.subsections.map((subsection) => (
+              <div class="bg-card/50">
+                <h3 class="text-lg font-semibold mb-2">{subsection.title}</h3>
+                <p class="text-sm leading-relaxed text-muted-foreground">{subsection.content}</p>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <p class:list={["text-base leading-relaxed text-muted-foreground", index < arr.length - 1 && "mb-6"]}>{section.content}</p>
+        )}
+      </section>
+    ))}
+
+    <PageFooter />
+  </div>
+</RootLayout>

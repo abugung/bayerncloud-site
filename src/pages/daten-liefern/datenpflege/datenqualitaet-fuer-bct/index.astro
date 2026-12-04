@@ -1,0 +1,132 @@
+---
+import RootLayout from "@/layouts/RootLayout.astro";
+import { datenqualitaetContent } from "@/data/datenqualitaet-page";
+import ScoreMatrix from "@/components/shared/data-display/ScoreMatrix.astro";
+import LinkMail from "@/components/shared/links/LinkMail.astro";
+import PageFooter from "@/components/shared/layout/PageFooter.astro";
+import { data } from "autoprefixer";
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": datenqualitaetContent.title,
+  "description": datenqualitaetContent.description,
+  "url": `${Astro.url.origin}/daten-liefern/datenpflege/datenqualitaet-fuer-bct`
+};
+---
+
+<RootLayout 
+  title={datenqualitaetContent.title} 
+  description={datenqualitaetContent.description}
+  canonical={`${Astro.url.origin}/daten-liefern/datenpflege/datenqualitaet-fuer-bct`}
+  structuredData={structuredData}
+>
+  <div class="">
+    <!-- Hero Section -->
+    <div class="mb-12">
+      <h1 class="text-4xl font-bold mb-2">{datenqualitaetContent.heroTitle}</h1>
+      <p class="text-sm text-muted-foreground mb-6 font-semibold tracking-wide">
+        {datenqualitaetContent.heroSubtitle}
+      </p>
+    </div>
+
+    <!-- Introduction -->
+    <section class="mb-12 bg-muted/30">
+      <p class="text-lg leading-relaxed">{datenqualitaetContent.introduction}</p>
+    </section>
+
+    <!-- Scoring System Section -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-semibold mb-6">{datenqualitaetContent.scoring.title}</h2>
+      <p class="text-base leading-relaxed mb-8">{datenqualitaetContent.scoring.description}</p>
+      
+      <div class="grid gap-4 md:grid-cols-3 mb-8">
+        {
+          datenqualitaetContent.scoring.levels.map((level) => (
+            <div class="rounded-lg border p-6">
+              <div class="flex items-center gap-3 mb-3">
+                <div class={`h-6 w-6 rounded-full border-2 border-gray-300 ${
+                  level.color === "red" ? "bg-red-600" :
+                  level.color === "yellow" ? "bg-yellow-400" :
+                  "bg-green-600"
+                }`}></div>
+                <h3 class="font-semibold">{level.name}</h3>
+              </div>
+              <p class="text-sm text-muted-foreground mb-3">{level.description}</p>
+              <p class="text-sm font-medium text-primary">{level.score}</p>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- Score Matrix -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-semibold mb-6">Bewertungsmatrix je Datenkategorie</h2>
+      <div class="overflow-x-auto bg-white dark:bg-slate-950">
+        <ScoreMatrix />
+      </div>
+    </section>
+
+    <!-- Content Sections -->
+    <div class="space-y-12">
+      {
+        datenqualitaetContent.sections.map((section) => (
+          <section class="border-t pt-12" id={section.id}>
+            <h2 class="text-2xl font-semibold mb-6">{section.title}</h2>
+            <p class="text-base leading-relaxed mb-6">{section.content}</p>
+
+            {section.tips && (
+              <div class="grid gap-6 md:grid-cols-2 mb-6">
+                {section.tips.map((tip) => (
+                  <div class="rounded-lg border p-6 bg-muted/20">
+                    <h3 class="font-semibold mb-3">{tip.title}</h3>
+                    <p class="text-sm text-muted-foreground">{tip.description}</p>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {section.benefits && (
+              <div class="mb-6 p-6 rounded-lg bg-primary/5 border border-primary/20">
+                <h3 class="font-semibold mb-4">Wichtige Vorteile:</h3>
+                <ul class="space-y-2">
+                  {section.benefits.map((benefit) => (
+                    <li class="flex gap-3 text-sm">
+                      <span class="text-primary font-bold">✓</span>
+                      <span>{benefit}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {section.note && (
+              <div class="p-6 rounded-lg bg-blue-50 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800 mb-6">
+                <p class="text-sm text-muted-foreground leading-relaxed whitespace-pre-wrap">
+                  {section.note}
+                </p>
+              </div>
+            )}
+
+            {section.dashboard && (
+              <div class="p-6 rounded-lg bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800">
+                <p class="text-base font-semibold mb-2">{section.dashboard.intro}</p>
+                <p class="text-sm text-muted-foreground mb-4">{section.dashboard.description}</p>
+                <p class="text-sm">
+                  {section.dashboard.cta}
+                  <LinkMail
+                    email={section.dashboard.email}
+                    text={` ${section.dashboard.email}`}
+                  />
+                </p>
+              </div>
+            )}
+          </section>
+        ))
+      }
+    </div>
+
+    <PageFooter />
+  </div>
+</RootLayout>

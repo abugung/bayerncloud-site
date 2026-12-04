@@ -1,0 +1,91 @@
+---
+import RootLayout from "@/layouts/RootLayout.astro";
+import PageFooter from "@/components/shared/layout/PageFooter.astro";
+import { BookOpen, CheckCircle2, Image, LayoutDashboard, Map, Target } from 'lucide-react';
+
+const datenpflegeSections = [
+  {
+    title: "Beschreibungstexte",
+    description: "KI-gestützte Hilfen und Best Practices für das Verfassen hochwertiger und SEO-optimierter Beschreibungstexte.",
+    icon: BookOpen,
+    href: "/daten-liefern/datenpflege/beschreibungstexte"
+  },
+  {
+    title: "Datenpflegestrategie",
+    description: "Entwickeln Sie eine nachhaltigen Strategie für die kontinuierliche Verwaltung und Aktualisierung Ihrer Daten.",
+    icon: Target,
+    href: "/daten-liefern/datenpflege/datenpflegestrategie"
+  },
+  {
+    title: "Datenqualität für BCT",
+    description: "Verstehen Sie die Qualitätskriterien und leitfäden zur Sicherstellung hochwertiger Daten in der BayernCloud.",
+    icon: CheckCircle2,
+    href: "/daten-liefern/datenpflege/datenqualitaet-fuer-bct"
+  },
+  {
+    title: "Bildmaterial & Open Data",
+    description: "Richtlinien für die Verwendung von Bildern, Lizenzen und Open-Data-Standards in der BayernCloud.",
+    icon: Image,
+    href: "/daten-liefern/datenpflege/open-data-bildmaterial"
+  },
+  {
+    title: "Individuelles Dashboard",
+    description: "Übersicht und Auswertung Ihrer Datenqualität mit interaktiven Diagrammen und Kennzahlen.",
+    icon: LayoutDashboard,
+    href: "/daten-liefern/dashboard"
+  },
+];
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Datenpflege",
+  "description": "Umfassende Ressourcen für professionelle Datenpflege, Qualitätssicherung und Best Practices in der BayernCloud Tourismus.",
+  "url": `${Astro.url.origin}/daten-liefern/datenpflege`
+};
+---
+
+<RootLayout 
+  title="Datenpflege"
+  description="Umfassende Ressourcen für professionelle Datenpflege und Qualitätssicherung in der BayernCloud Tourismus."
+  canonical={`${Astro.url.origin}/daten-liefern/datenpflege`}
+  structuredData={structuredData}
+>
+  <div>
+    <!-- Hero Section -->
+    <div class="mb-16">
+      <h1 class="text-4xl font-bold mb-4">Datenpflege</h1>
+      <p class="text-xl text-muted-foreground leading-relaxed">
+        Eine professionelle und konsistente Datenpflege ist das Fundament für erfolgreiches Datenmanagement in der BayernCloud Tourismus. 
+        Hier finden Sie alles, was Sie für hochwertige Daten benötigen.
+      </p>
+    </div>
+
+    <!-- Sections Grid -->
+    <section>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {datenpflegeSections.map((section) => {
+          const Icon = section.icon;
+          return (
+            <a 
+              href={section.href}
+              class="group rounded-lg border p-6 hover:shadow-lg hover:border-primary/50 transition-all"
+            >
+              <div class="flex items-start gap-4 mb-4">
+                <Icon size={28} className="text-primary mt-1 shrink-0" />
+                <h3 class="text-lg font-semibold group-hover:text-primary transition-colors">
+                  {section.title}
+                </h3>
+              </div>
+              <p class="text-muted-foreground text-sm leading-relaxed">
+                {section.description}
+              </p>
+            </a>
+          );
+        })}
+      </div>
+    </section>
+
+    <PageFooter />
+  </div>
+</RootLayout>

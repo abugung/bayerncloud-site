@@ -1,0 +1,47 @@
+services:
+  astro:
+    image: tourismuswissen.bayern:5043/bayerncloud-digital/astro:latest
+    pull_policy: always
+    labels:
+      - "com.centurylinklabs.watchtower.enable=false"
+    ports:
+      # Docker bridge address only: Nginx Proxy Manager forwards to it, and the
+      # port is not reachable from the internet past the proxy.
+      # Statistik-Portal uses 3000 and BayTM-Board 3002 on this host; 3010 upward is free.
+      - 172.17.0.1:3010:3000
+    user: "1001"
+    restart: unless-stopped
+    # Written by the deploy workflow. Astro inlines its env vars at build
+    # time, so today the app reads none of these at runtime; the file is kept
+    # so a later switch to runtime env (astro:env / process.env) needs no
+    # change here.
+    env_file: .env
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    cap_add:
+      - NET_BIND_SERVICE
+    volumes:
+      - /tmp
+    environment:
+      - NODE_ENV=production
+      - VITE_APP_PUBLIC_PORT=3000
+    networks:
+      - internal
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.status<500?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 30s
+      timeout: 15s
+      retries: 5
+      start_period: 60s
+
+networks:
+  internal:
+    driver: bridge

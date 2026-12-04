@@ -1,0 +1,41 @@
+---
+import { DashboardComponent } from '@/components/dashboard/DashboardComponent.jsx';
+import RootLayout from '@/layouts/RootLayout.astro';
+import PageLayout from '@/layouts/PageLayout.astro';
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Individuelles Dashboard – BayernCloud Tourismus",
+  "description": "Dashboard zur Auswertung der Datenqualität für Datenlieferanten mit einer Schnittstelle zur BayernCloud Tourismus.",
+  "url": `${Astro.url.origin}/daten-liefern/dashboard`,
+  "applicationCategory": "DataAnalytics",
+  "operatingSystem": "Web",
+  "provider": {
+    "@type": "Organization",
+    "name": "BayernCloud Tourismus"
+  }
+};
+---
+
+<RootLayout
+  title='Individuelles Dashboard'
+  description='Dashboard zur Auswertung der Datenqualität für Datenlieferanten mit einer Schnittstelle zur BayernCloud Tourismus.'
+  canonical={`${Astro.url.origin}/daten-liefern/dashboard`}
+  structuredData={structuredData}
+>
+  <PageLayout title='Individuelles Dashboard' heading='Individuelles Dashboard' subheading='Für Datenlieferanten mit einer Schnittstelle zur Bayerncloud Tourismus.'>
+    <div class="mb-4">
+      <p class="mt-6 md:mt-8 text-sm text-muted-foreground leading-relaxed md:text-base">
+        Mittels dieser Darstellung möchten wir aufschlüsseln, wie gut eure Daten, die über die bestehende Schnittstelle zur BayernCloud
+        Tourismus importiert werden, bereits sind und was ihr noch verbessern könnt.
+      </p>
+      <p class="mt-2 text-sm text-muted-foreground leading-relaxed md:text-base">
+        Denn noch nie waren gut gepflegte Daten im Tourismus so wichtig wie im Zeitalter von Sprachassistenten, Suchmaschinen und Künstlicher
+        Intelligenz. Die Datenqualität und -quantität ist entscheidend dafür, über welche Dienstleister und digitalen Ausgabekanäle, wie
+        beispielsweise Apps, Infoterminals oder Chatbots, die Daten ausgespielt werden, um dadurch deren Reichweite zu erhöhen.
+      </p>
+    </div>
+    <DashboardComponent client:only='react' />
+  </PageLayout>
+</RootLayout>

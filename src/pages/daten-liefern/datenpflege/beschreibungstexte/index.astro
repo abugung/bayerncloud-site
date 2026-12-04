@@ -1,0 +1,199 @@
+---
+import RootLayout from "@/layouts/RootLayout.astro";
+import { kiDescreibungstexteContent } from "@/data/ki-beschreibungstexte-page";
+import LinkExternal from "@/components/shared/links/LinkExternal.astro";
+import PageFooter from "@/components/shared/layout/PageFooter.astro";
+import { 
+  Scale, CircleCheck, CircleX, Check, Eye, Sparkles, BookOpen, Car, Accessibility, Target 
+} from 'lucide-react';
+
+// Icon mapping
+const iconMap: { [key: string]: any } = {
+  Eye, Sparkles, BookOpen, Car, Accessibility, Target
+};
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": kiDescreibungstexteContent.title,
+  "description": kiDescreibungstexteContent.description,
+  "url": `${Astro.url.origin}/daten-liefern/datenpflege/beschreibungstexte`
+};
+---
+
+<RootLayout 
+  title={kiDescreibungstexteContent.title} 
+  description={kiDescreibungstexteContent.description}
+  canonical={`${Astro.url.origin}/daten-liefern/datenpflege/beschreibungstexte`}
+  structuredData={structuredData}
+>
+  <div class="">
+    <!-- Hero Section -->
+    <div class="mb-12">
+      <h1 class="text-4xl font-bold mb-2">{kiDescreibungstexteContent.heroTitle}</h1>
+      <p class="text-sm text-muted-foreground mb-6 font-semibold tracking-wide">
+        {kiDescreibungstexteContent.heroSubtitle}
+      </p>
+    </div>
+
+    <!-- Introduction -->
+    <section class="mb-12 bg-muted/30">
+      <p class="text-lg leading-relaxed">{kiDescreibungstexteContent.introduction}</p>
+    </section>
+
+    <!-- Legal Warning -->
+    <section class="mb-12">
+      <h2 class="text-xl font-semibold mb-4 text-amber-900 dark:text-amber-100 flex items-center gap-2">
+        <Scale size={24} className="text-amber-700 dark:text-amber-300" />
+        {kiDescreibungstexteContent.legalWarning.title}
+      </h2>
+      <p class="text-base leading-relaxed mb-6">
+        {kiDescreibungstexteContent.legalWarning.intro}
+      </p>
+
+      <div class="grid md:grid-cols-2 gap-6 mb-6">
+        <div>
+          <h3 class="font-semibold text-green-700 dark:text-green-400 mb-3 flex items-center gap-2">
+            <CircleCheck size={24} className="text-green-600 dark:text-green-400" />
+            Das ist erlaubt:
+          </h3>
+          <ul class="space-y-2">
+            {
+              kiDescreibungstexteContent.legalWarning.allowed.map((item) => (
+                <li class="text-base text-muted-foreground flex gap-2">
+                  <Check size={20} className="text-green-600 dark:text-green-400 shrink-0 mt-0.5" />
+                  <span>{item}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="font-semibold text-red-700 dark:text-red-400 mb-3 flex items-center gap-2">
+            <CircleX size={24} className="text-red-600 dark:text-red-400" />
+            Das ist NICHT erlaubt:
+          </h3>
+          <p class="text-base text-muted-foreground">{kiDescreibungstexteContent.legalWarning.notAllowed}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 Steps -->
+    <section>
+      <h2 class="text-2xl font-semibold mb-8">In vier Schritten zum Ziel</h2>
+      <div class="space-y-8">
+        {
+          kiDescreibungstexteContent.steps.map((step) => (
+            <article>
+              <div class="flex items-start gap-4">
+                <div class="shrink-0 hidden sm:block">
+                  <div class="flex items-center justify-center h-12 w-12 rounded-lg bg-bayern-himmelblau text-white font-bold text-lg">
+                    {step.number}
+                  </div>
+                </div>
+                <div class="flex-1">
+                  <h3 class="text-lg font-semibold mb-2">{step.title}</h3>
+                  <p class="text-muted-foreground mb-3">{step.description}</p>
+
+                  {step.link && (
+                    <p class="text-sm mb-3">
+                      <LinkExternal link={step.link.url} text={step.link.text} />
+                    </p>
+                  )}
+                </div>
+              </div>
+
+              {step.details && (
+                <div class="sm:ml-14 ml-0 mt-4 pt-4 rounded-lg p-6 bg-linear-to-br from-blue-50 to-blue-50 dark:from-blue-950/30 dark:to-blue-900/20 border border-blue-200 dark:border-blue-800 shadow-xs">
+                  <div class="mb-6">
+                    <p class="font-medium mb-2">
+                      {step.details.longText}
+                    </p>
+                  </div>
+
+                  <p class="font-medium mb-4">
+                    {step.details.tonalityNote}
+                  </p>
+
+                  <ul class="mb-6 mt-4 space-y-2">
+                    {step.details.guidelines.map((guideline) => (
+                      <li class="flex items-start gap-2">
+                        <span class="text-bayern-gray font-bold shrink-0">→</span>
+                        <span>
+                          <span class="font-medium">{guideline.title}:</span> {guideline.description}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <p class="mb-6">
+                    <span class="font-medium">Für die Kurzbeschreibung gilt:</span> {step.details.shortTextNote}
+                  </p>
+
+                  <p class="mb-4 font-medium">Verwende folgende Quellen:</p>
+                  <ul class="mb-2 mt-4 space-y-2">
+                    {step.details.sources.map((source) => (
+                      <li class="flex items-start gap-2">
+                        <span class="text-bayern-gray font-bold shrink-0">→</span>
+                        <span>{source.description}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {step.benefits && (
+                <div class="mt-20 mb-16 max-w-(--breakpoint-lg) border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
+                  <video 
+                    controls 
+                    poster={step.video?.poster}
+                    class="h-full w-full object-cover"
+                  >
+                    {step.video?.webm && <source src={step.video.webm} type="video/webm" />}
+                    {step.video?.mp4 && <source src={step.video.mp4} type="video/mp4" />}
+                  </video>
+                </div>
+              )}
+
+              {step.benefits && (
+                <div class="mt-4 pt-4">
+                  <p class="font-semibold mb-3">Warum lohnt sich dieser Ansatz?</p>
+                  <ul class="space-y-2">
+                    {step.benefits.map((benefit) => (
+                      <li class="flex gap-2">
+                        <span class="text-primary font-bold shrink-0">•</span>
+                        <div>
+                          <span class="font-semibold">{benefit.title}:</span>
+                          <p class="text-muted-foreground text-base">{benefit.description}</p>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {step.note && (
+                <div class="mt-6 pt-6">
+                  <p class="text-base text-muted-foreground leading-relaxed">
+                    <span class="font-semibold block mb-2">Wichtiger Hinweis:</span>
+                    {step.note}
+                  </p>
+                </div>
+              )}
+
+              {step.bulkLink && (
+                <div class="mt-6 pt-6">
+                  <p class="text-base text-muted-foreground mb-2">{step.bulkLink.context}</p>
+                  <LinkExternal link={step.bulkLink.url} text={step.bulkLink.text} />
+                </div>
+              )}
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <PageFooter />
+  </div>
+</RootLayout>

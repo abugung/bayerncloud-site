@@ -1,0 +1,27 @@
+---
+import { DataImportsReact } from '@/components/startpage/DataImportsReact';
+import { DevelopmentTimeline } from '@/components/startpage/DevelopmentTimeline';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+---
+
+<Card>
+  <CardHeader>
+    <CardTitle className="text-lg font-semibold text-foreground">Entwicklung des Datenbestands</CardTitle>
+    <CardDescription className="text-sm text-muted-foreground leading-relaxed">
+      Meilensteine und monatliche Entwicklung seit September 2022
+    </CardDescription>
+  </CardHeader>
+
+  <CardContent>
+    <div class="grid gap-8 lg:grid-cols-2">
+      <div>
+        <h3 class="text-sm font-semibold mb-4 text-foreground">Meilensteine</h3>
+        <DevelopmentTimeline client:load />
+      </div>
+      <div class="flex flex-col gap-4">
+        <h3 class="text-sm font-semibold text-foreground">Wachstumsverlauf</h3>
+        <DataImportsReact client:load />
+      </div>
+    </div>
+  </CardContent>
+</Card>

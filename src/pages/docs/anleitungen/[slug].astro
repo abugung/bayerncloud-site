@@ -1,0 +1,110 @@
+---
+import { getCollection, render } from "astro:content";
+import RootLayout from "@/layouts/RootLayout.astro";
+import PageFooter from "@/components/shared/layout/PageFooter.astro";
+
+export const prerender = true;
+
+export async function getStaticPaths() {
+  const anleitungen = await getCollection("anleitungen");
+  return anleitungen.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { data } = entry;
+const { Content } = await render(entry);
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": data.title,
+  "description": data.description,
+  "url": `${Astro.url.origin}/docs/anleitungen/${entry.id}`
+};
+
+const canonical = `${Astro.url.origin}/docs/anleitungen/${entry.id}`;
+---
+
+<RootLayout 
+  title={data.title} 
+  description={data.description}
+  canonical={canonical}
+  structuredData={structuredData}
+>
+  <div class="">
+    <article class={`prose dark:prose-invert max-w-none ${entry.id === 'datensuche-und-datenspeicherung' ? 'anleitung-narrow-images' : ''}`}>
+      <h1>{data.title}</h1>
+      <p class="lead">{data.description}</p>
+      
+      <Content />
+    </article>
+
+    <PageFooter />
+  </div>
+</RootLayout>
+
+<style define:vars={{}}>
+  .anleitung-narrow-images :global(img) {
+    max-width: 800px;
+    height: auto;
+    margin: 0 1.5rem;
+    display: block;
+  }
+
+  article :global(img) {
+    cursor: zoom-in;
+    transition: opacity 0.2s;
+  }
+  article :global(img:hover) {
+    opacity: 0.9;
+  }
+
+  :global(dialog.image-lightbox::backdrop) {
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(4px);
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const article = document.querySelector('article.prose');
+    if (!article) return;
+
+    const images = article.querySelectorAll('img');
+    images.forEach((img) => {
+      if (img.dataset.lightbox) return;
+      img.dataset.lightbox = 'true';
+
+      const dialog = document.createElement('dialog');
+      dialog.className =
+        'image-lightbox p-0 m-auto max-w-[95vw] max-h-[95vh] bg-transparent rounded-lg';
+      dialog.innerHTML = `
+        <div class="relative">
+          <img src="${img.src}" alt="${img.alt}" style="max-height:90vh;" class="object-contain rounded-lg" />
+          <button
+            type="button"
+            class="absolute top-2 right-2 w-10 h-10 flex items-center justify-center rounded-full bg-black/60 text-white hover:bg-black/80 transition-colors text-xl leading-none"
+            aria-label="Schließen"
+          >&times;</button>
+        </div>
+      `;
+
+      // Close on backdrop click
+      dialog.addEventListener('click', (e) => {
+        if (e.target === dialog) dialog.close();
+      });
+
+      // Close button
+      dialog.querySelector('button')?.addEventListener('click', () => dialog.close());
+
+      // Insert dialog after the image
+      img.after(dialog);
+
+      // Open on image click
+      img.addEventListener('click', () => dialog.showModal());
+    });
+  });
+</script>

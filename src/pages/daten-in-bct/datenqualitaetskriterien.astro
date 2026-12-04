@@ -1,0 +1,157 @@
+---
+import { datenqualitaetskriterienContent } from "@/data/datenqualitaetskriterien-page";
+import ScoreMatrix from "@/components/shared/data-display/ScoreMatrix.astro";
+import RootLayout from "@/layouts/RootLayout.astro";
+import PageFooter from "@/components/shared/layout/PageFooter.astro";
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": datenqualitaetskriterienContent.title,
+  "description": datenqualitaetskriterienContent.description,
+  "url": `${Astro.url.origin}/daten-in-bct/datenqualitaetskriterien`
+};
+---
+
+<RootLayout 
+  title={datenqualitaetskriterienContent.title} 
+  description={datenqualitaetskriterienContent.description}
+  canonical={`${Astro.url.origin}/daten-in-bct/datenqualitaetskriterien`}
+  structuredData={structuredData}
+>
+  <div class="">
+    <h1 class="text-4xl font-bold mb-6">{datenqualitaetskriterienContent.title}</h1>
+
+    <div class="h-8"></div>
+
+    <section id="bewertungsmatrix" class="mb-12">
+      <h2 class="text-2xl font-bold mb-4">Bewertungsmatrix – Grundlage für eine gute Datenqualität</h2>
+      <p class="text-lg text-muted-foreground leading-relaxed mb-8">
+        {datenqualitaetskriterienContent.intro}
+      </p>
+
+      <p class="text-base leading-relaxed mb-4">
+        Diese Matrix unterteilt die Datenfelder in drei Qualitätsstufen:
+      </p>
+      <ul class="list-disc pl-6 space-y-2 mb-12">
+        <li><span class="text-red-600 font-semibold">Rot = unzureichend</span></li>
+        <li><span class="text-yellow-600 font-semibold">Gelb = gut</span></li>
+        <li><span class="text-green-600 font-semibold">Grün = sehr gut</span></li>
+      </ul>
+
+      <p class="text-base leading-relaxed mb-12">
+        Jedes ausgefüllte Datenfeld erhöht den Gesamtwert des Datensatzes. Die Matrix unterscheidet dabei essenzielle
+        Basisinformationen (z.B. Adresse, Öffnungszeiten) von weiterführenden Angaben (z.B. Barrierefreiheit,
+        Schlagwörter, Zusatzinfos). So entsteht ein systematisches Bild der Vollständigkeit.
+      </p>
+
+      <div class="mt-12 mb-20 overflow-auto">
+        <ScoreMatrix />
+      </div>
+    </section>
+
+    <section id="content-score-berechnung" class="mb-20">
+      <h2 class="text-2xl font-bold mb-4">Berechnung des ContentScore in der BCT</h2>
+      <p class="text-base leading-relaxed mb-12">
+        Der Content Score in der BayernCloud Tourismus (BCT) ist weit mehr als nur eine Zahl – er dient als zentrales
+        Analyse- und Orientierungstool für die Qualität touristischer Daten. Bewertet wird die Vollständigkeit von
+        Datensätzen wie POIs, Touren oder Veranstaltungen auf einer Skala von 0 bis 100 Punkten. Dabei liegt der Fokus
+        auf strukturierten, offenen Daten, die über ein DMS bereitgestellt werden.
+      </p>
+
+      <div class="grid grid-cols-1 gap-4 md:grid-cols-[auto_1fr]">
+        <div>
+          <span class="font-semibold">0 Punkte:</span>
+        </div>
+        <div class="text-muted-foreground">
+          Der Datensatz erfüllt nicht die Mindestanforderungen – das ist bereits dann der Fall, wenn auch nur eines der
+          rot markierten Pflichtfelder, z.B. die Geokoordinaten oder der Rechteinhaber, fehlt. Selbst wenn alle
+          anderen Informationen vollständig vorhanden sind, ergibt sich daraus ein Score von 0.
+        </div>
+
+        <div>
+          <span class="font-semibold">70 Punkte:</span>
+        </div>
+        <div class="text-muted-foreground">
+          Datensatz gilt als "gut" gepflegt
+        </div>
+
+        <div>
+          <span class="font-semibold">100 Punkte:</span>
+        </div>
+        <div class="text-muted-foreground">
+          Alle vorgesehenen Felder gepflegt → "sehr gut"
+        </div>
+      </div>
+    </section>
+
+    <section id="guter-content-score">
+      <h3 class="text-xl font-bold mb-4">Wie erreicht man einen guten Content Score?</h3>
+      <p class="text-base leading-relaxed mb-4">
+        Ein hoher Score ist das Ergebnis einer <span class="font-semibold"
+          >regelmäßigen, strukturierten und vollständigen Datenpflege</span
+        >. Entscheidend sind:
+      </p>
+      <ul class="list-disc pl-6 space-y-2">
+        <li>Pflege der Beschreibungstexte (Lang- und Kurztext)</li>
+        <li>Aktuelle Geokoordinaten</li>
+        <li>Lückenlose Lizenzierung von Texten und Bildern</li>
+        <li>Angabe des Rechteinhabers</li>
+        <li>Regelmäßige Aktualisierung der Öffnungszeiten</li>
+        <li>Zuweisung relevanter Keywords und Attribute (z. B. „barrierefrei", „kinderwagengeeignet")</li>
+      </ul>
+
+      <div class="mt-6 p-4 bg-blue-50 dark:bg-blue-950 border border-blue-200 dark:border-blue-800 rounded-lg flex gap-3">
+        <div class="text-2xl">💡</div>
+        <div>
+          <p class="font-semibold">Wichtig:</p>
+          <p class="text-sm text-muted-foreground">
+            Die Pflege findet <span class="font-semibold">ausschließlich im eigenen System</span> statt. Die BCT
+            übernimmt die Daten über standardisierte Schnittstellen – Änderungen werden beim täglichen Import
+            aktualisiert.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="content-score-mehrwert" class="mt-20">
+      <h3 class="text-xl font-bold mb-4">Welchen Mehrwert bietet der Content Score?</h3>
+      <ul class="space-y-3">
+        <li>
+          <span class="font-semibold">Transparenz:</span>
+          <span class="text-muted-foreground">Schnelle Übersicht zur Datenqualität pro Datensatz</span>
+        </li>
+        <li>
+          <span class="font-semibold">Effizienz:</span>
+          <span class="text-muted-foreground">Gezielte Verbesserung einzelner Felder statt blinder Datenpflege</span>
+        </li>
+        <li>
+          <span class="font-semibold">Strategie:</span>
+          <span class="text-muted-foreground">Grundlage für datenbasierte Entscheidungen</span>
+        </li>
+        <li>
+          <span class="font-semibold">Sichtbarkeit:</span>
+          <span class="text-muted-foreground"
+            >Besser gepflegte Inhalte werden bevorzugt ausgespielt – z.B. in der "entdecke.bayern"-App, Widgets oder
+            Partnerportalen</span
+          >
+        </li>
+        <li>
+          <span class="font-semibold">Qualität für Gäste:</span>
+          <span class="text-muted-foreground"
+            >Höhere Datenqualität führt zu besseren Nutzererfahrungen und mehr Vertrauen in die bereitgestellten
+            Informationen</span
+          >
+        </li>
+      </ul>
+
+      <p class="mt-6 text-base leading-relaxed">
+        Der Content Score unterstützt dabei, <span class="font-semibold">einen kontinuierlichen Verbesserungsprozess</span>
+        zu etablieren – ohne den Anspruch, sofort perfekte Datensätze zu haben. Ziel ist es, datenbasiert zu erkennen,
+        <span class="font-semibold">wo es sich lohnt, nachzuschärfen</span>.
+      </p>
+    </section>
+
+    <PageFooter />
+  </div>
+</RootLayout>

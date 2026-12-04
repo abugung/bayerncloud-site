@@ -1,0 +1,74 @@
+---
+import RootLayout from "@/layouts/RootLayout.astro";
+import PageFooter from "@/components/shared/layout/PageFooter.astro";
+import { ArrowRight } from 'lucide-react';
+import { getLink } from '@/lib/links-utils';
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Daten Liefern",
+  "description": "Erfahren Sie, wie Sie Ihre touristischen Daten an die BayernCloud Tourismus liefern können. Informationen zu Datenpflege, Anforderungen und technischen Standards.",
+  "url": `${Astro.url.origin}/daten-liefern`
+};
+---
+
+<RootLayout 
+  title="Daten Liefern"
+  description="Erfahren Sie, wie Sie Ihre touristischen Daten an die BayernCloud Tourismus liefern können."
+  canonical={`${Astro.url.origin}/daten-liefern`}
+  structuredData={structuredData}
+>
+  <div>
+    <!-- Hero Section -->
+    <div class="mb-16">
+      <h1 class="text-4xl font-bold mb-4">Daten Liefern</h1>
+      <p class="text-xl text-muted-foreground leading-relaxed">
+        Die BayernCloud Tourismus lebt von hochwertigen, strukturierten und vollständigen Daten. Auf dieser Seite finden Sie alle Informationen, 
+        die Sie benötigen, um Ihre touristischen Daten erfolgreich an die BayernCloud zu liefern.
+      </p>
+    </div>
+
+    <!-- Main Content Section -->
+    <section>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- Datenpflege Card -->
+        <div class="rounded-lg border p-8 hover:shadow-lg transition-shadow">
+          <h2 class="text-2xl font-semibold mb-3">Datenpflege</h2>
+          <p class="text-muted-foreground mb-6 leading-relaxed">
+            Erfahren Sie alles über die professionelle Verwaltung und Qualitätssicherung Ihrer touristischen Daten. 
+            Von Beschreibungstexten bis zur Datenpflegestrategie – hier finden Sie umfassende Leitfäden und Best Practices.
+          </p>
+          <a 
+            href={getLink('internal-daten-liefern-datenpflege')} 
+            class="inline-flex items-center gap-2 text-primary hover:text-primary/80 font-semibold transition-colors"
+          >
+            Zu den Datenpflege-Ressourcen
+            <ArrowRight size={20} className="inline" />
+          </a>
+        </div>
+
+        <!-- Additional Info Card -->
+        <div class="rounded-lg border p-8 bg-muted/50">
+          <h3 class="text-xl font-semibold mb-3">Erste Schritte</h3>
+          <ul class="space-y-3 text-muted-foreground">
+            <li class="flex gap-2">
+              <span class="text-primary font-bold">→</span>
+              <span>Verstehen Sie die Anforderungen an hochwertige Daten</span>
+            </li>
+            <li class="flex gap-2">
+              <span class="text-primary font-bold">→</span>
+              <span>Lernen Sie Best Practices für Ihre Datenpflege</span>
+            </li>
+            <li class="flex gap-2">
+              <span class="text-primary font-bold">→</span>
+              <span>Nutzen Sie unsere Ressourcen und Leitfäden</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <PageFooter />
+  </div>
+</RootLayout>

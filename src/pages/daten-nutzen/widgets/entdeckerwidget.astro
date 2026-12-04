@@ -1,0 +1,167 @@
+---
+import RootLayout from '@/layouts/RootLayout.astro';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import PageFooter from '@/components/shared/layout/PageFooter.astro';
+import { DatasetSelectionTabs } from '@/components/widgets/entdeckerwidget/DatasetSelectionTabs';
+import { WidgetConfigTabsWithImages } from '@/components/widgets/entdeckerwidget/WidgetConfigTabsWithImages';
+import { PrivacyNoticeAccordion } from '@/components/widgets/entdeckerwidget/PrivacyNoticeAccordion';
+import { entdeckerwidgetData } from '@/data/entdeckerwidget';
+import { Building, Footprints, Map, AlertTriangle } from 'lucide-react';
+import EntdeckerWidgetDemo from '@/components/map/EntdeckerWidget.astro';
+
+// Configuration images
+import configBild1 from '@/images/entdeckerwidget/EntdeckerConfig1.png';
+import configBild2 from '@/images/entdeckerwidget/EntdeckerConfig2.png';
+import configBild3 from '@/images/entdeckerwidget/EntdeckerConfig3.png';
+import configBild4 from '@/images/entdeckerwidget/EntdeckerConfig4.png';
+import configBild5 from '@/images/entdeckerwidget/EntdeckerConfig5.png';
+import configBild6 from '@/images/entdeckerwidget/EntdeckerConfig6.png';
+
+const configImages = [configBild1, configBild2, configBild3, configBild4, configBild5, configBild6];
+
+// Icon mapping
+const iconMap: Record<string, any> = {
+  Building,
+  Footprints,
+  Map,
+};
+
+const getIcon = (iconName: string) => iconMap[iconName];
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Entdecker-Widget",
+  "description": "Widget zur Integration von interaktiven Touren und Attraktionsdaten",
+  "url": `${Astro.url.origin}/daten-nutzen/widgets/entdeckerwidget`,
+  "applicationCategory": "Widget"
+};
+---
+
+<RootLayout 
+  title="Entdecker-Widget" 
+  description="Entdecken Sie das Entdecker-Widget: Ein vielseitiges Tool zur Integration von BayernCloud Tourismus Daten in Ihre Webseite. Erfahren Sie mehr über die Funktionen, Konfiguration und Integrationsmöglichkeiten dieses benutzerfreundlichen Widgets."
+  canonical={`${Astro.url.origin}/daten-nutzen/widgets/entdeckerwidget`}
+  structuredData={structuredData}
+>
+  <div class="">
+    <!-- Header -->
+    <h1 class="text-4xl font-bold mb-2">{entdeckerwidgetData.overview.title}</h1>
+    <p class="text-xl text-muted-foreground mb-12">{entdeckerwidgetData.overview.subtitle}</p>
+    <p class="text-lg text-muted-foreground mb-8 leading-relaxed">
+      {entdeckerwidgetData.overview.description}
+    </p>
+
+    <!-- Use Cases Section -->
+    <section class="mb-20">
+      <h2 class="text-3xl font-bold mb-8">Anwendungsmöglichkeiten</h2>
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {entdeckerwidgetData.useCases.map((useCase) => {
+          const IconComponent = getIcon(useCase.icon);
+          return (
+            <Card className="transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
+              <CardHeader>
+                {IconComponent && <IconComponent className="text-bayern-himmelblau mb-4" size={32} />}
+                <CardTitle>{useCase.title}</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p class="text-base text-muted-foreground">{useCase.description}</p>
+              </CardContent>
+            </Card>
+          );
+        })}
+      </div>
+    </section>
+
+    <!-- Configuration Section -->
+    <section class="mb-20">
+      <h2 class="text-3xl font-bold mb-8">{entdeckerwidgetData.configuration.endpoint.title}</h2>
+      
+      <!-- Endpoint Config -->
+      <div class="mb-16">
+        <p class="text-lg mb-4 mt-8">{entdeckerwidgetData.configuration.endpoint.description}</p>
+        <div class="rounded-lg bg-muted/60 p-4 mb-6">
+          <p class="text-base font-semibold mb-2 flex items-center gap-2">
+            <AlertTriangle className="text-yellow-600" size={18} />
+            Anforderung
+          </p>
+          <p class="text-base">{entdeckerwidgetData.configuration.endpoint.requirement}</p>
+          <p class="text-base"><a href="/kontakt" class="text-bayern-himmelblau hover:underline">{entdeckerwidgetData.configuration.endpoint.contact}</a></p>
+        </div>
+
+        <h3 class="text-xl font-bold mb-6">{entdeckerwidgetData.configuration.endpoint.sections[0].title}</h3>
+        <p class="text-muted-foreground mb-4">
+          {entdeckerwidgetData.configuration.endpoint.sections[0].description}
+        </p>
+        <p class="text-sm italic mb-6" set:html={entdeckerwidgetData.configuration.endpoint.sections[0].intro}></p>
+
+        <DatasetSelectionTabs client:load options={entdeckerwidgetData.configuration.endpoint.sections[0].options} />
+      </div>
+
+      <!-- Widget Configuration -->
+      <h3 class="text-3xl font-bold mb-8">{entdeckerwidgetData.configuration.widget.title}</h3>
+      
+      <div>
+        <WidgetConfigTabsWithImages client:load tabs={entdeckerwidgetData.configuration.widget.tabs} images={configImages} />
+      </div>
+    </section>
+
+    <!-- Integration Section -->
+    <section class="mb-20">
+      <h2 class="text-3xl font-bold mb-8">{entdeckerwidgetData.integration.title}</h2>
+      
+      <div class="space-y-6">
+        {entdeckerwidgetData.integration.steps.map((step) => (
+          <Card key={step.number} className="border-l-4 border-l-bayern-himmelblau max-w-(--breakpoint-lg)">
+            <CardHeader>
+              <div class="flex items-start gap-4">
+                <div class="flex h-10 w-10 items-center justify-center rounded-full bg-bayern-himmelblau text-white font-bold text-lg shrink-0">
+                  {step.number}
+                </div>
+                <div class="flex-1">
+                  <CardTitle className="text-lg">{step.title}</CardTitle>
+                  <CardDescription className="mt-2">{step.description}</CardDescription>
+                </div>
+              </div>
+            </CardHeader>
+          </Card>
+        ))}
+      </div>
+    </section>
+
+    <!-- Privacy Notice Section -->
+    <section class="mb-20">
+      <h2 class="text-3xl font-bold mb-8">{entdeckerwidgetData.privacyNotice.title}</h2>
+      
+      <PrivacyNoticeAccordion
+        client:load
+        content={entdeckerwidgetData.privacyNotice.content}
+        textProposal={entdeckerwidgetData.privacyNotice.textProposal}
+        privacyLink={entdeckerwidgetData.privacyNotice.privacyLink}
+      />
+    </section>
+
+    <!-- Live Demo Section -->
+    <section class="mb-20 hidden lg:block">
+      <h2 class="text-3xl font-bold mb-8">Live-Demo</h2>
+      <p class="text-lg text-muted-foreground mb-8">
+        Die Vorschau zeigt exemplarisch, wie das Entdecker-Widget auf einer Webseite eingebunden werden kann. Zur
+        Veranschaulichung werden lediglich einige wenige Datensätze genutzt. In eurer individuellen Widget-Einbindung entscheidet ihr
+        individuell über die BayernCloud Tourismus, welche Inhalte ausgespielt werden – z. B. bestimmte Kategorien wie Attraktionen,
+        Touren oder Cafés.
+      </p>
+      <div class="max-w-7xl">
+        <EntdeckerWidgetDemo />
+      </div>
+    </section>
+
+    <!-- Quality Improvement Section -->
+    <section class="rounded-lg border border-border bg-linear-to-r from-bayern-himmelblau/5 to-bayern-royalblau/5 p-8">
+      <h2 class="text-2xl font-bold mb-4">{entdeckerwidgetData.improvement.title}</h2>
+      <p class="text-muted-foreground leading-relaxed" set:html={entdeckerwidgetData.improvement.content}></p>
+    </section>
+
+    <!-- Footer -->
+    <PageFooter />
+  </div>
+</RootLayout>

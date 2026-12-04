@@ -1,0 +1,244 @@
+---
+import LinkExternal from '@/components/shared/links/LinkExternal.astro';
+import RootLayout from '@/layouts/RootLayout.astro';
+import PageLayout from '@/layouts/PageLayout.astro';
+import PageFooter from '@/components/shared/layout/PageFooter.astro';
+import { AuslastungsdatenTabs, PaginationExample } from '@/components/shared/data-display/AuslastungsdatenTabs';
+
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Info, List, Users, Car, Footprints, MapPin, Code, BookOpen, Terminal } from 'lucide-react';
+
+export const prerender = true;
+
+const responseExample2 = {
+  meta: {
+    total: 6963,
+    pages: 279,
+    collection: {
+      id: '36a736f7-9e2d-4be5-b0f0-45ada2ff7013',
+      name: 'Aktuelle Open Data Veranstaltungen',
+      slug: 'list_current_events'
+    }
+  },
+  links: {
+    next: 'https://data.bayerncloud.digital/api/v4/endpoints/36a736f7-9e2d-4be5-b0f0-45ada2ff7013?page%5Bnumber%5D=2&page%5Bsize%5D=25'
+  }
+};
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "name": "Auslastungsdaten Dokumentation",
+  "description": "Abfragen von Auslastungen aus der BCT",
+  "url": `${Astro.url.origin}/docs/anleitungen/auslastungsdaten`
+};
+---
+
+<script type='module' src='https://widgets.bayerncloud.digital/v3/map/assets/widget.js' defer></script>
+
+<style>
+  .do-whitespace pre,
+  .do-whitespace code {
+    white-space: normal;
+  }
+  aside nav {
+    transition: all 0.3s ease;
+    will-change: position, top;
+  }
+</style>
+
+<RootLayout
+  title='Auslastungsdaten Dokumentation'
+  description='Abfragen von Auslastungen aus der BCT'
+  canonical={`${Astro.url.origin}/docs/anleitungen/auslastungsdaten`}
+  structuredData={structuredData}
+>
+  <PageLayout title='Auslastungsdaten' heading='Auslastungsdaten' subheading='Wie können Auslastungen aus der BCT abgefragt werden'>
+    {/* Overview Section */}
+    <section id='overview' class='scroll-mt-32 space-y-6'>
+      <div class='flex items-center gap-2 mb-6'>
+        <Info className='size-6' />
+        <h2 class='text-2xl font-semibold'>Überblick</h2>
+      </div>
+
+      <p class='text-lg text-muted-foreground'>
+        Diese Dokumentation erklärt, wie Sie Auslastungsdaten über die BayernCloud API abrufen können. Der Endpunkt "list_occupancy"
+        liefert alle Auslastungsobjekte zurück.
+      </p>
+
+      <Card>
+        <CardHeader>Detaillierte Informationen finden Sie in der offiziellen API-Dokumentation:</CardHeader>
+        <CardContent className='pt-0!'>
+          <LinkExternal
+            link='https://data.bayerncloud.digital/docs/api'
+            text='BayernCloud API Dokumentation'
+          />
+        </CardContent>
+      </Card>
+    </section>
+
+    {/* Occupancy Types Section */}
+    <section id='occupancy-types' class='scroll-mt-32 space-y-6 pt-12'>
+      <div class='flex items-center gap-2 mb-6'>
+        <List className='size-6' />
+        <h2 class='text-2xl font-semibold'>Auslastungsobjekte</h2>
+      </div>
+
+      <div class='grid gap-4 md:grid-cols-3'>
+        {
+          [
+            {
+              icon: Users,
+              title: 'Auslastungen',
+              description: 'Anzahl der Personen am aktuellen POI'
+            },
+            {
+              icon: Car,
+              title: 'Parkauslastungen',
+              description: 'Anzahl der parkenden Fahrzeuge am POI'
+            },
+            {
+              icon: Footprints,
+              title: 'Personenzähler',
+              description: 'Anzahl der Personen, die einen Wegpunkt überschritten haben'
+            }
+          ].map((item) => {
+            const IconComponent = item.icon;
+            return (
+              <Card>
+                <CardHeader>
+                  <CardTitle>
+                    <div class='flex items-center gap-3'>
+                      <IconComponent className='size-6' />
+                      {item.title}
+                    </div>
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p class='text-muted-foreground'>{item.description}</p>
+                </CardContent>
+              </Card>
+            );
+          })
+        }
+      </div>
+
+      <div class='rounded-lg border p-4'>
+        <div class='flex items-start gap-3'>
+          <Terminal className='size-6' />
+          <div>
+            <p class='font-semibold'>Info</p>
+            <p class='text-sm text-muted-foreground'>
+              Auslastungsobjekte selbst haben keine Geoinformationen, sondern sind mit einem POI verknüpft. Der POI enthält alle weiteren
+              Informationen, einschließlich Geokoordinaten.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {/* Map Section */}
+    <section id='map' class='scroll-mt-32 space-y-6 pt-12'>
+      <div class='flex items-center gap-2 mb-6'>
+        <MapPin className='size-6' />
+        <h2 class='text-2xl font-semibold'>Standorte von Auslastungsobjekten</h2>
+      </div>
+      <p>Diese Karte zeigt die Standorte aller Auslastungsobjekte:</p>
+      <div class='map-container my-2 max-h-[400px] overflow-hidden 2xl:max-h-[550px]'>
+        <datacycle-widget
+          widget-identifier='dc-demo/collection'
+          api-endpoint='3e8cf6dd-e96e-4aa2-bbca-932e04d45688'
+          widget-type='map'
+          show-widget-footer='false'
+          language='de'
+          locale='de'
+          detail-view='false'
+          map-side-panel-style='both'
+          map-show-nested-geo-objects='false'
+          map-enable-clustering='false'
+          map-enable-perimeter-filter='false'
+          map-center='11.576124, 48.137154'
+          map-enable-concept-filter='false'
+          map-concept-scheme-filter-ids='46b5ba65-a569-42ae-9b31-6e57f011e344'
+          map-concept-scheme-for-icons='46b5ba65-a569-42ae-9b31-6e57f011e344'
+          map-enable-fulltext-search='false'
+          map-icon-size='20'
+          map-tour-render-type='icon'
+          crop-image='true'
+        >
+        </datacycle-widget>
+      </div>
+      <p class='mt-4'>
+        So binden Sie ein solches Kartenwidget auch auf Ihrer Seite ein:
+        <a href='/daten-nutzen/widgets/kartenwidget' class='text-primary hover:underline'>Kartenwidget Dokumentation</a>
+      </p>
+    </section>
+
+    <section id='api-examples' class='scroll-mt-32 space-y-6 pt-12'>
+      <div class='flex items-center gap-2 mb-6'>
+        <Code className='size-6' />
+        <h2 class='text-2xl font-semibold'>API Beispiele</h2>
+      </div>
+      <AuslastungsdatenTabs client:load />
+    </section>
+
+    {/* Pagination Section */}
+    <section id='pagination' class='mb-12 scroll-mt-32 space-y-6 pt-12'>
+      <h2 class='mb-4 flex items-center gap-2 text-2xl font-semibold'>
+        <BookOpen className='size-6' />
+        <span>Pagination</span>
+      </h2>
+
+      <p class='mt-3'>Die API unterstützt Pagination für große Datenmengen:</p>
+      <ul class='my-2 list-disc space-y-2 pl-5'>
+        <li>
+          Die Gesamtanzahl wird im <code class='mx-1 rounded-sm bg-gray-100 px-1.5 py-0.5 dark:bg-gray-800'>meta.total</code> Attribut zurückgegeben.
+        </li>
+        <li>
+          Die Anzahl der Seiten finden Sie im <code class='mx-1 rounded-sm bg-gray-100 px-1.5 py-0.5 dark:bg-gray-800'>meta.pages</code> Attribut.
+        </li>
+        <li>
+          Links zur nächsten und vorherigen Seite sind im <code class='mx-1 rounded-sm bg-gray-100 px-1.5 py-0.5 dark:bg-gray-800'>links</code> Attribut enthalten.
+        </li>
+      </ul>
+
+      <div class='mt-6'>
+        <PaginationExample response={responseExample2} client:load />
+
+        <div class='do-whitespace mt-4 rounded-lg p-4 shadow-xs'>
+          <h3 class='font-medium'>Tipps zur Verwendung der Pagination</h3>
+          <p class='mt-3'>1. Rufen Sie zunächst den Endpunkt ab, um die Gesamtanzahl zu erhalten:</p>
+          <pre
+            class='mt-3 overflow-x-auto rounded-lg bg-gray-100 p-4 text-xs dark:bg-[#001f47]'>
+            <code class="language-http">GET https://data.bayerncloud.digital/api/v4/endpoints/list_occupancy</code>
+          </pre>
+          <p class='mt-3'>2. Rufen Sie dann den Gesamtbestand ab oder blättern Sie seitenweise durch:</p>
+          <pre
+            class='mt-3 overflow-x-auto rounded-lg bg-gray-100 p-4 text-xs dark:bg-[#001f47]'>
+              <code class="language-http">GET https://data.bayerncloud.digital/api/v4/endpoints/list_occupancy?page[size]=191</code>
+            </pre>
+          <pre
+            class='mt-3 overflow-x-auto rounded-lg bg-gray-100 p-4 text-xs dark:bg-[#001f47]'>
+            <code class="language-http">GET https://data.bayerncloud.digital/api/v4/endpoints/list_occupancy?page[number]=2&page[size]=25</code>
+          </pre>
+        </div>
+      </div>
+    </section>
+  </PageLayout>
+
+  <PageFooter />
+ 
+  <style lang='scss' is:inline>
+    datacycle-widget,
+    #datacycle-widget,
+    .dc-map-container,
+    .maplibregl-map.mapboxgl-map {
+      display: block;
+      width: 100%;
+      height: 550px !important;
+    }
+    .map-filter-overlay {
+      z-index: 1 !important;
+    }
+  </style>
+</RootLayout>

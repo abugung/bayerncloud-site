@@ -1,0 +1,79 @@
+---
+import PageFooter from '@/components/shared/layout/PageFooter.astro';
+import RootLayout from '@/layouts/RootLayout.astro';
+import { getCollection } from 'astro:content';
+
+const apiExamples = await getCollection('api-examples');
+const sorted = apiExamples.sort((a, b) => (a.data.order ?? 0) - (b.data.order ?? 0));
+
+const specUrl = 'https://data.bayerncloud.digital/docs/api/contents/specification';
+let specContent = '';
+try {
+  const res = await fetch(specUrl);
+  if (res.ok) {
+    const html = await res.text();
+    const match = html.match(/<code class="json">([\s\S]*?)<\/code>/);
+    if (match) {
+      specContent = match[1].replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/&quot;/g, '"').trim();
+    }
+  }
+} catch (_) { /* fallback: section won't render */ }
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "API Anfrage Beispiele",
+  "description": "Erkunden Sie praktische Beispiele für API-Anfragen zur BayernCloud Tourismus API.",
+  "url": `${Astro.url.origin}/docs/api-examples`,
+  "mainEntity": {
+    "@type": "ItemList",
+    "itemListElement": sorted.map((example, index) => ({
+      "@type": "ListItem",
+      "position": index + 1,
+      "name": example.data.title,
+      "description": example.data.description,
+      "url": `${Astro.url.origin}/docs/api-examples/${example.id}`
+    }))
+  }
+};
+---
+
+<RootLayout 
+  title="API Anfrage Beispiele" 
+  description="Erkunden Sie praktische Beispiele für API-Anfragen zur BayernCloud Tourismus API."
+  canonical={`${Astro.url.origin}/docs/api-examples`}
+  structuredData={structuredData}
+>
+  <div class="">
+    <div class="mb-12">
+      <h1 class="text-3xl font-bold mb-2">API Anfrage Beispiele</h1>
+      <p class="font-semibold text-primary mb-6 uppercase">RUND UM DIE BAYERNCLOUD TOURISMUS.</p>
+      <p class="text-gray-600 dark:text-gray-400 text-lg">Erkunden Sie praktische Beispiele für API-Anfragen zur BayernCloud Tourismus API.</p>
+    </div>
+
+    {specContent && (
+    <details class="mb-8 border border-gray-200 dark:border-gray-800 rounded-lg">
+      <summary class="cursor-pointer select-none p-4 lg:p-6 font-semibold text-bayern-royalblau dark:text-bayern-lichtblau hover:bg-gray-50 dark:hover:bg-gray-900 transition rounded-lg">
+        API Spezifikation anzeigen
+        <span class="text-sm font-normal text-gray-500 dark:text-gray-400 ml-2">
+          (<a href={specUrl} target="_blank" rel="noopener noreferrer" class="underline hover:text-bayern-royalblau dark:hover:text-bayern-lichtblau">Quelle</a>)
+        </span>
+      </summary>
+      <div class="p-4 lg:p-6 pt-0 lg:pt-0 overflow-x-auto">
+        <pre class="text-sm bg-gray-50 dark:bg-gray-900 rounded-md p-4 overflow-x-auto"><code class="language-json">{specContent}</code></pre>
+      </div>
+    </details>
+    )}
+
+    <div class="grid gap-4 lg:grid-cols-2">
+      {sorted.map((example) => (
+        <a href={`/docs/api-examples/${example.id}`} class="block p-4 lg:p-6 border border-gray-200 dark:border-gray-800 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-900 transition">
+          <h2 class="text-xl font-semibold text-bayern-royalblau dark:text-bayern-lichtblau mb-2">{example.data.title}</h2>
+          <p class="text-gray-600 dark:text-gray-400">{example.data.description}</p>
+        </a>
+      ))}
+    </div>
+
+    <PageFooter />
+  </div>
+</RootLayout>

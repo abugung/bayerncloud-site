@@ -1,0 +1,151 @@
+---
+import RootLayout from '@/layouts/RootLayout.astro';
+import PageLayout from '@/layouts/PageLayout.astro';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { ArrowRight, CheckCircle2, RotateCw, Code, Eye, Palette } from 'lucide-react';
+import PageFooter from '@/components/shared/layout/PageFooter.astro';
+import { WidgetConfiguration } from '@/components/widgets/WidgetConfiguration';
+import { widgetsPageData } from '@/data/widgets-page';
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Widgets",
+  "description": "Entdecke eine Auswahl an Widgets zur Integration von BayernCloud Tourismus Daten.",
+  "url": `${Astro.url.origin}/daten-nutzen/widgets`
+};
+
+const widgets = [
+  {
+    title: "Entdecker-Widget",
+    description: "Mit diesem Tool können interaktive Touren, POIs, Attraktionen und vieles mehr in eine Webseite eingebunden werden. Das Widget aktualisiert sich automatisch mit den aktuellen Informationen aus der BayernCloud Tourismus.",
+    url: "/daten-nutzen/widgets/entdeckerwidget",
+    features: ["Interaktive Touren", "POIs und Attraktionen", "Automatische Aktualisierung"],
+  },
+  {
+    title: "Karten-Widget",
+    description: "Zeige touristische Daten auf einer interaktiven Karte an. Ideal für die Darstellung von Standorten, Routen und räumlichen Informationen aus der BayernCloud Tourismus.",
+    url: "/daten-nutzen/widgets/kartenwidget",
+    features: ["Interaktive Kartendarstellung", "Standortanzeige", "Filteroptionen"],
+  },
+  {
+    title: "Veranstaltungs-Widget",
+    description: "Präsentiere alle relevanten Veranstaltungen und Events aus deiner Region direkt auf deiner Webseite. Die Daten werden automatisch aus der BayernCloud Tourismus aktualisiert.",
+    url: "/daten-nutzen/widgets/veranstaltungswidget",
+    features: ["Veranstaltungskalender", "Ticketinformationen", "Kategoriefilter"],
+  },
+  {
+    title: "Wintersport-Widget",
+    description: "Das Wintersportwidget der BayernCloud Tourismus ermöglicht die Darstellung von Echtzeit-Daten aus rund 200 Wintersportgebieten Bayerns. Von Schneehöhen über geöffnete Lifte bis hin zu gespurten Loipen.",
+    url: "/daten-nutzen/widgets/wintersportwidget",
+    features: ["Echtzeit-Schneehöhen", "Liftinformationen", "Loipenstatus"],
+  },
+];
+---
+
+<RootLayout 
+  title="Widgets" 
+  description="Integriere BayernCloud Tourismus Daten mit unseren Widgets in deine Webseite. Vollständig konfigurierbar und automatisch aktualisierbar."
+  canonical={`${Astro.url.origin}/daten-nutzen/widgets`}
+  structuredData={structuredData}
+>
+  <PageLayout title="Widgets" heading="BayernCloud Tourismus Widgets" subheading="">
+    <div>
+      <!-- Introduction -->
+      <section class="max-w-4xl mb-4">
+        <p class="text-xl text-muted-foreground leading-relaxed mb-6">
+          Mit den Widgets der BayernCloud Tourismus können touristische Daten einfach und zuverlässig in deine Webseite integriert werden. Die Widgets aktualisieren sich automatisch – ohne zusätzlichen Aufwand für dich.
+        </p>
+        <p class="text-lg text-muted-foreground leading-relaxed">
+          Wähle einfach das Widget aus, das zu deinen Anforderungen passt, konfiguriere die gewünschten Inhalte und integriere es in deine Webseite.
+        </p>
+      </section>
+
+      <!-- Was sind Widgets? -->
+      <section class="mb-8 scroll-mt-20">
+        <div class="space-y-4 p-4 pl-0! text-lg leading-relaxed md:p-6 lg:p-8">
+          <h2 class="text-3xl font-bold mb-6">{widgetsPageData.whatAreWidgets.title}</h2>
+          <div class="space-y-2 text-lg">
+            {widgetsPageData.whatAreWidgets.items.map((item) => (
+              <div class="flex items-start gap-3">
+                <CheckCircle2 className="size-7 shrink-0 text-bayern-himmelblau dark:text-bayern-lichtblau" />
+                <span>{item}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- Widget Advantages -->
+      <section class="mb-8 scroll-mt-20">
+        <h2 class="text-3xl font-bold mb-8">{widgetsPageData.advantages.title}</h2>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-8">
+          {widgetsPageData.advantages.items.map((item) => {
+            const IconComponent = item.icon === 'RotateCw' ? RotateCw : 
+                                 item.icon === 'Code' ? Code : 
+                                 item.icon === 'Eye' ? Eye : 
+                                 item.icon === 'Palette' ? Palette : null;
+            return (
+              <div class="flex items-start gap-4 p-4 rounded-lg border border-gray-100 bg-white dark:border-gray-800 dark:bg-gray-900">
+                <div class="inline-flex items-center rounded-full border px-3 py-1.5 text-xs font-semibold bg-secondary hover:bg-secondary/80 border-transparent text-bayern-himmelblau dark:text-bayern-lichtblau shrink-0">
+                  {IconComponent && <IconComponent className="size-5" />}
+                </div>
+                <div>
+                  <h3 class="text-lg font-medium mb-2">{item.title}</h3>
+                  <p class="text-base text-muted-foreground">{item.description}</p>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      <!-- Configuration Options -->
+      <section class="mb-8 scroll-mt-20">
+        <h2 class="text-3xl font-bold mb-8">{widgetsPageData.configuration.title}</h2>
+        <WidgetConfiguration client:load options={widgetsPageData.configuration.options} />
+      </section>
+
+      <!-- Widget Grid -->
+      <section>
+        <h2 class="text-3xl font-bold mb-8">Verfügbare Widgets</h2>
+        <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-2">
+          {widgets.map((widget) => (
+            <Card className="transition-all duration-300 hover:shadow-lg hover:-translate-y-1 flex flex-col">
+              <CardHeader>
+                <CardTitle className="text-2xl mb-2">{widget.title}</CardTitle>
+              </CardHeader>
+              <CardContent className="grow space-y-6">
+                <p class="text-base text-muted-foreground leading-relaxed">
+                  {widget.description}
+                </p>
+                
+                <div>
+                  <h4 class="font-semibold text-sm mb-3">Hauptmerkmale:</h4>
+                  <ul class="space-y-2">
+                    {widget.features.map((feature) => (
+                      <li class="text-sm text-muted-foreground flex items-start gap-2">
+                        <span class="text-bayern-himmelblau mt-0.5">✓</span>
+                        {feature}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <a href={widget.url} class="inline-block">
+                  <Button className="w-full group">
+                    Zur Dokumentation
+                    <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  </Button>
+                </a>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      <PageFooter />
+    </div>
+  </PageLayout>
+</RootLayout>

@@ -1,0 +1,81 @@
+---
+import { getCollection } from "astro:content";
+import { Image } from 'astro:assets';
+import RootLayout from "@/layouts/RootLayout.astro";
+import PageFooter from "@/components/shared/layout/PageFooter.astro";
+import culinaryImage from '@/images/culinary-germany-2026.webp';
+import culturelandImage from '@/images/DZT-Cultureland.webp';
+import familyNatureImage from '@/images/FamilyAndFriendsNature.webp';
+import christmasMarketsImage from '@/images/weihnachtsmaerkte-2026.jpg';
+
+const campaigns = await getCollection("teilnahme-dzt-kampagnen");
+const sortedCampaigns = campaigns.sort((a, b) => (a.data.order ?? 999) - (b.data.order ?? 999));
+
+const imageMap: Record<string, any> = {
+  'culinary-germany-2026': culinaryImage,
+  'dzt-cultureland': culturelandImage,
+  'family-friends-nature-2026': familyNatureImage,
+  'weihnachtsmaerkte-2026': christmasMarketsImage,
+};
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Teilnahme an DZT-Kampagnen",
+  "description": "Pflege von Marketingkampagnen - BayernCloud Tourismus",
+  "url": `${Astro.url.origin}/teilnahme-dzt-kampagnen`,
+  "mainEntity": {
+    "@type": "Organization",
+    "name": "BayernCloud Tourismus"
+  }
+};
+---
+
+<RootLayout 
+  title="Teilnahme an DZT-Kampagnen" 
+  description="Pflege von Marketingkampagnen - BayernCloud Tourismus"
+  ogImage="/images/culinary-germany-2026.webp"
+  structuredData={structuredData}
+>
+  <div>
+    <div class="mb-12">
+      <h1 class="text-4xl font-bold mb-4">Teilnahme an DZT-Kampagnen</h1>
+      <p class="text-xl text-muted-foreground leading-relaxed">
+        Integrieren Sie Ihre touristischen Highlights und Events in bundesweite Marketing-Kampagnen der Deutschen Zentrale für Tourismus (DZT).
+      </p>
+    </div>
+
+    <div class="grid gap-8 lg:grid-cols-2">
+      {sortedCampaigns.map((campaign) => (
+        <a href={`/teilnahme-dzt-kampagnen/${campaign.id}`} class="group block rounded-lg border overflow-hidden hover:border-primary hover:shadow-lg transition">
+          {imageMap[campaign.id] && (
+            <div class="relative w-full overflow-hidden bg-muted" style="height: 240px;">
+              <Image src={imageMap[campaign.id]} alt={campaign.data.title} class="w-full h-full object-cover group-hover:scale-105 transition-transform" />
+              {campaign.id === 'weihnachtsmaerkte-2026' && (
+                <span class="absolute bottom-2 right-2 bg-black/70 text-white text-xs px-2 py-1 rounded-sm">
+                  © Kur- und Tourismusbetrieb Bad Wörishofen
+                </span>
+              )}
+              {campaign.id === 'culinary-germany-2026' && (
+                <span class="absolute bottom-2 right-2 bg-black/70 text-white text-xs px-2 py-1 rounded-sm">
+                  CC BY-SA 4.0 • Florian Trykowski • Bayern Tourismus Marketing GmbH
+                </span>
+              )}
+              {campaign.id === 'family-friends-nature-2026' && (
+                <span class="absolute bottom-2 right-2 bg-black/70 text-white text-xs px-2 py-1 rounded-sm">
+                  CC BY-SA 4.0 • Dietmar Denger • Naturpark Altmühltal
+                </span>
+              )}
+            </div>
+          )}
+          <div class="p-6">
+            <h2 class="text-2xl font-bold mb-2 group-hover:text-primary transition">{campaign.data.title}</h2>
+            <p class="text-muted-foreground">{campaign.data.description}</p>
+          </div>
+        </a>
+      ))}
+    </div>
+
+    <PageFooter />
+  </div>
+</RootLayout>

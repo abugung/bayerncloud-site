@@ -1,0 +1,29 @@
+---
+import BctColors from '@/components/shared/layout/BctColors.astro';
+import RootLayout from '@/layouts/RootLayout.astro';
+import PageLayout from '@/layouts/PageLayout.astro';
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Misc",
+  "description": "Miscellaneous utility page",
+  "url": `${Astro.url.origin}/misc`
+};
+---
+
+<RootLayout 
+  title='Misc' 
+  description='Misc Stuff'
+  canonical={`${Astro.url.origin}/misc`}
+  structuredData={structuredData}
+>
+  <PageLayout title='' heading='Misc Stuff' subheading=''>
+    <p class='mb-12 max-w-(--breakpoint-lg) text-bayern-gray'>BayernCloud Tourismus.</p>
+
+    <h2 class='mb-4 text-2xl font-bold'>Colors</h2>
+    <div class="grid gap-6 mb-12 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+      <BctColors />
+    </div>
+  </PageLayout>
+</RootLayout>

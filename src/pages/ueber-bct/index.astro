@@ -1,0 +1,88 @@
+---
+import RootLayout from "@/layouts/RootLayout.astro";
+import PageFooter from "@/components/shared/layout/PageFooter.astro";
+import { Database, Network } from 'lucide-react';
+import { getLink } from '@/lib/links-utils';
+
+const sections = [
+  {
+    title: "Anbindung von Systemen",
+    description: "Erfahren Sie, wie Sie Ihre Systeme und Datenquellen an die BayernCloud Tourismus anbinden können.",
+    icon: Network,
+    href: "internal-anbindung-systeme"
+  },
+  {
+    title: "Daten in BCT",
+    description: "Erhalten Sie eine detaillierte Erklärung der Datensatzstruktur, Standards und Qualitätskriterien.",
+    icon: Database,
+    href: "internal-daten-in-bct"
+  }
+];
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Über die BayernCloud Tourismus",
+  "description": "Umfassende Informationen zur BayernCloud Tourismus, einschließlich Datenstandards, Systemanbindung und Qualitätskriterien.",
+  "url": `${Astro.url.origin}/ueber-bct`
+};
+---
+
+<RootLayout 
+  title="Über die BayernCloud Tourismus"
+  description="Umfassende Informationen zur Struktur, Standards und Anforderungen der BayernCloud Tourismus."
+  canonical={`${Astro.url.origin}/ueber-bct`}
+  structuredData={structuredData}
+>
+  <div>
+    <!-- Hero Section -->
+    <div class="mb-16">
+      <h1 class="text-4xl font-bold mb-4">Über die BayernCloud Tourismus</h1>
+      <p class="text-xl text-muted-foreground leading-relaxed">
+        Die BayernCloud Tourismus ist eine zentrale Plattform für strukturierte und qualitätsgesicherte touristische Daten in Bayern. 
+        Erfahren Sie hier alles über die Architektur, Standards und Anforderungen, die dieser Plattform zugrunde liegen.
+      </p>
+    </div>
+
+    <!-- Sections Grid -->
+    <section class="mb-16">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {sections.map((section) => {
+          const Icon = section.icon;
+          return (
+            <a 
+              href={getLink(section.href)}
+              class="group rounded-lg border p-6 hover:shadow-lg hover:border-primary/50 transition-all"
+            >
+              <div class="flex items-start gap-4 mb-4">
+                <Icon size={28} className="text-primary mt-1 shrink-0" />
+                <h3 class="text-lg font-semibold group-hover:text-primary transition-colors">
+                  {section.title}
+                </h3>
+              </div>
+              <p class="text-muted-foreground text-sm leading-relaxed">
+                {section.description}
+              </p>
+            </a>
+          );
+        })}
+      </div>
+    </section>
+
+    <!-- Info Section -->
+    <section class="bg-muted/30 p-8 rounded-lg">
+      <h2 class="text-2xl font-semibold mb-4">Mehr erfahren</h2>
+      <p class="text-muted-foreground mb-4 leading-relaxed">
+        Die BayernCloud Tourismus verfolgt das Ziel, touristische Daten in Bayern zentral zu verwalten und 
+        verfügbar zu machen. Dazu gehören strukturierte Informationen über Attraktionen, Unterkünfte, Veranstaltungen 
+        und weitere touristische Angebote im Freistaat.
+      </p>
+      <p class="text-muted-foreground leading-relaxed">
+        Auf dieser Seite finden Sie technische Dokumentation, Datenstandards und Informationen zur Systemanbindung, 
+        die Ihnen helfen, von der BayernCloud Tourismus zu profitieren.
+      </p>
+    </section>
+
+    <PageFooter />
+  </div>
+</RootLayout>

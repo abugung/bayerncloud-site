@@ -1,0 +1,12 @@
+---
+interface Props {
+  reason?: string;
+  text: string;
+}
+
+const { reason = "", text } = Astro.props;
+---
+
+<a href={`/kontakt${reason ? `?reason=${reason}` : ""}`} class="text-primary hover:underline">
+  {text}
+</a>

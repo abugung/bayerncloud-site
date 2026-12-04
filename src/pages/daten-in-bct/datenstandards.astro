@@ -1,0 +1,51 @@
+---
+import PageFooter from "@/components/shared/layout/PageFooter.astro";
+import { datenstandardsContent } from "@/data/datenstandards-page";
+import RootLayout from "@/layouts/RootLayout.astro";
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": datenstandardsContent.title,
+  "description": datenstandardsContent.description,
+  "url": `${Astro.url.origin}/daten-in-bct/datenstandards`
+};
+---
+
+<script is:inline src='https://app-staging.onlim.com/dsb/assets/zone.min.js'></script>
+<script is:inline src='https://app-staging.onlim.com/dsb/main.js' data-script-id='onlim-dsb'></script>
+<link rel='stylesheet' href='https://app-staging.onlim.com/dsb/styles.css' data-css-id='onlim-dsb' />
+
+<RootLayout 
+  title={datenstandardsContent.title} 
+  description={datenstandardsContent.description}
+  canonical={`${Astro.url.origin}/daten-in-bct/datenstandards`}
+  structuredData={structuredData}
+>
+  <div class="">
+    <h1 class="text-4xl font-bold mb-4">{datenstandardsContent.title}</h1>
+    <p class="text-lg mb-8 text-muted-foreground leading-relaxed">{datenstandardsContent.intro}</p>
+
+    <div class="h-8"></div>
+    
+    {datenstandardsContent.sections.map((section) => (
+      <section class="mb-8">
+        <h2 class="text-2xl font-bold mb-4">{section.heading}</h2>
+        <p class="text-base leading-relaxed text-muted-foreground mb-4 whitespace-pre-wrap">{section.content}</p>
+      </section>
+    ))}
+
+    <section class="mb-12 rounded-lg border p-6 bg-card/50">
+      <h2 class="text-2xl font-bold mb-2">{datenstandardsContent.specInfo.title}</h2>
+      <p class="text-sm text-muted-foreground">{datenstandardsContent.specInfo.description}</p>
+    </section>
+
+    <div class='mt-8'>
+      <div class='size-full'>
+        <dsb-widget listiri='https://semantify.it/list/CRkyvcqGqeUu'></dsb-widget>
+      </div>
+    </div>
+
+    <PageFooter />
+  </div>
+</RootLayout>

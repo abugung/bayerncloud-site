@@ -1,0 +1,142 @@
+---
+import RootLayout from '@/layouts/RootLayout.astro';
+import ContactForm from '@/components/ContactForm';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import PageFooter from '@/components/shared/layout/PageFooter.astro';
+import { Phone, MapPin } from 'lucide-react';
+
+const TURNSTILE_SITEKEY = import.meta.env.TURNSTILE_SITEKEY || '';
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "BayernCloud Tourismus - Kontakt",
+  "description": "Kontaktiere BayernCloud Tourismus für deine Fragen zur Integration und Unterstützung.",
+  "telephone": "+49 (0) 89 21 23 97 0",
+  "url": `${Astro.url.origin}/kontakt`,
+  "sameAs": [
+    "https://www.facebook.com/bayerncloud",
+    "https://www.twitter.com/bayerncloud"
+  ]
+};
+---
+
+<RootLayout 
+  title="Kontakt" 
+  description="Wir freuen uns auf deine Anfrage. Kontaktiere uns telefonisch, per E-Mail oder über unser Kontaktformular. Unser Team steht bereit, um deine Fragen zu beantworten und dich bei der Integration der BayernCloud Tourismus zu unterstützen."
+  canonical={`${Astro.url.origin}/kontakt`}
+  structuredData={structuredData}
+>
+  <div>
+    <!-- Header -->
+    <h1 class="text-4xl font-bold mb-2">Kontakt</h1>
+    <p class="text-xl text-muted-foreground mb-12">Wir freuen uns auf deine Anfrage</p>
+
+    <!-- Contact Info Cards -->
+    <div class="grid gap-6 md:grid-cols-2 mb-12">
+      <Card>
+        <CardHeader>
+          <div class="flex items-center gap-3 mb-4">
+            <Phone className="text-bayern-himmelblau" size={24} />
+            <CardTitle>Telefon</CardTitle>
+          </div>
+        </CardHeader>
+        <CardContent>
+          <p class="text-sm text-muted-foreground mb-2">Ruf uns an</p>
+          <a href="tel:+498921239770" class="text-bayern-himmelblau hover:underline font-semibold">
+            +49 (0) 89 21 23 97-0
+          </a>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <div class="flex items-center gap-3 mb-4">
+            <MapPin className="text-bayern-himmelblau" size={24} />
+            <CardTitle>Adresse</CardTitle>
+          </div>
+        </CardHeader>
+        <CardContent>
+          <p class="text-sm">
+            Bayern Tourismus Marketing GmbH
+            <br />
+            Arabellastraße 17
+            <br />
+            81925 München
+          </p>
+        </CardContent>
+      </Card>
+    </div>
+
+    <!-- Contact Form Section -->
+    <section class="mb-20">
+      <div class="rounded-lg border border-border bg-card/50 p-8">
+        <h2 class="text-2xl font-bold mb-6">Schreib uns</h2>
+        <p class="text-muted-foreground mb-8">
+          Hast du Fragen zu den Widgets, der API oder möchtest du weitere Informationen erhalten? 
+          Wir beraten dich gerne bei der Integration der BayernCloud Tourismus in deine Plattform.
+        </p>
+
+        <ContactForm client:load sitekey={TURNSTILE_SITEKEY} />
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section>
+      <h2 class="text-3xl font-bold mb-8">Häufig gestellte Fragen</h2>
+      <div class="space-y-4">
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-lg">Wie lange dauert der Integrationsprozess?</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <p class="text-sm text-muted-foreground">
+              Die Integration der Widgets können meist innerhalb weniger Stunden durchgeführt werden. 
+              Der genaue Zeitrahmen hängt von der Komplexität deines Systems ab. 
+              Wir unterstützen dich gerne bei der Implementierung.
+            </p>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-lg">Entstehen Kosten für die Nutzung?</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <p class="text-sm text-muted-foreground">
+              Nein, die Widgets und die API sind kostenfrei nutzbar. 
+              Für API-Token benötigst du lediglich eine kostenlose Registrierung.
+            </p>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-lg">Welcher technische Support wird angeboten?</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <p class="text-sm text-muted-foreground">
+              Wir bieten umfassende Dokumentation, Beispiele und technischen Support. 
+              Kontaktiere unser Team für spezifische Fragen zur Implementierung.
+            </p>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-lg">Kann ich die Widgets an mein Design anpassen?</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <p class="text-sm text-muted-foreground">
+              Ja, die Widgets sind über CSS und Konfigurationsoptionen anpassbar. 
+              Detaillierte Anpassungsmöglichkeiten findet man in der Widget-Dokumentation.
+            </p>
+          </CardContent>
+        </Card>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <PageFooter />
+  </div>
+</RootLayout>

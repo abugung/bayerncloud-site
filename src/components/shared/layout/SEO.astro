@@ -1,0 +1,18 @@
+---
+// src/components/shared/layout/SEO.astro
+interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+}
+
+const { title, description, canonical } = Astro.props;
+const fullUrl = canonical || Astro.url.href;
+---
+
+<title>{`${title} | BayernCloud Tourismus`}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={fullUrl} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={"/og-image.png"} />

@@ -1,0 +1,38 @@
+---
+import { FaqComponent } from '@/components/faq/FaqComponent';
+import RootLayout from '@/layouts/RootLayout.astro';
+import PageFooter from '@/components/shared/layout/PageFooter.astro';
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Häufig gestellte Fragen zur BayernCloud Tourismus",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Erfahren Sie mehr in unseren FAQ-Seiten"
+      }
+    }
+  ]
+};
+---
+
+<RootLayout 
+  title='FAQ' 
+  description='Alle wichtigen Fragen rund um die BayernCloud Tourismus (BCT).'
+  canonical={`${Astro.url.origin}/faq`}
+  structuredData={structuredData}
+>
+  <div>
+    <div class="mb-8">
+      <h1 class="text-4xl font-bold mb-4">FAQ</h1>
+      <p class="text-lg text-muted-foreground leading-relaxed">Alle wichtigen Fragen rund um die BayernCloud Tourismus (BCT).</p>
+    </div>
+
+    <FaqComponent client:only='react' />
+    
+    <PageFooter />
+  </div>
+</RootLayout>

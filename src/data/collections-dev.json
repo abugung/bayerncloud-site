@@ -1,0 +1,717 @@
+{
+  "success": true,
+  "data": [
+    {
+      "name": "Allgäu",
+      "shortId": "H9G9mFsKe",
+      "collectionId": "d12bbbe2-630e-4aed-abd3-9006aed8bb4c",
+      "_count": {
+        "collectionSnapshots": 24
+      }
+    },
+    {
+      "name": "Allgäuer Seenland",
+      "shortId": "nTWoE10vp",
+      "collectionId": "42580bdc-89c2-4947-abd8-b5225276052c",
+      "_count": {
+        "collectionSnapshots": 20
+      }
+    },
+    {
+      "name": "Alpenregion Tegernsee Schliersee",
+      "shortId": "c4bPXwj7Sh",
+      "collectionId": "7257fc31-f97e-4937-bd77-714f8ef481bc",
+      "_count": {
+        "collectionSnapshots": 24
+      }
+    },
+    {
+      "name": "Alpsee-Grünten",
+      "shortId": "z6NsSussq",
+      "collectionId": "a5c92e93-dd4e-4454-8ef2-ab8b9b807957",
+      "_count": {
+        "collectionSnapshots": 4
+      }
+    },
+    {
+      "name": "Bad Füssing",
+      "shortId": "xxZlgsDRkj",
+      "collectionId": "e4f96371-1344-4ee4-bc4f-acecd36bc1cd",
+      "_count": {
+        "collectionSnapshots": 24
+      }
+    },
+    {
+      "name": "Bad Füssing (mein.toubiz)",
+      "shortId": "Kf-6JhJGS",
+      "collectionId": "40d413ec-3783-4d7d-87b1-36146bb0c33f",
+      "_count": {
+        "collectionSnapshots": 13
+      }
+    },
+    {
+      "name": "Bad Füssing meintoubiz",
+      "shortId": "ZKOpjrBGw",
+      "collectionId": "eba2a395-d979-4511-be77-61a6d7821e58",
+      "_count": {
+        "collectionSnapshots": 6
+      }
+    },
+    {
+      "name": "Bad Hindelang",
+      "shortId": "hmibQCyWC",
+      "collectionId": "3ba1a485-e595-4ffc-867e-a4fab297b204",
+      "_count": {
+        "collectionSnapshots": 15
+      }
+    },
+    {
+      "name": "Bamberg",
+      "shortId": "60QwEeXYt",
+      "collectionId": "f1b15b55-c979-4869-8c18-00e129c17eb1",
+      "_count": {
+        "collectionSnapshots": 2
+      }
+    },
+    {
+      "name": "Bawü",
+      "shortId": "VYnHRPU-F",
+      "collectionId": "39388bcb-ed4d-4533-a443-9c7dc0d8c0ba",
+      "_count": {
+        "collectionSnapshots": 1
+      }
+    },
+    {
+      "name": "Bayerisch-Schwaben",
+      "shortId": "VyEXrPCW3",
+      "collectionId": "ec9285cd-0f3b-4872-a90e-f713fec26566",
+      "_count": {
+        "collectionSnapshots": 24
+      }
+    },
+    {
+      "name": "Berchtesgaden",
+      "shortId": "BJ0-VmHaT",
+      "collectionId": "5daa6349-141d-42a8-a546-78728ae921fa",
+      "_count": {
+        "collectionSnapshots": 24
+      }
+    },
+    {
+      "name": "Bierfinder - Brauerbund",
+      "shortId": "8sCmkINop",
+      "collectionId": "32bf1c61-496a-4471-960b-6ea49f341574",
+      "_count": {
+        "collectionSnapshots": 16
+      }
+    },
+    {
+      "name": "Bischofsmais",
+      "shortId": "VAtO2pEUj4",
+      "collectionId": "dc62e0ad-977b-4dac-b5a9-af5d3eac6a91",
+      "_count": {
+        "collectionSnapshots": 24
+      }
+    },
+    {
+      "name": "Bodenmais",
+      "shortId": "XQJnYxXc2m",
+      "collectionId": "8c110e36-b707-499d-82f4-8a4f35ba0d05",
+      "_count": {
+        "collectionSnapshots": 24
+      }
+    },
+    {
+      "name": "Chiemsee-Alpenland",
+      "shortId": "J4R4NAu-8O",
+      "collectionId": "f631b0c7-f779-4006-9ff4-a82e8883a98c",
+      "_count": {
+        "collectionSnapshots": 21
+      }
+    },
+    {
+      "name": "Chiemsee-Chiemgau",
+      "shortId": "kmDb7Fs-Ro",
+      "collectionId": "d60ff22c-039b-483a-88ab-fe7e01f6dbd5",
+      "_count": {
+        "collectionSnapshots": 24
+      }
+    },
+    {
+      "name": "Donautal Aktiv",
+      "shortId": "rcdzg8IYn",
+      "collectionId": "9d96cc65-ceba-4504-a4d6-c80e692d6d1e",
+      "_count": {
+        "collectionSnapshots": 24
+      }
+    },
+    {
+      "name": "DREI AM MAIN",
+      "shortId": "sCW8li0Ua",
+      "collectionId": "db230956-7158-4747-843a-e880bc99ae9b",
+      "_count": {
+        "collectionSnapshots": 2
+      }
+    },
+    {
+      "name": "Erlangen",
+      "shortId": "vCvjppWY1",
+      "collectionId": "a3a6cbc8-a55a-4be2-9726-ee39d17debaf",
+      "_count": {
+        "collectionSnapshots": 2
+      }
+    },
+    {
+      "name": "Ferienland DONAURIES",
+      "shortId": "HJm_t84wt",
+      "collectionId": "5ff108bb-d22c-4868-a445-be1d01e02ca7",
+      "_count": {
+        "collectionSnapshots": 14
+      }
+    },
+    {
+      "name": "Ferienregion Nationalpark Bayerischer Wald",
+      "shortId": "mz1htdq1HI",
+      "collectionId": "418f0f3b-3084-40b8-b733-2c964c36b351",
+      "_count": {
+        "collectionSnapshots": 24
+      }
+    },
+    {
+      "name": "Fichtelgebirge",
+      "shortId": "BLD2pUWSOk",
+      "collectionId": "326dcbc4-de11-4ca4-ba52-0c24e14cb0e9",
+      "_count": {
+        "collectionSnapshots": 24
+      }
+    },
+    {
+      "name": "Frankenwald",
+      "shortId": "-yFeENDRh1",
+      "collectionId": "3cadf90d-a707-420b-8d00-bca949409f2b",
+      "_count": {
+        "collectionSnapshots": 24
+      }
+    },
+    {
+      "name": "Fränkische Schweiz",
+      "shortId": "sZgVhBlaU-",
+      "collectionId": "b12850ad-1d7a-4724-9e03-19d308471351",
+      "_count": {
+        "collectionSnapshots": 24
+      }
+    },
+    {
+      "name": "Fuessen",
+      "shortId": "OPcgiGTEn",
+      "collectionId": "fa776989-4be4-44ab-8139-5b3abd2a54fe",
+      "_count": {
+        "collectionSnapshots": 17
+      }
+    },
+    {
+      "name": "Gemeinde Arnbruck",
+      "shortId": "o61PQFGeKO",
+      "collectionId": "004ee208-7e64-4664-bcbb-e83aa74f1f31",
+      "_count": {
+        "collectionSnapshots": 24
+      }
+    },
+    {
+      "name": "Gemeinde Drachselsried",
+      "shortId": "lPHyd5w0kf",
+      "collectionId": "f2d99e39-4c55-4743-ba00-ba1befff5edf",
+      "_count": {
+        "collectionSnapshots": 24
+      }
+    },
+    {
+      "name": "Gemeinde Rinchnach",
+      "shortId": "fW1VZmH4rq",
+      "collectionId": "bfda6051-46d1-40f8-896c-df5d21dd0bbb",
+      "_count": {
+        "collectionSnapshots": 24
+      }
+    },
+    {
+      "name": "Grafenau",
+      "shortId": "mBKpJtRH7l",
+      "collectionId": "51524e94-3b12-4688-a9d4-e60eb898fb12",
+      "_count": {
+        "collectionSnapshots": 24
+      }
+    },
+    {
+      "name": "Haßberge",
+      "shortId": "_rLYE8iDCD",
+      "collectionId": "25f475ee-afc4-4585-87c7-861681b4d8d2",
+      "_count": {
+        "collectionSnapshots": 24
+      }
+    },
+    {
+      "name": "Hörnerdörfer",
+      "shortId": "WpyWtvI4eBq",
+      "collectionId": "501776ac-74df-4adc-87b4-d9379d26d50b",
+      "_count": {
+        "collectionSnapshots": 24
+      }
+    },
+    {
+      "name": "Hörnerdörfer Feratel",
+      "shortId": "F07QEPo_j",
+      "collectionId": "c0e45c1b-3ce6-45ff-bf79-07d1a68fa10b",
+      "_count": {
+        "collectionSnapshots": 12
+      }
+    },
+    {
+      "name": "ILE Abteiland",
+      "shortId": "M6O_LU8uf",
+      "collectionId": "88bec4fb-c75f-4d64-9932-3c83b102e865",
+      "_count": {
+        "collectionSnapshots": 7
+      }
+    },
+    {
+      "name": "ILE Vorderer Bayerischer Wald",
+      "shortId": "i3533RgD1",
+      "collectionId": "5839aa88-94d0-4eaa-82cb-141cf20bb7ac",
+      "_count": {
+        "collectionSnapshots": 22
+      }
+    },
+    {
+      "name": "Inn-Salzach",
+      "shortId": "KSL1E_Y-C",
+      "collectionId": "94020872-1a50-487b-a740-c06ede6b7009",
+      "_count": {
+        "collectionSnapshots": 24
+      }
+    },
+    {
+      "name": "Kempten",
+      "shortId": "PKBA6zH6l",
+      "collectionId": "d4934150-aee9-4208-b925-58949fe6e45e",
+      "_count": {
+        "collectionSnapshots": 18
+      }
+    },
+    {
+      "name": "Landeshauptstadt München",
+      "shortId": "MybtabOBVpG",
+      "collectionId": "3aaa19e6-6369-4b0d-a97b-ca2ae8271453",
+      "_count": {
+        "collectionSnapshots": 24
+      }
+    },
+    {
+      "name": "Landkreis Amberg-Sulzbach",
+      "shortId": "FlgW6gV4H",
+      "collectionId": "4e47128e-1329-4226-8983-c7fc87851fd9",
+      "_count": {
+        "collectionSnapshots": 19
+      }
+    },
+    {
+      "name": "Landkreis Augsburg",
+      "shortId": "LPpL3nHb6",
+      "collectionId": "6d0fda2a-65de-4610-acf1-d326bb6c95a2",
+      "_count": {
+        "collectionSnapshots": 17
+      }
+    },
+    {
+      "name": "Landkreis Cham D.O. & ArcGIS",
+      "shortId": "PVNCqcVoj",
+      "collectionId": "586b6058-4ebc-472b-bfc9-1cd5038542bf",
+      "_count": {
+        "collectionSnapshots": 17
+      }
+    },
+    {
+      "name": "Landkreis Cham - Naturpark Oberer Bayerischer Wald",
+      "shortId": "7dkpgZ3wY",
+      "collectionId": "acb93e68-ba97-49bc-9f4c-c4ed273e58f9",
+      "_count": {
+        "collectionSnapshots": 19
+      }
+    },
+    {
+      "name": "Landkreis Cham für Präsentation",
+      "shortId": "b4cbdcc4",
+      "collectionId": "c5af4c7c-a12c-4da3-81b0-c1af780170a8",
+      "_count": {
+        "collectionSnapshots": 0
+      }
+    },
+    {
+      "name": "Landkreis Kelheim",
+      "shortId": "BnDmGzcD3f",
+      "collectionId": "0e26a4e9-5c7e-410d-b1bd-9e90357680ae",
+      "_count": {
+        "collectionSnapshots": 24
+      }
+    },
+    {
+      "name": "Landkreis Landshut",
+      "shortId": "3HVt7SbrT",
+      "collectionId": "1843b4b6-31d4-4f9e-9e1b-854b62e108d7",
+      "_count": {
+        "collectionSnapshots": 20
+      }
+    },
+    {
+      "name": "Landkreis Neu-Ulm",
+      "shortId": "BuyrvS6JQ",
+      "collectionId": "5aa5be16-7dab-4db1-9915-95b6ef1b9056",
+      "_count": {
+        "collectionSnapshots": 23
+      }
+    },
+    {
+      "name": "Landkreis Passau",
+      "shortId": "anm9D7Uzz",
+      "collectionId": "c6b0f0e4-73b8-4f9e-8f06-e4b34df7405d",
+      "_count": {
+        "collectionSnapshots": 22
+      }
+    },
+    {
+      "name": "Landkreis Regensburg",
+      "shortId": "QKBqUOWoX",
+      "collectionId": "497a7c1d-bab5-49f4-88c4-7d0328ddf328",
+      "_count": {
+        "collectionSnapshots": 22
+      }
+    },
+    {
+      "name": "Landkreis Rottal-Inn",
+      "shortId": "eFUpxGaxK",
+      "collectionId": "3b609efc-1c53-41af-bc27-4023d6257557",
+      "_count": {
+        "collectionSnapshots": 11
+      }
+    },
+    {
+      "name": "Lindau Tourismus",
+      "shortId": "qlgF0MIIBT",
+      "collectionId": "8d6096db-c8da-4641-bac7-e616fef7d7da",
+      "_count": {
+        "collectionSnapshots": 24
+      }
+    },
+    {
+      "name": "LK Regen",
+      "shortId": "wEakXIt9w",
+      "collectionId": "6c38a3b5-f447-4fb7-a292-32ec853c1884",
+      "_count": {
+        "collectionSnapshots": 14
+      }
+    },
+    {
+      "name": "Nationalpark Bayerischer Wald",
+      "shortId": "08MMsRFq6",
+      "collectionId": "924ef6ae-217a-435d-8ffc-edd896133109",
+      "_count": {
+        "collectionSnapshots": 17
+      }
+    },
+    {
+      "name": "Naturpark Altmühltal",
+      "shortId": "2HcBFuNoDV",
+      "collectionId": "446430fc-1117-4eb1-96b9-4017e82367a8",
+      "_count": {
+        "collectionSnapshots": 24
+      }
+    },
+    {
+      "name": "Naturpark Oberer Bayerischer Wald",
+      "shortId": "HkogsQO1V4",
+      "collectionId": "841826d8-5c81-4b74-97ea-ad6408b41db6",
+      "_count": {
+        "collectionSnapshots": 24
+      }
+    },
+    {
+      "name": "Naturpark Steinwald",
+      "shortId": "QOKm06OMo",
+      "collectionId": "c0525186-47ad-414d-a133-c1c15102268a",
+      "_count": {
+        "collectionSnapshots": 22
+      }
+    },
+    {
+      "name": "Nonnenhorn",
+      "shortId": "leCF_QjaO",
+      "collectionId": "ce6d8a8e-0b81-49db-a583-6fa498c75c5e",
+      "_count": {
+        "collectionSnapshots": 1
+      }
+    },
+    {
+      "name": "Nürnberger Land",
+      "shortId": "eFypTcwzzA",
+      "collectionId": "7ddd746b-ab80-45cd-9b64-03bde588ff08",
+      "_count": {
+        "collectionSnapshots": 24
+      }
+    },
+    {
+      "name": "Oberstaufen",
+      "shortId": "vTdAUniio",
+      "collectionId": "8e8ac2b9-07a9-4341-9c05-3829ee0ed68e",
+      "_count": {
+        "collectionSnapshots": 17
+      }
+    },
+    {
+      "name": "Oberstdorf",
+      "shortId": "pNG9bBoDW",
+      "collectionId": "edb82242-2a91-4cf2-a697-9fc3da801db0",
+      "_count": {
+        "collectionSnapshots": 19
+      }
+    },
+    {
+      "name": "Passauer Land",
+      "shortId": "oHV_tjYpF",
+      "collectionId": "ad91cc69-a0ea-499e-8bf9-96787e8cb16b",
+      "_count": {
+        "collectionSnapshots": 24
+      }
+    },
+    {
+      "name": "Pfaffenhofen a.d. Ilm",
+      "shortId": "pRew8Gw1Cj",
+      "collectionId": "925831ad-647b-4f3c-a4df-4e26be7262ce",
+      "_count": {
+        "collectionSnapshots": 24
+      }
+    },
+    {
+      "name": "Pfaffenwinkel",
+      "shortId": "DoMGdRWg0D",
+      "collectionId": "9b10df30-7094-47ea-b7ea-6815984944ce",
+      "_count": {
+        "collectionSnapshots": 24
+      }
+    },
+    {
+      "name": "Prien am Chiemsee",
+      "shortId": "m6ayOC_JO",
+      "collectionId": "5ec76439-2abc-4246-a784-187dbc8d84df",
+      "_count": {
+        "collectionSnapshots": 9
+      }
+    },
+    {
+      "name": "Regen",
+      "shortId": "H6XYs7SrPR",
+      "collectionId": "22348ece-9e71-44d8-b793-5271b5736e61",
+      "_count": {
+        "collectionSnapshots": 24
+      }
+    },
+    {
+      "name": "Regensburg",
+      "shortId": "fL8Q-WP6D",
+      "collectionId": "9f4f5dae-b5ff-4249-b296-3412f16e9874",
+      "_count": {
+        "collectionSnapshots": 15
+      }
+    },
+    {
+      "name": "Regio Augsburg",
+      "shortId": "am59CGtH0",
+      "collectionId": "55900e63-818b-437d-9a95-28d965960633",
+      "_count": {
+        "collectionSnapshots": 23
+      }
+    },
+    {
+      "name": "Regionalmarketing Günzburg",
+      "shortId": "4jrijgZ78",
+      "collectionId": "2abbc692-c596-411d-9378-add63598080d",
+      "_count": {
+        "collectionSnapshots": 23
+      }
+    },
+    {
+      "name": "Region Sonnenwald",
+      "shortId": "NSuezcb0vH",
+      "collectionId": "b43fd52a-f6a2-4c59-bfeb-fe171f4cc533",
+      "_count": {
+        "collectionSnapshots": 24
+      }
+    },
+    {
+      "name": "Rhön",
+      "shortId": "PZ2B5Fprb",
+      "collectionId": "91f0877e-ae60-4ea0-ba2d-31e78708e202",
+      "_count": {
+        "collectionSnapshots": 11
+      }
+    },
+    {
+      "name": "Romantisches Franken",
+      "shortId": "z907u4Qma",
+      "collectionId": "430b6a35-83f0-45eb-b434-5c95e44202f5",
+      "_count": {
+        "collectionSnapshots": 24
+      }
+    },
+    {
+      "name": "Sankt Englmar",
+      "shortId": "vB70dihUYR",
+      "collectionId": "554acdb9-1756-4f8f-ae5f-36ab674d56e4",
+      "_count": {
+        "collectionSnapshots": 24
+      }
+    },
+    {
+      "name": "Schwangau",
+      "shortId": "OmS0xtG2N",
+      "collectionId": "5ce98135-46f3-4106-96cd-93bd39998179",
+      "_count": {
+        "collectionSnapshots": 10
+      }
+    },
+    {
+      "name": "Spessart-Mainland",
+      "shortId": "jiv0BjSbZE",
+      "collectionId": "123c1539-a547-474a-ae62-366351d6a1b7",
+      "_count": {
+        "collectionSnapshots": 24
+      }
+    },
+    {
+      "name": "Stadt Aichach",
+      "shortId": "OBe4lyE17",
+      "collectionId": "929ac082-761b-43f5-8857-b5df4acd4ea3",
+      "_count": {
+        "collectionSnapshots": 20
+      }
+    },
+    {
+      "name": "Stadt Freyung",
+      "shortId": "yt84hEZC65",
+      "collectionId": "4a9a98f4-bd9e-4b72-b03c-40d39ce5c4d0",
+      "_count": {
+        "collectionSnapshots": 24
+      }
+    },
+    {
+      "name": "Stadt Günzburg",
+      "shortId": "jooqVKgnc",
+      "collectionId": "c4c4d820-dcde-4afe-86c6-a2f721db0211",
+      "_count": {
+        "collectionSnapshots": 23
+      }
+    },
+    {
+      "name": "Stadt Landshut",
+      "shortId": "cCKioIdNG",
+      "collectionId": "0c5dcbc5-ab9f-4d0f-8ff2-f7d63119db68",
+      "_count": {
+        "collectionSnapshots": 20
+      }
+    },
+    {
+      "name": "Stadt Nürnberg",
+      "shortId": "hvWwuy-GnO",
+      "collectionId": "257143fe-e322-4a86-b6e2-d4996a93ac51",
+      "_count": {
+        "collectionSnapshots": 24
+      }
+    },
+    {
+      "name": "Starnberg-Ammersee",
+      "shortId": "xy6pl112d8",
+      "collectionId": "bdd5c826-d351-4973-b916-045ab758fc27",
+      "_count": {
+        "collectionSnapshots": 24
+      }
+    },
+    {
+      "name": "Tölzer Land",
+      "shortId": "zXAa-H1sL",
+      "collectionId": "5d667f96-643f-4590-978a-1f5554fe03da",
+      "_count": {
+        "collectionSnapshots": 17
+      }
+    },
+    {
+      "name": "Tourismusregion Waginger See",
+      "shortId": "xRzTItH12",
+      "collectionId": "f63378eb-0d07-4539-a520-bf6886b485ac",
+      "_count": {
+        "collectionSnapshots": 24
+      }
+    },
+    {
+      "name": "TV Ostbayern",
+      "shortId": "KILU3OIKjT",
+      "collectionId": "b66b2c05-49c6-49a8-8b2a-35aec151f58d",
+      "_count": {
+        "collectionSnapshots": 24
+      }
+    },
+    {
+      "name": "Veranstaltungen Allgäu (nicht imx.platform)",
+      "shortId": "3h7AedwJx",
+      "collectionId": "7a83dad8-3d60-4886-a8aa-87b245564e4e",
+      "_count": {
+        "collectionSnapshots": 7
+      }
+    },
+    {
+      "name": "VGN",
+      "shortId": "6mQKrwN23",
+      "collectionId": "60f3e66e-59e9-424c-b354-eb4e189ad597",
+      "_count": {
+        "collectionSnapshots": 19
+      }
+    },
+    {
+      "name": "Viechtach",
+      "shortId": "_QGBg6Jv4I",
+      "collectionId": "b7e02f7a-84bc-41db-8afe-b13b7d1c7696",
+      "_count": {
+        "collectionSnapshots": 24
+      }
+    },
+    {
+      "name": "Waldkirchen",
+      "shortId": "wQ2nuqZOiS",
+      "collectionId": "adae34e5-b85a-44e7-b0c3-03e071fffc40",
+      "_count": {
+        "collectionSnapshots": 24
+      }
+    },
+    {
+      "name": "Wasserburg",
+      "shortId": "kdkNd88m5",
+      "collectionId": "e780d302-9835-4da8-ab8f-6aed49e65f00",
+      "_count": {
+        "collectionSnapshots": 1
+      }
+    },
+    {
+      "name": "Westallgäu",
+      "shortId": "Q96Kp0Vhj",
+      "collectionId": "d6421bde-33d0-44a9-aea8-9aaac7ffa1e5",
+      "_count": {
+        "collectionSnapshots": 22
+      }
+    },
+    {
+      "name": "Westallgäu Infomax",
+      "shortId": "MgR6yqhWH",
+      "collectionId": "5efb0af6-82bb-4fd4-a9a7-7bea54fda150",
+      "_count": {
+        "collectionSnapshots": 0
+      }
+    }
+  ]
+}

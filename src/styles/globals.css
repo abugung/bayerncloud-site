@@ -1,0 +1,340 @@
+/* Global CSS */
+@import 'tailwindcss';
+
+@config '../../tailwind.config.ts';
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
+
+@utility animate-in {
+  animation-duration: 0.2s;
+  animation-timing-function: ease-out;
+  animation-fill-mode: both;
+}
+
+@utility animate-out {
+  animation-duration: 0.2s;
+  animation-timing-function: ease-out;
+  animation-fill-mode: both;
+}
+
+@utility slide-in-from-left {
+  animation: slideInFromLeft 0.3s ease-out both;
+}
+
+@utility slide-in-from-right {
+  animation: slideInFromRight 0.3s ease-out both;
+}
+
+@utility slide-in-from-top {
+  animation: slideInFromTop 0.3s ease-out both;
+}
+
+@utility slide-in-from-bottom {
+  animation: slideInFromBottom 0.3s ease-out both;
+}
+
+@utility slide-out-to-left {
+  animation: slideOutToLeft 0.3s ease-in both;
+}
+
+@utility slide-out-to-right {
+  animation: slideOutToRight 0.3s ease-in both;
+}
+
+@utility slide-out-to-top {
+  animation: slideOutToTop 0.3s ease-in both;
+}
+
+@utility slide-out-to-bottom {
+  animation: slideOutToBottom 0.3s ease-in both;
+}
+
+@utility fade-in {
+  animation: fadeIn 0.2s ease-out both;
+}
+
+@utility fade-out {
+  animation: fadeOut 0.2s ease-out both;
+}
+
+@layer base {
+  :root {
+    --color-background: 0 0% 100%;
+    --color-foreground: 0 0% 3.6%;
+    --color-border: 0 0% 89.8%;
+    --color-input: 0 0% 89.8%;
+    --color-ring: 221.2 83.2% 53.3%;
+    --color-primary: 221.2 83.2% 53.3%;
+    --color-primary-foreground: 0 0% 100%;
+    --color-secondary: 0 0% 96.1%;
+    --color-secondary-foreground: 0 0% 3.6%;
+    --color-destructive: 0 84.2% 60.2%;
+    --color-destructive-foreground: 0 0% 100%;
+    --color-muted: 0 0% 96.1%;
+    --color-muted-foreground: 0 0% 39.2%;
+    --color-accent: 0 0% 96.1%;
+    --color-accent-foreground: 0 0% 3.6%;
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 92%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --color-background: 0 0% 3.6%;
+    --color-foreground: 0 0% 98.2%;
+    --color-border: 0 0% 14.9%;
+    --color-input: 0 0% 14.9%;
+    --color-ring: 212.7 26.8% 83.9%;
+    --color-primary: 217.2 91.2% 59.8%;
+    --color-primary-foreground: 222.2 47.4% 11.2%;
+    --color-secondary: 0 0% 14.9%;
+    --color-secondary-foreground: 0 0% 98.2%;
+    --color-destructive: 0 62.8% 30.6%;
+    --color-destructive-foreground: 0 0% 98.2%;
+    --color-muted: 0 0% 14.9%;
+    --color-muted-foreground: 0 0% 63.9%;
+    --color-accent: 0 0% 14.9%;
+    --color-accent-foreground: 0 0% 98.2%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 18%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  #bayernlandkreise path,
+  #bayernlandkreise polygon {
+    fill: #21b5ea;
+    stroke: #001f47;
+    stroke-width: 0.76;
+  }
+
+  #bayernkreise path,
+  #bayernkreise polygon {
+    fill: #21b5ea;
+    stroke: #001f47;
+    stroke-width: 0.76;
+  }
+
+  #bayernlandkreiseHeatmap path,
+  #bayernlandkreiseHeatmap polygon {
+    fill: #e2e2e2;
+    stroke: #001f47;
+    stroke-width: 0.76;
+  }
+
+  .heyo:hover {
+    fill: #001f47 !important;
+    transition: 0.3s !important;
+  }
+
+  .tooltip {
+    min-width: 290px;
+    width: 290px;
+    pointer-events: none;
+    position: absolute;
+    font-size: 18px;
+    text-align: left;
+    background: white;
+    padding: 10px 15px;
+    z-index: 5;
+    line-height: 30px;
+    margin: 0 auto;
+    color: #21669e;
+    border-radius: 5px;
+    box-shadow: 0 0 0 1px #eee;
+    display: none;
+  }
+  .tooltip.active {
+    display: block !important;
+  }
+  .tooltip:after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    width: 0;
+    height: 0;
+    margin-left: -10px;
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-top: 10px solid white;
+  }
+
+  /* Code block styling */
+  pre {
+    background-color: #f5f5f5 !important;
+    color: #1a1a1a !important;
+    padding: 1rem !important;
+    border-radius: 0.5rem !important;
+    border: 1px solid #e0e0e0;
+  }
+
+  .dark pre {
+    background-color: #1a1a1a !important;
+    color: #e0e0e0 !important;
+    border: 1px solid #333333;
+  }
+
+  pre code {
+    background-color: transparent !important;
+    color: #1a1a1a !important;
+    padding: 0;
+  }
+
+  .dark pre code {
+    color: #e0e0e0 !important;
+  }
+
+  pre span {
+    color: #1a1a1a !important;
+  }
+
+  .dark pre span {
+    color: #e0e0e0 !important;
+  }
+
+  code {
+    background-color: transparent;
+    color: #008ecf;
+    padding: 0.3em 0.6em;
+  }
+
+  .dark code {
+    background-color: transparent;
+    color: #87ceeb;
+  }
+  /* Animation utilities for Radix UI components */
+}
+@layer utilities {
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes fadeOut {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+
+  @keyframes slideInFromLeft {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes slideInFromRight {
+    from {
+      transform: translateX(100%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes slideInFromTop {
+    from {
+      transform: translateY(-100%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slideInFromBottom {
+    from {
+      transform: translateY(100%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slideOutToLeft {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-100%);
+    }
+  }
+
+  @keyframes slideOutToRight {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(100%);
+    }
+  }
+
+  @keyframes slideOutToTop {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(-100%);
+    }
+  }
+
+  @keyframes slideOutToBottom {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(100%);
+    }
+  }
+}

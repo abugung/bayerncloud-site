@@ -1,0 +1,100 @@
+---
+import '@/styles/globals.css';
+import { SidebarProviderWrapper } from '@/providers/SidebarProvider';
+import { CookieBanner } from '@/components/CookieBanner';
+import { getCollection } from 'astro:content';
+import SEO from '@/components/SEO.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  ogImage?: string;
+  ogType?: string;
+  structuredData?: object;
+}
+
+const { 
+  title, 
+  description,
+  canonical,
+  ogImage,
+  ogType,
+  structuredData
+} = Astro.props;
+const pathname = Astro.url.pathname;
+const anleitungen = await getCollection('anleitungen');
+const sortedAnleitungen = anleitungen.sort((a, b) => (a.data.order ?? 0) - (b.data.order ?? 0));
+const apiExamples = await getCollection('api-examples');
+const sortedApiExamples = apiExamples.sort((a, b) => (a.data.order ?? 0) - (b.data.order ?? 0));
+const ga4Id = import.meta.env.GA4_MEASUREMENT_ID || '';
+---
+
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <SEO 
+      title={title} 
+      description={description}
+      canonical={canonical}
+      ogImage={ogImage}
+      ogType={ogType}
+      structuredData={structuredData}
+    />
+    {import.meta.env.PROD && ga4Id && (
+      <Fragment>
+        {/* Google tag (gtag.js) with Consent Mode v2 */}
+        <script is:inline>
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+
+          gtag('consent', 'default', {
+            'analytics_storage': 'denied',
+            'ad_storage': 'denied',
+            'ad_user_data': 'denied',
+            'ad_personalization': 'denied',
+          });
+
+          if (localStorage.getItem('analytics-consent') === 'granted') {
+            gtag('consent', 'update', { 'analytics_storage': 'granted' });
+          }
+        </script>
+        <script async src={`https://www.googletagmanager.com/gtag/js?id=${ga4Id}`} is:inline></script>
+        <script is:inline define:vars={{ ga4Id }}>
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', ga4Id, { anonymize_ip: true });
+        </script>
+      </Fragment>
+    )}
+    <script is:inline>
+      try {
+        const theme = localStorage.getItem('theme') || 'light';
+        // Always start with clean state
+        document.documentElement.classList.remove('light', 'dark');
+        // Then apply the correct theme
+        if (theme === 'dark') {
+          document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.add('light');
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <SidebarProviderWrapper 
+      pathname={pathname}
+      anleitungen={sortedAnleitungen.map(a => ({ title: a.data.title, slug: a.id }))} 
+      apiExamples={sortedApiExamples.map(a => ({ title: a.data.title, slug: a.id }))}
+      client:load
+    >
+      <div class="max-w-(--breakpoint-xl) 4xl:max-w-3xl mx-auto p-4 md:p-6 lg:mt-12">
+        <slot />
+      </div>
+    </SidebarProviderWrapper>
+    <CookieBanner client:only="react" />
+  </body>
+</html>

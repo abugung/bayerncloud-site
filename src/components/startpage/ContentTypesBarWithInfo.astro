@@ -1,0 +1,26 @@
+---
+import { ContentTypesBar } from '@/components/startpage/ContentTypesBar';
+import { Card } from '@/components/ui/card';
+
+export interface Props {
+  showDescription?: boolean;
+}
+
+const { showDescription = true } = Astro.props;
+---
+
+<div class="w-full">
+  {
+    showDescription && (
+      <Card className="mb-4! p-6!">
+        <h3 class="mb-2 text-lg font-semibold text-foreground">Inhaltstypen im Überblick</h3>
+        <p class="text-sm text-muted-foreground leading-relaxed">
+          Hier sehen Sie einen Überblick über alle verfügbaren Inhaltstypen und deren Umfang in der Datenbasis.
+          Jeder Inhaltstyp kann verschiedene Datensätze mit spezifischen Eigenschaften enthalten.
+        </p>
+      </Card>
+    )
+  }
+  
+  <ContentTypesBar client:load />
+</div>

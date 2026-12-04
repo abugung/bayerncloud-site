@@ -1,0 +1,132 @@
+---
+import RootLayout from '@/layouts/RootLayout.astro';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { ArrowRight, MapPin, Smartphone, Zap } from 'lucide-react';
+import PageFooter from '@/components/shared/layout/PageFooter.astro';
+import { getLink } from '@/lib/links-utils';
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Daten Nutzen",
+  "description": "Nutze die BayernCloud Tourismus Daten über verschiedene Kanäle und Anwendungen",
+  "url": `${Astro.url.origin}/daten-nutzen`
+};
+---
+
+<RootLayout 
+  title="Daten Nutzen" 
+  description="Nutze die BayernCloud Tourismus Daten über die API, die entdecke.bayern App und weitere integrierte Widgets."
+  canonical={`${Astro.url.origin}/daten-nutzen`}
+  structuredData={structuredData}
+>
+  <div class="">
+    <!-- Header -->
+    <h1 class="text-4xl font-bold mb-4">Daten Nutzen</h1>
+    <p class="text-xl text-muted-foreground mb-12">
+      Entdecke die vielfältigen Möglichkeiten, touristische Daten aus der BayernCloud Tourismus zu nutzen und zu integrieren.
+    </p>
+
+    <!-- Main Content -->
+    <div class="mb-20">
+      <h2 class="text-2xl font-bold mb-8">Verfügbare Ressourcen</h2>
+      
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <!-- API Card -->
+        <Card className="transition-all duration-300 hover:shadow-lg hover:border-bayern-himmelblau">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Zap className="text-bayern-himmelblau" size={24} />
+              API-Dokumentation
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <p class="text-sm text-muted-foreground">
+              Zugriff auf alle Endpoints der BayernCloud Tourismus API. Integriere touristische Daten nahtlos in deine Anwendungen.
+            </p>
+            <a 
+              href={getLink('internal-daten-nutzen-api')} 
+              class="inline-flex items-center gap-2 text-SM font-semibold text-bayern-himmelblau hover:underline"
+            >
+              Zur API <ArrowRight size={16} />
+            </a>
+          </CardContent>
+        </Card>
+
+        <!-- entdecke.bayern App Card -->
+        <Card className="transition-all duration-300 hover:shadow-lg hover:border-bayern-himmelblau">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Smartphone className="text-bayern-himmelblau" size={24} />
+              entdecke.bayern App
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <p class="text-sm text-muted-foreground">
+              Die moderne Reise-App für Bayern mit interaktiver Karte, Veranstaltungen und Echtzeit-Informationen.
+            </p>
+            <a 
+              href={getLink('internal-daten-nutzen-entdecke-bayern-app')} 
+              class="inline-flex items-center gap-2 text-sm font-semibold text-bayern-himmelblau hover:underline"
+            >
+              Zur App <ArrowRight size={16} />
+            </a>
+          </CardContent>
+        </Card>
+
+        <!-- Widgets Card -->
+        <Card className="transition-all duration-300 hover:shadow-lg hover:border-bayern-himmelblau">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <MapPin className="text-bayern-himmelblau" size={24} />
+              Widgets
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <p class="text-sm text-muted-foreground">
+              Einbindbare Widgets für Karten, Entdecker, Veranstaltungen und Wintersport-Informationen.
+            </p>
+            <a 
+              href={getLink('internal-daten-nutzen-widgets')} 
+              class="inline-flex items-center gap-2 text-sm font-semibold text-bayern-himmelblau hover:underline"
+            >
+              Zu den Widgets <ArrowRight size={16} />
+            </a>
+          </CardContent>
+        </Card>
+      </div>
+    </div>
+
+    <!-- Information Section -->
+    <div class="rounded-lg border border-border bg-muted/50 p-8 mb-12">
+      <h3 class="text-2xl font-bold mb-4">Wie möchtest du die Daten nutzen?</h3>
+      <p class="text-muted-foreground mb-6">
+        Die BayernCloud Tourismus stellt dir mehrere Möglichkeiten zur Verfügung, um auf touristische Daten zuzugreifen:
+      </p>
+      <ul class="space-y-3 text-muted-foreground">
+        <li class="flex gap-3">
+          <span class="text-bayern-himmelblau font-bold">→</span>
+          <span><strong>Für Entwickler:</strong> Nutze die REST API, um Daten direkt in deine Anwendung zu integrieren</span>
+        </li>
+        <li class="flex gap-3">
+          <span class="text-bayern-himmelblau font-bold">→</span>
+          <span><strong>Für Nutzer:</strong> Entdecke Bayern mit der entdecke.bayern App auf iOS und Android</span>
+        </li>
+        <li class="flex gap-3">
+          <span class="text-bayern-himmelblau font-bold">→</span>
+          <span><strong>Für Partner:</strong> Integriere unsere Widgets, um touristische Inhalte auf deiner Website anzuzeigen</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Data Quality Note -->
+    <div class="rounded-lg border-l-4 border-bayern-himmelblau bg-bayern-himmelblau/5 p-6">
+      <h4 class="mb-2 font-semibold text-lg">Qualität der Daten</h4>
+      <p class="text-sm text-muted-foreground">
+        Alle verfügbaren Ressourcen nutzen die gleiche hochwertige Datenbasis der BayernCloud Tourismus. Je aktueller und vollständiger die eingespielten Daten sind, desto besser die Erfahrung für alle Nutzer.
+      </p>
+    </div>
+
+    <PageFooter />
+  </div>
+</RootLayout>

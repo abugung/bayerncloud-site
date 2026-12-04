@@ -1,0 +1,34 @@
+---
+import { kategoriebaumContent } from "@/data/kategoriebaum-page";
+import { BCSubclassifications } from "@/components/shared/data-display/BCSubclassifications";
+import RootLayout from "@/layouts/RootLayout.astro";
+import PageFooter from "@/components/shared/layout/PageFooter.astro";
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": kategoriebaumContent.title,
+  "description": kategoriebaumContent.description,
+  "url": `${Astro.url.origin}/daten-in-bct/kategoriebaum`
+};
+---
+
+<RootLayout 
+  title={kategoriebaumContent.title} 
+  description={kategoriebaumContent.description}
+  canonical={`${Astro.url.origin}/daten-in-bct/kategoriebaum`}
+  structuredData={structuredData}
+>
+  <div class="">
+    <h1 class="text-4xl font-bold mb-12">{kategoriebaumContent.title}</h1>
+    
+    <div class="space-y-8">
+      <p class="text-lg text-muted-foreground leading-relaxed">{kategoriebaumContent.intro}</p>
+      <p class="text-base leading-relaxed">{kategoriebaumContent.subtitle}</p>
+    </div>
+
+    <BCSubclassifications client:load />
+
+    <PageFooter />
+  </div>
+</RootLayout>

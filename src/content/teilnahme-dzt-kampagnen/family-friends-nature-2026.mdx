@@ -1,0 +1,155 @@
+---
+title: "Family and Friends in Nature 2026"
+description: "Family and Friends in Nature Highlights: Ihre Daten in der bundesweiten DZT-Kampagne"
+image: "/images/FamilyAndFriendsNature.webp"
+order: 98
+---
+
+import { Image } from 'astro:assets';
+import LinkExternal from '@/components/shared/links/LinkExternal.astro';
+import familyNatureImage from '@/images/FamilyAndFriendsNature.webp';
+import { Trees, Compass, MapPin, Mountain, Tent } from 'lucide-react';
+
+<div className="relative inline-block w-full not-prose">
+  <Image src={familyNatureImage} alt='Family and Friends in Nature 2026' className='max-h-96 w-full rounded-lg object-cover' />
+  <a 
+    href="https://creativecommons.org/licenses/by-sa/4.0/"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="absolute bottom-2 right-2 bg-black/70 text-white text-xs px-2 py-1 rounded-sm hover:bg-black/90 transition-colors"
+  >
+    CC BY-SA 4.0 • Dietmar Denger • Naturpark Altmühltal
+  </a>
+</div>
+
+## DZT-Kampagne
+
+Gemeinsam in der Natur unterwegs sein, besondere Momente mit der Familie oder mit Freunden teilen und Deutschlands beeindruckende und ursprüngliche Natur zu erleben oder neu zu entdecken – genau darum geht es in der bundesweiten Kampagne **„Family and Friends in Nature"**.
+
+Im Fokus stehen abwechslungsreiche Rad- und Wanderwege, faszinierende Landschaften und die einzigartigen Nationalen Naturlandschaften, mit ihrer hohen Erlebnisqualität. Deutschland zeigt sich als vielseitige, naturnahe Destination für unvergessliche Reisen.
+
+Ziel ist es, die Begeisterung für echte Naturerlebnisse zu wecken und diese mit inspirierenden Touren, besonderen Highlights und passenden Unterkünften ganz unkompliziert in eine konkrete Reiseplanung zu verwandeln.
+
+Insbesondere kleinere Destinationen, lokale Anbieter und familienfreundliche Unterkünfte profitieren durch die Integration digitaler Kanäle. So werden ursprüngliche Landschaften und echte, gemeinschaftliche Outdoor-Momente für Familien und Freunde erlebbar.
+
+## Das Widget-Konzept
+
+Das Herzstück der Kampagne bildet ein **interaktives Widget**, welches Nutzer Schritt für Schritt zu ihren personalisierten Naturreisen mit Familie und Freunden führt.
+
+Basierend auf individuellen Vorlieben wie Aktivitätslevel, Landschaftstyp oder Reisezeit werden passende Naturregionen in Deutschland vorgeschlagen – lebendig und inspirierend erzählt und mit authentischen Bildern begleitet, die sofort Lust machen, die Reise zu starten.
+
+Am Ende entsteht eine ganz persönliche, umsetzbare Reiseempfehlung – mit passenden Touren, besonderen Naturerlebnissen, sehenswerten Highlights und passenden Unterkünften, abgestimmt auf das individuelle Interesse des Nutzers und die beste Reisezeit.
+
+## Dabei sein ist ganz einfach!
+
+Damit auch eure Naturerlebnisse, Touren und Unterkünfte im Smart-Content-Widget erscheinen, bedarf es nur wenigen kleinen Schritten.
+
+**Pflegt alle eure Natur-Highlights als Open Data in der BayernCloud Tourismus ein und füllt folgende Angaben aus:**
+
+- Ein eindeutiger Titel und ein motivierender Beschreibungstext (max. 500 Zeichen inkl. Leerzeichen)
+- Eine vollständige Adresse (PLZ, Straße + Hausnr., Ort) und die entsprechenden Geokoordinaten in den vorgesehenen Eingabefeldern
+- Bei Touren die Länge, die Dauer und den Schwierigkeitsgrad pflegen
+- Start- und Enddatum (für Events mit Naturbezug), inklusive Uhr- und Öffnungszeiten (sofern vorhanden). Beispiele: Wanderwochen, Naturerlebnistage, etc.
+- Der Link zur Webseite des Angebots (alternativ Gemeindeseite oder zuständiges Tourismusbüro)
+- Bildmaterial mit Open-Data-Lizenzen (CC0, CC BY, CC BY-SA). Bitte stellt sicher, dass die Urheber- und Lizenzhinweise korrekt hinterlegt sind.
+
+## Keywords im Überblick
+
+Durch Verwenden klarer, gezielter und thematisch passender Keywords stellt ihr sicher, dass eure Angebote die passende Sichtbarkeit erhalten und im richtigen Kontext ausgespielt werden.
+
+**Bitte vergebt pro Datensatz mindestens:**
+
+- 1 Aktivitäts- oder Typ-Keyword
+- 1 Landschafts- oder Lage-Keyword
+- 1 Zielgruppen-Keyword
+- 1 Erlebnisprofil-Keyword
+
+export const CategoriesGrid = ({ items }) => (
+  <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3'>
+    {items.map((item) => (
+      <span key={item} className='bg-bayern-himmelblau/10 text-bayern-himmelblau px-3 py-2 rounded-sm text-sm'>{item}</span>
+    ))}
+  </div>
+);
+
+export const ExpandableCategory = ({ title, icon: Icon, items }) => (
+  <details className='border border-bayern-himmelblau/20 rounded-lg p-6 hover:border-bayern-himmelblau/40 transition-colors cursor-pointer'>
+    <summary className='font-semibold text-lg cursor-pointer flex items-center gap-2'>
+      <Icon size={24} className='text-bayern-himmelblau shrink-0' />
+      {title}
+    </summary>
+    <div className='mt-4'>
+      <CategoriesGrid items={items} />
+    </div>
+  </details>
+);
+
+export const ExpandableGroupedCategory = ({ title, icon: Icon, groups }) => (
+  <details className='border border-bayern-himmelblau/20 rounded-lg p-6 hover:border-bayern-himmelblau/40 transition-colors cursor-pointer'>
+    <summary className='font-semibold text-lg cursor-pointer flex items-center gap-2'>
+      <Icon size={24} className='text-bayern-himmelblau shrink-0' />
+      {title}
+    </summary>
+    <div className='mt-4 space-y-4'>
+      {groups.map((group) => (
+        <div key={group.heading}>
+          <h4 className='font-medium text-sm text-muted-foreground mb-2'>{group.heading}</h4>
+          <CategoriesGrid items={group.items} />
+        </div>
+      ))}
+    </div>
+  </details>
+);
+
+<div className='space-y-6'>
+  <ExpandableGroupedCategory
+    title="Aktivität / Typ"
+    icon={Compass}
+    groups={[
+      { heading: 'Touren', items: ['Wanderung', 'Radtour', 'Rundweg', 'Fernweg', 'Themenweg', 'Naturlehrpfad', 'Mountainbike', 'E-Bike'] },
+      { heading: 'POIs', items: ['Aussichtspunkt', 'Wasserfall', 'See', 'Naturdenkmal', 'Baumwipfelpfad', 'Besucherzentrum', 'Wildpark', 'Geotop', 'Strand'] },
+      { heading: 'Unterkünfte', items: ['Hotel', 'Ferienwohnung', 'Campingplatz', 'Gruppenhaus', 'Jugendherberge', 'Berghütte', 'Bauernhofurlaub'] },
+      { heading: 'Erlebnisangebote', items: ['Kletterpark', 'Hochseilgarten', 'Naturerlebnispark', 'Rangerführung', 'Geführte Tour', 'Outdoor-Spielplatz'] },
+    ]}
+  />
+
+  <ExpandableCategory
+    title="Landschaft / Lage"
+    icon={Mountain}
+    items={['Küstenlandschaft', 'Seenlandschaft', 'Flusslandschaft', 'Mittelgebirge', 'Alpenraum', 'Waldgebiet', 'Nationalparkregion', 'Naturpark', 'Biosphärenreservat', 'Ländlich', 'Am See', 'Am Wald', 'Berglage']}
+  />
+
+  <ExpandableCategory
+    title="Zielgruppe"
+    icon={Trees}
+    items={['Familie', 'Freundesgruppe', 'Mehrgenerationen', 'Kinderfreundlich', 'Gruppenreise', 'Jugendgruppen', 'Outdoor-Fans', 'Naturbegeisterte']}
+  />
+
+  <ExpandableCategory
+    title="Erlebnisprofil"
+    icon={MapPin}
+    items={['Gemeinsam aktiv', 'Natur entdecken', 'Bewegung in der Natur', 'Abenteuer', 'Entschleunigung', 'Aussicht & Panorama', 'Tierbeobachtung', 'Wassererlebnis', 'Naturbildung', 'Fotospot', 'Erholung']}
+  />
+
+  <ExpandableCategory
+    title="Ergänzende Angaben (optional)"
+    icon={Tent}
+    items={['Frühling', 'Sommer', 'Herbst', 'Winter', 'Leicht', 'Mittel', 'Anspruchsvoll', 'Barrierearm', 'Familiengeeignet', 'Mehrtagestour', 'Nachhaltig zertifiziert', 'Fahrradfreundlich', 'Wanderfreundlich']}
+  />
+
+  <p className='text-sm text-muted-foreground'>
+    **Beispiel vollständige Verschlagwortung:** Wanderung | Familiengeeignet | Mittelgebirge | Naturpark | Aussicht & Panorama | Gemeinsam aktiv
+  </p>
+</div>
+
+## Warum lohnt sich die Teilnahme?
+
+- **Internationale Reichweite:** Erreicht Millionen von Touristen in zehn wichtigen Auslandsmärkten
+- **Kostenfreie Teilnahme:** Eure Daten werden automatisch in die Kampagne integriert
+- **Erhöhte Sichtbarkeit:** Kleinere und regionale Angebote profitieren besonders von der DZT-Reichweite
+- **Datenqualität:** Offene Daten fördern Verlässlichkeit und Aktualität
+
+<section className='mt-16 rounded-lg border border-bayern-himmelblau/20 bg-bayern-himmelblau/5 p-8'>
+  <p className='text-lg font-semibold mb-4 mt-0'>Ihr habt Fragen zur Kampagne oder zur Datenintegration in der BayernCloud Tourismus?</p>
+  <LinkExternal link='mailto:bayerncloud@bayern.info' text='Email an uns' />
+</section>

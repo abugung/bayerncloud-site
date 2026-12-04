@@ -1,0 +1,931 @@
+openapi: 3.0.3
+info:
+  title: BayernCloud Tourismus API
+  description: >-
+    Die BayernCloud Tourismus bündelt alle tourismusrelevanten Daten für
+    Angebote und Dienstleistungen und stellt diese allen Stakeholdern zur Verfügung.
+    Teil ihrer Funktion ist es, diese Daten über eine API bereitzustellen. Weitere
+    Informationen zur Funktion und Mission der BayernCloud Tourismus finden Sie auf
+    [bayerncloud.digital](https://bayerncloud.digital).<br><br>
+
+    Die folgende Dokumentation enthält einen Auszug der aktuellen Endpoints.
+    Die BayernCloud ermöglicht eine dynamische Konfiguration neuer Endpoints.
+    Für eine Einführung in die dynamische Konfiguration neuer Endpoints kontaktieren
+    Sie uns bitte über das [Kontaktformular](/kontakt).<br><br>
+    
+    In der [Zusätzlichen Dokumentation](https://data.bayerncloud.digital/docs/api) finden Sie weitere Beispiele zur Nutzung der API (Laden von verknüpften Inhalten, Abfragen ausgewählter Attribute).
+  license:
+    name: Apache 2.0
+    url: http://www.apache.org/licenses/LICENSE-2.0.html
+  version: 1.0.11
+externalDocs:
+  description: Registration
+  url: https://data.bayerncloud.digital/
+servers:
+  - url: https://data.bayerncloud.digital/api/v4/endpoints/
+tags:
+  - name: Content types
+    description: Loading the data from different Content types
+  - name: BayernCloud Categories
+    description: Loading the data from different BayernCloud Categories
+paths:
+  /list_poi:
+    get:
+      tags:
+        - Content types
+      operationId: list_poi
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/POI'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+      security:
+        - bearerAuth: []
+  /list_accommodation:
+    get:
+      tags:
+        - Content types
+      operationId: list_accommodation
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Accommodation'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+      security:
+        - bearerAuth: []
+  /list_gastronomy:
+    get:
+      tags:
+        - Content types
+      operationId: list_gastronomy
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Gastronomy'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+      security:
+        - bearerAuth: []
+  /list_tour:
+    get:
+      tags:
+        - Content types
+      operationId: list_tour
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Tour'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+      security:
+        - bearerAuth: []
+  /list_events:
+    get:
+      tags:
+        - Content types
+      operationId: list_events
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Events'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+      security:
+        - bearerAuth: []
+  /list_occupancy:
+    get:
+      tags:
+        - Content types
+      operationId: list_occupancy
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Occupancy'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+      security:
+        - bearerAuth: []
+  /list_attractions:
+    get:
+      tags:
+        - BayernCloud Categories
+      operationId: list_attractions
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/POI'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+      security:
+        - bearerAuth: []
+  /list_retail:
+    get:
+      tags:
+        - BayernCloud Categories
+      operationId: list_retail
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/POI'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+      security:
+        - bearerAuth: []
+  /list_food:
+    get:
+      tags:
+        - BayernCloud Categories
+      operationId: list_food
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/POI'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+      security:
+        - bearerAuth: []
+  /list_mobility:
+    get:
+      tags:
+        - BayernCloud Categories
+      operationId: list_mobility
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/POI'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+      security:
+        - bearerAuth: []
+  /list_nature:
+    get:
+      tags:
+        - BayernCloud Categories
+      operationId: list_nature
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/POI'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+      security:
+        - bearerAuth: []
+  /list_tracks:
+    get:
+      tags:
+        - BayernCloud Categories
+      operationId: list_tracks
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Tour'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+      security:
+        - bearerAuth: []
+  /list_accommodations:
+    get:
+      tags:
+        - BayernCloud Categories
+      operationId: list_accommodations
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Accommodation'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+      security:
+        - bearerAuth: []
+  /list_current_events:
+    get:
+      tags:
+        - BayernCloud Categories
+      operationId: list_current_events
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Events'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+      security:
+        - bearerAuth: []
+components:
+  schemas:
+    Occupancy:
+      type: object
+      properties:
+        id:
+          type: string
+          example: 7d97e6d0-fe13-4e4f-876f-6c0d6d796cf6
+        type:
+          type: array
+          items:
+            $ref: '#/components/schemas/Occupancy'
+          example:
+            - Intangible
+            - dcls:ParkingCapacity
+        dc:multilingual:
+          type: boolean
+        dc:translation:
+          type: string
+          example: de
+        dc:classification:
+          type: array
+          items:
+            $ref: '#/components/schemas/classification'
+          example:
+            - '@id': 92aac124-f6c0-4100-9757-a0564469dcee
+              '@type': skos:Concept
+        name:
+          type: string
+          example: Parkplatz Kino Waldkirchen
+        dcls:capacity:
+          $ref: '#/components/schemas/Capacity'
+        dcls:occupancy:
+          $ref: '#/components/schemas/Occupancyabsolute'
+        dcls:occupancyRate:
+          $ref: '#/components/schemas/Occupancyrate'
+        dc:currentCapacity:
+          type: number
+          example: 100
+        dc:currentOccupancy:
+          type: number
+          example: 23
+        dc:currentOccupancyRate:
+          type: number
+          example: 23
+        copyrightNotice:
+          type: string
+          example: CC BY 4.0 Bayern Tourismus Marketing GmbH
+        sdLicense:
+          type: string
+          example: https://creativecommons.org/licenses/by/4.0/
+        slug:
+          type: string
+          example: test-occupancy
+    Events:
+      type: object
+      properties:
+        id:
+          type: string
+          example: 7d97e6d0-fe13-4e4f-876f-6c0d6d796cf6
+        type:
+          type: array
+          items:
+            type: string
+          example:
+            - Event
+            - dcls:Event
+        dc:multilingual:
+          type: boolean
+        dc:translation:
+          type: string
+          example: de
+        dc:classification:
+          type: array
+          items:
+            type: string
+          example:
+            - '@id': 92aac124-f6c0-4100-9757-a0564469dcee
+              '@type': skos:Concept
+        name:
+          type: string
+          example: Open Air Kino Waldkirchen
+        startDate:
+          type: string
+          example: '2023-05-24T19:00:00.000+02:00'
+        endDate:
+          type: string
+          example: '2023-05-24T22:00:00.000+02:00'
+        description:
+          type: string
+          example: Das Open Air Kino Waldkirchen befindet sich im Zentrum der Stadt ...
+        dc:additionalInformation:
+          type: array
+          items:
+            $ref: '#/components/schemas/AdditionalInformation'
+        image:
+          type: array
+          items:
+            $ref: '#/components/schemas/Image'
+        location:
+          type: array
+          items:
+            type: string
+          example:
+            - '@id': 92aac124-f6c0-4100-9757-a0564469dcee
+              '@type': skos:Concept
+        eventSchedule:
+          type: array
+          items:
+            $ref: '#/components/schemas/Schedule'
+        copyrightNotice:
+          type: string
+          example: CC BY 4.0 Bayern Tourismus Marketing GmbH
+        sdLicense:
+          type: string
+          example: https://creativecommons.org/licenses/by/4.0/
+        dc:contentScore:
+          $ref: '#/components/schemas/contentScore'
+        slug:
+          type: string
+          example: test-event
+    Tour:
+      type: object
+      properties:
+        id:
+          type: string
+          example: 498ccd90-e816-41c6-a85f-9c24950b991f
+        type:
+          type: array
+          items:
+            type: string
+          example:
+            - Place
+            - odta:Trail
+            - dcls:Tour
+        dc:multilingual:
+          type: boolean
+        dc:translation:
+          type: string
+          example: de
+        dc:classification:
+          type: array
+          items:
+            type: string
+          example:
+            - '@id': 92aac124-f6c0-4100-9757-a0564469dcee
+              '@type': skos:Concept
+        name:
+          type: string
+          example: Waldkirchen Runde
+        description:
+          type: string
+          example: Die Waldkirchen Runde startet am Busbahnhof...
+        dc:additionalInformation:
+          type: array
+          items:
+            $ref: '#/components/schemas/AdditionalInformation'
+        image:
+          type: array
+          items:
+            $ref: '#/components/schemas/Image'
+        location:
+          type: string
+          example: POINT (10.049389 48.43375)
+        geo:
+          $ref: '#/components/schemas/Line'
+        dc:ascent:
+          type: number
+          example: 121
+        dc:descent:
+          type: number
+          example: 121
+        dc:minAltitude:
+          type: number
+          example: 456
+        dc:maxAltitude:
+          type: number
+          example: 568
+        dc:length:
+          type: number
+          example: 43066
+        dc:duration:
+          type: number
+          example: 169
+        copyrightNotice:
+          type: string
+          example: CC BY 4.0 Bayern Tourismus Marketing GmbH
+        sdLicense:
+          type: string
+          example: https://creativecommons.org/licenses/by/4.0/
+        dc:contentScore:
+          $ref: '#/components/schemas/contentScore'
+        slug:
+          type: string
+          example: test-tour
+    Gastronomy:
+      type: object
+      properties:
+        id:
+          type: string
+          example: 498ccd90-e816-41c6-a85f-9c24950b991f
+        type:
+          items:
+            type: string
+          type: array
+          example:
+            - Place
+            - FoodEstablishment
+            - dcls:Gastronomischer Betrieb
+        dc:multilingual:
+          type: boolean
+        dc:translation:
+          type: string
+          example: de
+        dc:classification:
+          type: array
+          items:
+            type: string
+          example:
+            - '@id': 92aac124-f6c0-4100-9757-a0564469dcee
+              '@type': ["Place","TouristAttraction","dcls:POI"]
+        name:
+          type: string
+          example: Landgasthof Waldkirchen
+        description:
+          type: string
+          example: Das Landgasthof Waldkirchen befindet sich im Zentrum der Stadt ...
+        dc:additionalInformation:
+          type: array
+          items:
+            $ref: '#/components/schemas/AdditionalInformation'
+        image:
+          type: array
+          items:
+            $ref: '#/components/schemas/Image'
+        address:
+          $ref: '#/components/schemas/Address'
+        geo:
+          $ref: '#/components/schemas/Geo'
+        copyrightNotice:
+          type: string
+          example: CC BY 4.0 Bayern Tourismus Marketing GmbH
+        sdLicense:
+          type: string
+          example: https://creativecommons.org/licenses/by/4.0/
+        dc:contentScore:
+          $ref: '#/components/schemas/contentScore'
+        slug:
+          type: string
+          example: test-gastronomie
+    Accommodation:
+      type: object
+      properties:
+        id:
+          type: string
+          example: 498ccd90-e816-41c6-a85f-9c24950b991f
+        type:
+          type: array
+          items:
+            type: string
+          example:
+            - Place
+            - LodgingBusiness
+            - dcls:Unterkunft
+        dc:multilingual:
+          type: boolean
+        dc:translation:
+          type: string
+          example: de
+        dc:classification:
+          items:
+            type: string
+          type: array
+          example:
+            - '@id': 92aac124-f6c0-4100-9757-a0564469dcee
+              '@type': skos:Concept
+        name:
+          type: string
+          example: Appartement Waldkirchen
+        description:
+          type: string
+          example: Das Appartement Waldkirchen befindet sich im Zentrum der Stadt ...
+        dc:additionalInformation:
+          type: array
+          items:
+            $ref: '#/components/schemas/AdditionalInformation'
+        image:
+          type: array
+          items:
+            $ref: '#/components/schemas/Image'
+        dc:totalNumberOfBeds:
+          type: integer
+          example: 2
+        priceRange:
+          type: string
+          example: ab 30,0€
+        address:
+          $ref: '#/components/schemas/Address'
+        geo:
+          $ref: '#/components/schemas/Geo'
+        copyrightNotice:
+          type: string
+          example: CC BY 4.0 Bayern Tourismus Marketing GmbH
+        sdLicense:
+          type: string
+          example: https://creativecommons.org/licenses/by/4.0/
+        dc:contentScore:
+          $ref: '#/components/schemas/contentScore'
+        slug:
+          type: string
+          example: test-unterkunft
+    POI:
+      type: object
+      properties:
+        id:
+          type: string
+          example: 498ccd90-e816-41c6-a85f-9c24950b991f
+        type:
+          type: array
+          items:
+            type: string
+          example:
+            - Place
+            - TouristAttraction
+            - dcls:POI
+        dc:multilingual:
+          type: boolean
+        dc:translation:
+          type: string
+          example: de
+        dc:classification:
+          type: array
+          items:
+            type: string
+          example:
+            - '@id': 92aac124-f6c0-4100-9757-a0564469dcee
+              '@type': skos:Concept
+        name:
+          type: string
+          example: Sehenswürdigkeit Waldkirchen
+        description:
+          type: string
+          example: Die Sehenswürdigkeit Waldkirchen steht oberhalb vom ...
+        dc:additionalInformation:
+          type: array
+          items:
+            $ref: '#/components/schemas/AdditionalInformation'
+        image:
+          type: array
+          items:
+            $ref: '#/components/schemas/Image'
+        address:
+          $ref: '#/components/schemas/Address'
+        geo:
+          $ref: '#/components/schemas/Geo'
+        openingHoursSpecification:
+          type: array
+          items:
+            $ref: '#/components/schemas/openingHoursSpecification'
+        copyrightNotice:
+          type: string
+          example: CC BY 4.0 Bayern Tourismus Marketing GmbH
+        sdLicense:
+          type: string
+          example: https://creativecommons.org/licenses/by/4.0/
+        dc:contentScore:
+          $ref: '#/components/schemas/contentScore'
+        slug:
+          type: string
+          example: test-neuschwanstein
+    Capacity:
+      type: object
+      properties:
+        dc:entityUrl:
+          type: string
+          example: >-
+            https://data.bayerncloud.digital/api/v4/things/d935f7e8-e198-4ce1-a514-0c179455f1b8/dcls_capacity/
+        type:
+          type: string
+          example: dc:timeseries
+    Occupancyabsolute:
+      type: object
+      properties:
+        dc:entityUrl:
+          type: string
+          example: >-
+            https://data.bayerncloud.digital/api/v4/things/d935f7e8-e198-4ce1-a514-0c179455f1b8/dcls_occupancy/
+        type:
+          type: string
+          example: dc:timeseries
+    Occupancyrate:
+      type: object
+      properties:
+        dc:entityUrl:
+          type: string
+          example: >-
+            https://data.bayerncloud.digital/api/v4/things/d935f7e8-e198-4ce1-a514-0c179455f1b8/dcls_occupancy_rate/
+        type:
+          type: string
+          example: dc:timeseries
+    Schedule:
+      type: object
+      properties:
+        id:
+          type: string
+          example: 372098b3-eac9-42b6-8aa3-d403082916e5
+        type:
+          type: string
+          example: Schedule
+    AdditionalInformation:
+      type: object
+      properties:
+        id:
+          type: string
+          example: 372098b3-eac9-42b6-8aa3-d403082916e5
+        type:
+          type: array
+          items:
+            type: string
+          example:
+            - CreativeWork
+            - dcls:Ergänzende Information
+    Image:
+      type: object
+      properties:
+        id:
+          type: string
+          example: b3e99595-07b0-4b78-82a4-c274c72f143b
+        type:
+          type: array
+          items:
+            type: string
+          example:
+            - CreativeWork
+            - MediaObject
+            - ImageObject
+            - dcls:Bild
+    Address:
+      type: object
+      properties:
+        id:
+          type: string
+          example: 498c590-e816-41c6-a85f-9c24950b991f
+        type:
+          type: string
+          example: Postaladress
+        streetAddress:
+          type: string
+          example: Obere Straße 20
+        postalCode:
+          type: string
+          example: 94065
+        addressLocality:
+          type: string
+          example: Waldkirchen
+        addressCountry:
+          type: string
+          example: DE
+    Geo:
+      type: object
+      properties:
+        id:
+          type: string
+          example: 453c590-e816-41c6-a85f-9c24950b991f
+        type:
+          type: string
+          example: GeoCoordinates
+        latitude:
+          type: number
+          example: 47.557574
+        longitude:
+          type: number
+          example: 10.7498004
+    Line:
+      type: object
+      properties:
+        line:
+          type: string
+          example: >-
+            MULTILINESTRING Z ((10.049389 48.43375 0.0, 10.0528 48.435304 0.0,
+            10.052883 48.435636 0.0, 10.052883 48.435636 0.0, 10.052929
+            48.435712 0.0))
+        id:
+          type: string
+          example: 453c590-e816-41c6-a85f-9c24950b991f
+        type:
+          type: string
+          example: GeoShape
+    classification:
+      type: object
+      properties:
+        id:
+          type: string
+          example: 92aac124-f6c0-4100-9757-a0564469dcee
+        type:
+          type: string
+          example: skos:Concept
+    openingHoursSpecification:
+      type: object
+      properties:
+        id:
+          type: string
+          example: cd92f713-a5fd-4a9f-a56e-986ab7afb3c
+        type:
+          type: string
+          example: OpeningHoursSpecification
+        validFrom:
+          type: string
+          example: 2023-01-01T00:00:00.000Z
+        validThrough:
+          type: string
+          example: 2023-12-31T00:00:00.000Z
+        opens:
+          type: string
+          example: '12:00'
+        closes:
+          type: string
+          example: '18:00'
+        dayOfWeek:
+          type: array
+          items:
+            type: string
+          example:
+            - https://schema.org/Sunday
+            - https://schema.org/Saturday
+    contentScore:
+      type: object
+      properties:
+        id:
+          type: string
+          example: 498ccd90-e816-41c6-a85f-affc86e06426
+        type:
+          type: string
+          example: PropertyValue
+        identifier:
+          type: string
+          example: internalContentScore
+        name:
+          type: string
+          example: Interner Content Score
+        value:
+          type: number
+          example: 70
+        minValue:
+          type: number
+          example: 0
+        maxValue:
+          type: number
+          example: 100
+  responses:
+    UnauthorizedError:
+      description: Access token is missing or invalid
+    BadRequest:
+      description: Syntax error.
+    Forbidden:
+      description: >-
+        API key is valid, but the application has insufficient permissions to
+        complete the requested operation
+    NotFound:
+      description: Target can't be found
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer

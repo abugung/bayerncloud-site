@@ -1,0 +1,179 @@
+---
+import RootLayout from '@/layouts/RootLayout.astro';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import PageFooter from '@/components/shared/layout/PageFooter.astro';
+import { Carousel } from '@/components/shared/data-display/Carousel';
+import { PrivacyNoticeAccordion } from '@/components/widgets/entdeckerwidget/PrivacyNoticeAccordion';
+import { wintersportwidgetData } from '@/data/wintersportwidget';
+import { MoveRight, Map, Info, BarChart3, Snowflake, Link, Smartphone } from 'lucide-react';
+
+// Images
+import ws1 from '@/images/wintersportmodul/WS1_1.webp';
+import ws2 from '@/images/wintersportmodul/WS2_2.webp';
+import ws3 from '@/images/wintersportmodul/WS3_3.webp';
+
+const wsImages = [ws1, ws2, ws3];
+
+// Icon mapping
+const iconMap: Record<string, any> = {
+  Map,
+  Info,
+  BarChart3,
+  Snowflake,
+  Link,
+  Smartphone,
+};
+
+const getIcon = (iconName: string) => iconMap[iconName];
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Wintersportwidget",
+  "description": "Widget zur Integration von Wintersport-Echtzeitdaten aus Bayern",
+  "url": `${Astro.url.origin}/daten-nutzen/widgets/wintersportwidget`,
+  "applicationCategory": "Widget"
+};
+---
+
+<RootLayout 
+  title="Wintersportwidget" 
+  description="Entdecken Sie das Wintersportwidget: Ein vielseitiges Tool zur Integration von BayernCloud Tourismus Daten in Ihre Webseite. Erfahren Sie mehr über die Funktionen, Konfiguration und Integrationsmöglichkeiten dieses benutzerfreundlichen Widgets."
+  canonical={`${Astro.url.origin}/daten-nutzen/widgets/wintersportwidget`}
+  structuredData={structuredData}
+>
+  <div class="">
+    <!-- Header -->
+    <h1 class="text-4xl font-bold mb-2">{wintersportwidgetData.overview.title}</h1>
+    <p class="text-xl text-muted-foreground mb-12">{wintersportwidgetData.overview.subtitle}</p>
+    <p class="text-lg text-muted-foreground mb-12 leading-relaxed">
+      {wintersportwidgetData.overview.description}
+    </p>
+
+    <!-- Widget Types Section -->
+    <section class="mb-20">
+      <h2 class="text-3xl font-bold mb-8">Verfügbare Widgets</h2>
+      <div class="grid gap-6 md:grid-cols-2">
+        {wintersportwidgetData.widgetTypes.map((widget) => {
+          const IconComponent = getIcon(widget.icon);
+          return (
+            <Card className="transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
+              <CardHeader>
+                {IconComponent && <IconComponent className="text-bayern-himmelblau mb-4" size={40} />}
+                <CardTitle>{widget.title}</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p class="text-base text-muted-foreground mb-4">{widget.description}</p>
+                {widget.link && (
+                  <a
+                    href={widget.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2 text-bayern-himmelblau hover:text-bayern-lichtblau font-semibold transition-colors"
+                  >
+                    <span>{widget.linkText}</span>
+                    <MoveRight size={18} />
+                  </a>
+                )}
+              </CardContent>
+            </Card>
+          );
+        })}
+      </div>
+    </section>
+
+    <!-- Widget Images Section -->
+    <section class="mb-20">
+      <h2 class="text-3xl font-bold mb-8">Beispiele</h2>
+      <Carousel client:load items={wsImages} />
+    </section>
+
+    <!-- Features Section -->
+    <section class="mb-20">
+      <h2 class="text-3xl font-bold mb-8">Eigenschaften</h2>
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+        {wintersportwidgetData.features.map((feature) => {
+          const IconComponent = getIcon(feature.icon);
+          return (
+            <Card className="transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
+              <CardHeader>
+                {IconComponent && <IconComponent className="text-bayern-himmelblau mb-4" size={32} />}
+                <CardTitle className="text-lg">{feature.title}</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p class="text-base text-muted-foreground">{feature.description}</p>
+              </CardContent>
+            </Card>
+          );
+        })}
+      </div>
+    </section>
+
+    <!-- Integration Section -->
+    <section class="mb-20">
+      <h2 class="text-3xl font-bold mb-8">{wintersportwidgetData.integration.title}</h2>
+      
+      <div class="rounded-lg border border-border bg-card/50 p-8 mb-8">
+        <p class="text-lg mb-6">{wintersportwidgetData.integration.description}</p>
+        <a
+          href={wintersportwidgetData.integration.linkUrl}
+          target="_blank"
+          class="inline-flex items-center gap-2 rounded-sm bg-bayern-himmelblau px-6 py-3 font-semibold text-white transition duration-300 ease-in-out hover:bg-bayern-lichtblau"
+        >
+          <MoveRight size={20} />
+          <span>{wintersportwidgetData.integration.linkText}</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Data Platforms Section -->
+    <section class="mb-20">
+      <h2 class="text-3xl font-bold mb-8">{wintersportwidgetData.dataPlatforms.title}</h2>
+      
+      <p class="text-lg text-muted-foreground mb-8 leading-relaxed">
+        {wintersportwidgetData.dataPlatforms.description}
+      </p>
+
+      <div class="rounded-lg border border-border bg-card/50 p-8">
+        <ul class="grid gap-4 md:grid-cols-2">
+          {wintersportwidgetData.dataPlatforms.platforms.map((platform) => (
+            <li class="flex items-center gap-3">
+              <span class="text-bayern-himmelblau text-xl">→</span>
+              <a 
+                href={platform.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-bayern-himmelblau hover:underline hover:text-bayern-lichtblau transition-colors"
+              >
+                {platform.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- Privacy Notice Section -->
+    <section class="mb-6">
+      <h2 class="text-3xl font-bold mb-8">{wintersportwidgetData.privacyNotice.title}</h2>
+      
+      <PrivacyNoticeAccordion
+        client:load
+        content={wintersportwidgetData.privacyNotice.content}
+        textProposal={wintersportwidgetData.privacyNotice.textProposal}
+        privacyLink={wintersportwidgetData.privacyNotice.privacyLink}
+      />
+    </section>
+
+    <!-- Quality Section -->
+    <section class="rounded-lg border border-border bg-linear-to-r from-bayern-himmelblau/5 to-bayern-royalblau/5 p-8">
+      <h2 class="text-2xl font-bold mb-4">{wintersportwidgetData.improvement.title}</h2>
+      <p class="text-muted-foreground leading-relaxed">
+        {wintersportwidgetData.improvement.content}
+      </p>
+    </section>
+
+    <!-- Footer -->
+    <PageFooter />
+  </div>
+</RootLayout>

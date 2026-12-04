@@ -1,0 +1,57 @@
+---
+import { getCollection } from "astro:content";
+import { anleitungenContent } from "@/data/anleitungen-page";
+import RootLayout from "@/layouts/RootLayout.astro";
+import PageFooter from "@/components/shared/layout/PageFooter.astro";
+
+const anleitungen = await getCollection("anleitungen");
+const sortedAnleitungen = anleitungen.sort((a, b) => (a.data.order ?? 999) - (b.data.order ?? 999));
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": anleitungenContent.title,
+  "description": anleitungenContent.intro,
+  "url": `${Astro.url.origin}/docs/anleitungen`,
+  "mainEntity": {
+    "@type": "ItemList",
+    "itemListElement": sortedAnleitungen.map((guide, index) => ({
+      "@type": "ListItem",
+      "position": index + 1,
+      "name": guide.data.title,
+      "description": guide.data.description,
+      "url": `${Astro.url.origin}/docs/anleitungen/${guide.id}`
+    }))
+  }
+};
+---
+
+<RootLayout 
+  title={anleitungenContent.title} 
+  description={anleitungenContent.intro}
+  canonical={`${Astro.url.origin}/docs/anleitungen`}
+  structuredData={structuredData}
+>
+  <div>
+    <div class="mb-12">
+      <h1 class="text-3xl font-bold mb-2">{anleitungenContent.title}</h1>
+      <p class="font-semibold text-primary mb-6 uppercase">{anleitungenContent.tagline}</p>
+      <p class="text-lg text-muted-foreground leading-relaxed">{anleitungenContent.intro}</p>
+    </div>
+
+    <div class="grid gap-4 lg:grid-cols-2">
+      {sortedAnleitungen.map((guide) => (
+        <a href={`/docs/anleitungen/${guide.id}`} class="group block rounded-lg border p-4 lg:p-6 hover:border-primary hover:bg-card/80 transition">
+          <h2 class="text-xl font-bold mb-2 group-hover:text-primary transition">{guide.data.title}</h2>
+          <p class="text-muted-foreground">{guide.data.description}</p>
+        </a>
+      ))}
+      <a href="/docs/anleitungen/auslastungsdaten" class="group block rounded-lg border p-4 lg:p-6 hover:border-primary hover:bg-card/80 transition">
+        <h2 class="text-xl font-bold mb-2 group-hover:text-primary transition">Auslastungsdaten</h2>
+        <p class="text-muted-foreground">Wie können Auslastungen aus der BCT abgefragt werden</p>
+      </a>
+    </div>
+
+    <PageFooter />
+  </div>
+</RootLayout>

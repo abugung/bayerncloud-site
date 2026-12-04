@@ -1,0 +1,58 @@
+---
+import { getCollection, render } from "astro:content";
+import RootLayout from "@/layouts/RootLayout.astro";
+import PageFooter from "@/components/shared/layout/PageFooter.astro";
+
+export const prerender = true;
+
+export async function getStaticPaths() {
+  const marketingKampagnen = await getCollection("teilnahme-dzt-kampagnen");
+  return marketingKampagnen.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { data } = entry;
+const { Content } = await render(entry);
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": data.title,
+  "description": data.description,
+  ...(data.image && { "image": new URL(data.image, Astro.url.origin).href }),
+  "datePublished": new Date().toISOString(),
+  "publisher": {
+    "@type": "Organization",
+    "name": "BayernCloud Tourismus",
+    "logo": {
+      "@type": "ImageObject",
+      "url": new URL("/bayern-cloud-logo/logo.png", Astro.url.origin).href
+    }
+  }
+};
+
+const canonical = `${Astro.url.origin}/teilnahme-dzt-kampagnen/${entry.id}`;
+---
+
+<RootLayout 
+  title={data.title} 
+  description={data.description}
+  canonical={canonical}
+  ogImage={data.image}
+  ogType="article"
+  structuredData={structuredData}
+>
+  <div class="">
+    <h1 class="text-4xl font-bold mb-4">{data.title}</h1>
+    <p class="text-xl text-muted-foreground mb-12">{data.description}</p>
+
+    <article class="prose dark:prose-invert max-w-none">
+      <Content />
+    </article>
+
+    <PageFooter />
+  </div>
+</RootLayout>

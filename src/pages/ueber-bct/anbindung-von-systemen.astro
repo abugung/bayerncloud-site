@@ -1,0 +1,235 @@
+---
+import { anbindungSystemeContent } from "@/data/anbindung-systeme-page";
+import ProzessAnbindungBCTImage from '@/images/Prozess_Anbindung_BCT.png';
+import LinkExternal from '@/components/shared/links/LinkExternal.astro';
+import RootLayout from "@/layouts/RootLayout.astro";
+import { Image } from 'astro:assets';
+import PageFooter from "@/components/shared/layout/PageFooter.astro";
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": anbindungSystemeContent.title,
+  "description": anbindungSystemeContent.intro,
+  "url": `${Astro.url.origin}/ueber-bct/anbindung-von-systemen`
+};
+---
+
+<RootLayout 
+  title={anbindungSystemeContent.title} 
+  description={anbindungSystemeContent.intro}
+  canonical={`${Astro.url.origin}/ueber-bct/anbindung-von-systemen`}
+  structuredData={structuredData}
+>
+  <div>
+    <div class="mb-12">
+      <h1 class="text-4xl font-bold mb-4">{anbindungSystemeContent.title}</h1>
+      <p class="text-lg text-muted-foreground leading-relaxed">{anbindungSystemeContent.intro}</p>
+    </div>
+    <!-- Voraussetzungen Section -->
+    <section id="technische-voraussetzung" class="mb-12">
+      <h2 class="text-2xl font-bold mb-6">{anbindungSystemeContent.sections[0].heading}</h2>
+      <div class="space-y-8">
+        {anbindungSystemeContent.sections[0].subsections?.map((subsection) => (
+          <div id={subsection.id} class="space-y-4">
+            <h3 class="text-lg font-semibold">{subsection.title}</h3>
+            {subsection.content && (
+              <p class="text-muted-foreground leading-relaxed">{subsection.content}</p>
+            )}
+            {subsection.paragraphs && (
+              <div class="space-y-6">
+                {subsection.paragraphs.map((para) => (
+                  para.html ? (
+                    <p class="text-muted-foreground leading-relaxed" set:html={para.html} />
+                  ) : (
+                    <p class="text-muted-foreground leading-relaxed">
+                      {para.text}
+                      {para.link && (
+                        <>
+                          <a 
+                            href={para.link.url}
+                            target={para.link.external ? "_blank" : undefined}
+                            rel={para.link.external ? "noopener noreferrer" : undefined}
+                            class="text-primary hover:underline inline-block"
+                          >
+                            {para.link.text}
+                          </a>
+                          {para.textAfter && para.textAfter}
+                        </>
+                      )}
+                    </p>
+                  )
+                ))}
+              </div>
+            )}
+            {subsection.requirements && (
+              <ul class="list-outside list-disc pl-6 space-y-1 text-muted-foreground">
+                {subsection.requirements.map((req) => (
+                  <li>
+                    {typeof req === "string" ? (
+                      req
+                    ) : (
+                      <>
+                        {req.text}
+                        <a 
+                          href={req.link.url} 
+                          target="_blank" 
+                          rel="noopener noreferrer"
+                          class="text-primary hover:underline"
+                        >
+                          {req.link.text}
+                        </a>
+                      </>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Prozess Section -->
+    <section id="prozess" class="mb-12">
+      <h2 class="text-2xl font-bold mb-6">{anbindungSystemeContent.sections[1].heading}</h2>
+      <p class="text-muted-foreground leading-relaxed mb-8">{anbindungSystemeContent.sections[1].content}</p>
+      
+      <div class="space-y-6 mb-8">
+        {anbindungSystemeContent.sections[1].roles?.map((role) => (
+          <div class="rounded-lg border p-6 bg-card/50">
+            <h3 class="text-lg font-semibold mb-2">{role.title}</h3>
+            <p class="text-sm text-muted-foreground leading-relaxed">{role.description}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="flex justify-center my-12">
+        <button
+          type="button"
+          class="group cursor-zoom-in focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary rounded-lg"
+          onclick="this.nextElementSibling.showModal()"
+          aria-label="Bild vergrößern"
+        >
+          <Image 
+            src={ProzessAnbindungBCTImage} 
+            alt='Prozess Anbindung BCT Erklärbild'
+            class="w-full md:w-auto rounded-lg border transition-opacity group-hover:opacity-90"
+          />
+          <span class="block text-xs text-muted-foreground mt-2 text-center opacity-0 group-hover:opacity-100 transition-opacity">Klicken zum Vergrößern</span>
+        </button>
+        <dialog
+          class="p-0 m-auto max-w-[95vw] max-h-[95vh] bg-transparent backdrop:bg-black/80 backdrop:backdrop-blur-xs rounded-lg"
+          onclick="if(event.target===this)this.close()"
+        >
+          <div class="relative">
+            <Image 
+              src={ProzessAnbindungBCTImage} 
+              alt='Prozess Anbindung BCT Erklärbild'
+              class="max-w-[95vw] max-h-[90vh] object-contain rounded-lg"
+              widths={[1200, 1800]}
+            />
+            <button
+              type="button"
+              class="absolute top-2 right-2 w-10 h-10 flex items-center justify-center rounded-full bg-black/60 text-white hover:bg-black/80 transition-colors text-xl leading-none"
+              onclick="this.closest('dialog').close()"
+              aria-label="Schließen"
+            >&times;</button>
+          </div>
+        </dialog>
+      </div>
+    </section>
+
+    <!-- Angebundene Systeme Section -->
+    <section id="systeme" class="mb-12">
+      <h2 class="text-2xl font-bold mb-8">{anbindungSystemeContent.systems.heading}</h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+        <div>
+          <h3 class="text-lg font-semibold mb-4">DMS-Systeme</h3>
+          <ul class="space-y-1 text-sm">
+            {anbindungSystemeContent.systems.dms.map((system) => (
+              <li>
+                {system.name} <LinkExternal link={system.url} text={`(${system.provider})`} />
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="text-lg font-semibold mb-4">Thematische Datenbanken</h3>
+          <ul class="space-y-1 text-sm">
+            {anbindungSystemeContent.systems.databases.map((db) => (
+              <li>
+                <LinkExternal link={db.url} text={db.name} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-8 p-4 bg-muted/50 rounded-lg text-sm text-muted-foreground">
+        <strong>Hinweis:</strong> Für den Zugriff auf Datensammlungen benötigen Sie einen Benutzeraccount in der BCT. 
+        <LinkExternal link='https://data.bayerncloud.digital/users/sign_in' text='Jetzt registrieren' />
+      </div>
+    </section>
+
+    <!-- Echtzeitdaten Section -->
+    <section id={anbindungSystemeContent.realtime.id}>
+      <h2 class="text-2xl font-bold mb-6">{anbindungSystemeContent.realtime.heading}</h2>
+      
+      <div class="space-y-6 mb-8">
+        {anbindungSystemeContent.realtime.paragraphs.map((para, index) => (
+          para.html ? (
+            <p class="text-muted-foreground leading-relaxed" set:html={para.html} />
+          ) : (
+            <p class="text-muted-foreground leading-relaxed">
+              {para.text}
+            </p>
+          )
+        ))}
+      </div>
+      <div class="space-y-6">
+        <div>
+          <h3 class="text-lg font-semibold mb-3">Unterstützte Attribute</h3>
+          <ul class="list-outside list-disc pl-6 space-y-1 text-muted-foreground">
+            {anbindungSystemeContent.realtime.attributes.map((attr) => (
+              <li>{attr}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      {anbindungSystemeContent.realtime.subsections && (
+        <div class="space-y-8 my-8">
+          {anbindungSystemeContent.realtime.subsections.map((subsection) => (
+            <div class="space-y-4">
+              <h3 class="text-lg font-semibold">{subsection.heading}</h3>
+              {subsection.paragraphs && (
+                <div class="space-y-4">
+                  {subsection.paragraphs.map((para) => (
+                    para.html ? (
+                      <p class="text-muted-foreground leading-relaxed" set:html={para.html} />
+                    ) : (
+                      <p class="text-muted-foreground leading-relaxed">
+                        {para.text}
+                      </p>
+                    )
+                  ))}
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      )}
+
+      <div class="p-6 rounded-lg border bg-card/50 mt-8">
+          <p class="text-muted-foreground mb-4">{anbindungSystemeContent.realtime.contact.text}</p>
+          <p class="text-sm">
+            Kontaktieren Sie uns unter <a href={`mailto:${anbindungSystemeContent.realtime.contact.email}`} class="text-primary hover:underline">{anbindungSystemeContent.realtime.contact.email}</a>
+          </p>
+        </div>
+    </section>
+
+    <PageFooter />
+  </div>
+</RootLayout>

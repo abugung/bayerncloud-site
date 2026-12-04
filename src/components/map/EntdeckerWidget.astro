@@ -1,0 +1,44 @@
+---
+
+---
+
+<datacycle-widget
+  widget-identifier='bayerncloud/collection'
+  api-endpoint='922fe095-6bb5-4948-a001-c33764a5e8c7'
+  api-page-size='4'
+  widget-type='collection'
+  show-widget-footer='false'
+  language='de'
+  fallback-language='de'
+  locale='de'
+  render-type='grid'
+  detail-view='true'
+  focus-mode='false'
+  fulltext-search='true'
+  concept-scheme-filter-ids='46b5ba65-a569-42ae-9b31-6e57f011e344:23ed060a-e655-4073-9c2d-0cd31d8b26fb'
+  show-last-level-of-concepts='true'
+  concepts-show-count-with-subtree='true'
+  include-empty-concepts='false'
+  geo-concept-scheme-filter='c7140360-2b1b-4490-826b-57964f5d9f87'
+  show-last-level-of-geo-concepts='true'
+  concepts-show-count-with-subtree-geo='true'
+  include-empty-concepts-geo='false'
+  event-perimeter-filter='true'
+  show-tags='none'
+  crop-image='true'
+  show-opening-status='true'
+  opening-status='open'></datacycle-widget>
+
+<script type='module' src='https://widgets.bayerncloud.digital/v3/collection/assets/widget.js' defer></script>
+
+<style lang='scss' is:inline>
+  .dataCycle-widget .dc-collection-addressblock {
+    display: flex;
+    gap: 0.5rem;
+    align-items: flex-start;
+  }
+  .dc-collection-card {
+    color: #000;
+    background-color: #fff;
+  }
+</style>

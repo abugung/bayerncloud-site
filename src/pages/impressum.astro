@@ -1,0 +1,90 @@
+---
+import RootLayout from '@/layouts/RootLayout.astro';
+import PageFooter from '@/components/shared/layout/PageFooter.astro';
+import { Image } from 'astro:assets';
+import GefoerdertSchriftzug from '@/images/gefoerdert_schriftzug.png';
+import GefoerdertSchriftzugWeiss from '@/images/gefoerdert_schriftzug_weiss.png';
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Impressum",
+  "description": "Impressum der BayernCloud Tourismus",
+  "url": `${Astro.url.origin}/impressum`,
+  "publisher": {
+    "@type": "Organization",
+    "name": "BayernCloud Tourismus"
+  }
+};
+---
+
+<RootLayout 
+  title="Impressum" 
+  description="Impressum der BayernCloud Tourismus: Alle rechtlichen Informationen, Kontaktangaben und Verantwortlichkeiten auf einen Blick. Erfahren Sie mehr über die Betreiber der Plattform und die rechtlichen Rahmenbedingungen."
+  canonical={`${Astro.url.origin}/impressum`}
+  structuredData={structuredData}
+>
+  <div>
+    <h1 class="text-4xl font-bold mb-8">Impressum</h1>
+
+    <div class="prose prose-invert max-w-none space-y-8">
+      <!-- Angaben gemäß § 5 TMG -->
+      <section>
+        <h2 class="text-2xl font-bold mb-4">Angaben gemäß § 5 TMG</h2>
+        
+        <h3 class="text-xl font-semibold mb-3">Bayern Tourismus Marketing GmbH</h3>
+        <p class="mb-6">
+          Arabellastraße 17<br />
+          81925 München
+        </p>
+
+        <h3 class="text-xl font-semibold mb-3">Kontakt</h3>
+        <p class="mb-6">
+          Telefon: <a href="tel:+498921239700" class="text-bayern-himmelblau hover:underline">+49 (0) 89 212397-0</a><br />
+          Telefax: +49 (0) 89 212397-99<br />
+          E-Mail: <a href="mailto:tourismus@bayern.info" class="text-bayern-himmelblau hover:underline">tourismus@bayern.info</a>
+        </p>
+
+        <h3 class="text-xl font-semibold mb-3">Vertretungsberechtigte Personen</h3>
+        <p class="mb-6">
+          Barbara Radomski<br />
+          Wolfgang Wagner (Prokurist)
+        </p>
+
+        <h3 class="text-xl font-semibold mb-3">Aufsichtsratsvorsitzende</h3>
+        <p class="mb-6">
+          Michaela Kaniber (Bayerische Staatsministerin für Ernährung, Landwirtschaft, Forsten und Tourismus)
+        </p>
+
+        <h3 class="text-xl font-semibold mb-3">Eingetragen am</h3>
+        <p class="mb-6">
+          Registergericht: Amtsgericht München<br />
+          Registernummer: HRB 130 390
+        </p>
+
+        <h3 class="text-xl font-semibold mb-3">Umsatzsteuer-Identifikationsnummer</h3>
+        <p class="mb-6">DE203066713</p>
+      </section>
+
+      <!-- Hinweise -->
+      <section>
+        <h2 class="text-2xl font-bold mb-4">Hinweise</h2>
+
+        <h3 class="text-xl font-semibold mb-3">Information gemäß § 36 VSBG</h3>
+        <p class="mb-6">
+          Gemäß § 36 VSBG (Verbraucherstreitbeilegungsgesetz – Gesetz über die alternative Streitbeilegung in Verbrauchersachen) erklärt der Betreiber dieser Website: Wir sind weder bereit noch verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.
+        </p>
+
+        <h3 class="text-xl font-semibold mb-3">Hinweis zur Online-Streitbeilegung</h3>
+        <p>
+          Nach der EU-Verordnung Nr. 524/2013 über die Online-Streitbeilegung in Verbraucherangelegenheiten können Sie als Verbraucher Streitigkeiten im Zusammenhang mit Online-Kaufverträgen oder Online-Dienstleistungsverträgen außergerichtlich über eine Online-Plattform (OS-Plattform) beilegen. Hierfür stellt die Europäische Kommission eine Plattform zur Online-Streitbeilegung (OS) bereit, die Sie unter <a href="https://ec.europa.eu/consumers/odr" class="text-bayern-himmelblau hover:underline" target="_blank">ec.europa.eu</a> finden.
+        </p>
+      </section>
+
+      <Image class='mt-16 h-16 w-96 dark:hidden' src={GefoerdertSchriftzug} alt='Bayern Tourismus Marketing GmbH' />
+      <Image class='mt-16 hidden h-16 w-96 dark:block' src={GefoerdertSchriftzugWeiss} alt='Bayern Tourismus Marketing GmbH' />
+    </div>
+
+    <PageFooter />
+  </div>
+</RootLayout>

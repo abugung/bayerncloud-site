@@ -1,0 +1,7 @@
+---
+const { class: className } = Astro.props;
+---
+
+<div class={`grid gap-4 xl:gap-6 ${className ?? ''}`}>
+  <slot />
+</div>

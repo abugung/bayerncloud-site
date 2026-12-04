@@ -1,0 +1,39 @@
+---
+title: "Cultureland Germany"
+description: "Kultur sichtbar machen: Veranstaltungskalender zur DZT-Kampagne mit Events aus der BayernCloud Tourismus"
+image: "/images/DZT-Cultureland.webp"
+order: 100
+---
+
+import { Image } from 'astro:assets';
+import LinkExternal from '@/components/shared/links/LinkExternal.astro';
+import dztCulturelandImage from '@/images/DZT-Cultureland.webp';
+
+<div className="relative inline-block w-full mb-12 not-prose">
+  <Image src={dztCulturelandImage} alt='Cultureland Germany' className='max-h-96 w-full rounded-lg object-cover' />
+</div>
+
+## DZT-Kampagne
+
+Die Deutsche Zentrale für Tourismus (DZT) startet mit einer <LinkExternal text='Kampagne für das Kunst- und Kulturland Deutschland' link='https://www.germany.travel/de/kampagne/kulturland-deutschland/home.html' /> – und rückt dabei die Vielfalt der Kulturlandschaften, Museen, Ausstellungen und Festivals in den internationalen Fokus.
+
+Im Zentrum der Kampagne steht eine Landingpage, die das kulturelle Leben Deutschlands in seiner ganzen Breite präsentiert und wird ergänzt mit einer **ortsbezogenen Kultur- und Eventsuche** (Widget). Mit diesem Such-Widget können internationale Gäste gezielt nach Festivals, Konzerten und Ausstellungen, Weinfesten und weiteren Angeboten suchen sowie Beschreibungen und Öffnungszeiten abrufen.
+
+Die Basis dafür? **Offene Veranstaltungsdaten aus den Datahubs der Landestourismusorganisationen** – wie der BayernCloud Tourismus (BCT).
+
+## Dabei sein ist ganz einfach!
+
+Damit auch eure Kultur-Veranstaltungen, Ausstellungen, Weinfeste oder Musikfestivals, im Such-Widget auf der Kampagnen-Seite der DZT sowie möglicherweise auch auf ausländischen, touristischen Themenseiten zu finden ist, bedarf es nur wenig Aufwand.
+
+**Pflegt eure Kultur-Highlights als Open Data in der BCT mit den folgenden Angaben:**
+
+- Ein eindeutiger Titel und ein motivierender Beschreibungstext (max. 500 Zeichen inkl. Leerzeichen)
+- Der Veranstaltungsort mit vollständiger Adresse und Geokoordinaten
+- Start- und Enddatum, inklusive der Uhrzeiten
+- Ein Link zur Veranstaltungswebseite oder – falls vorhanden – direkt zur Buchungsseite
+- Bildmaterial mit Open-Data-Lizenzen (CC0, CC BY oder CC BY-SA). Bitte stellt sicher, dass die Urheber- und Lizenzhinweise im Bilddatensatz korrekt hinterlegt sind.
+
+<section className='flex flex-col mt-16 rounded-lg border border-bayern-himmelblau/20 bg-bayern-himmelblau/5 p-8'>
+  <p className='text-lg font-semibold mb-4 mt-0'>Ihr habt Fragen zur Kampagne oder zur Datenintegration in der BayernCloud Tourismus?</p>
+  <LinkExternal link='mailto:bayerncloud@bayern.info' text='Email an uns' />
+</section>

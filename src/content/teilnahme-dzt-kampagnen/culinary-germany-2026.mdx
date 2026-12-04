@@ -1,0 +1,123 @@
+---
+title: "Culinary Germany 2026"
+description: "Genussreisen und kulinarische Highlights: Ihre Daten in der bundesweiten DZT-Kampagne"
+image: "/images/culinary-germany-2026.webp"
+order: 99
+---
+
+import { Image } from 'astro:assets';
+import LinkExternal from '@/components/shared/links/LinkExternal.astro';
+import culinaryImage from '@/images/culinary-germany-2026.webp';
+import { UtensilsCrossed, Sparkles, MapPin, PartyPopper, Map } from 'lucide-react';
+
+<div className="relative inline-block w-full mb-12 not-prose">
+  <Image src={culinaryImage} alt='Culinary Germany 2026' className='max-h-96 w-full rounded-lg object-cover' />
+  <a 
+    href="https://creativecommons.org/licenses/by-sa/4.0/"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="absolute bottom-2 right-2 bg-black/70 text-white text-xs px-2 py-1 rounded-sm hover:bg-black/90 transition-colors"
+  >
+    CC BY-SA 4.0 • Florian Trykowski • Bayern Tourismus Marketing GmbH
+  </a>
+</div>
+
+## DZT-Kampagne
+
+Die Deutsche Zentrale für Tourismus (DZT) startet dieses Jahr mit einer **bundesweiten Kampagne für kulinarische Highlights in Deutschland**. Im Fokus stehen Gastronomie, kulinarische Events, Points of Interest und regionale Spezialitäten, die sowohl nationale als auch internationale Gäste begeistern werden.
+
+Die Integration eurer **kulinarischen Highlights (Gastronomie, Events, POIs)** ermöglicht euch dieses Jahr, Teil der offiziellen bundesweiten Kampagne zu sein. Dadurch erreicht ihr **Millionen potenzieller Besucher aus aller Welt**, die gezielt nach kulinarischen Highlights in Deutschland suchen.
+
+Besonders kleineren und regionalen kulinarischen Highlights bietet sich die Chance, **internationale Aufmerksamkeit zu gewinnen**. Dank der reichweitenstarken Kampagnen der DZT und der Einbindung in die digitale Kommunikation von zehn Auslandsmärkten (Dänemark, Frankreich, Italien, Niederlande, Österreich, Polen, Schweiz, Spanien, UK und USA) entsteht zusätzliche Sichtbarkeit.
+
+## Das Widget-Konzept
+
+Das Herzstück der Kampagne bildet ein **interaktives Widget**, welches Nutzer auf ihre eigenen und personalisierten Genussreisen mitnimmt. Auf Basis der individuellen Geschmäcker und Geschmacksrichtungen wird die passende kulinarische Region vorgeschlagen.
+
+Kulinarik, Kultur und Tourismus verschmelzen dabei in eine stimmige Gesamtgeschichte. Jede Entscheidung der Nutzer wird von einem kurzen Inspirationstext mit passenden kulinarischen Bildern begleitet, die Lust auf regionale Küche und besondere Genussmomente machen.
+
+Diese Inhalte werden dynamisch durch den Einsatz von **KI generiert** – basierend auf redaktionellem DZT-Material, generativem Wissen und einer sorgfältig kuratierten DZT-Bildauswahl.
+
+## Dabei sein ist ganz einfach!
+
+Damit auch eure kulinarischen Highlights im Such-Widget auf der Kampagnen-Seite der DZT sowie auf ausländischen touristischen Themenseiten zu finden sind, bedarf es nur wenig Aufwand.
+
+**Pflegt eure kulinarischen Highlights als Open Data in der BayernCloud Tourismus mit den folgenden Angaben:**
+
+- Ein eindeutiger Titel und ein motivierender Beschreibungstext (max. 500 Zeichen inkl. Leerzeichen)
+- Der Veranstaltungsort oder die Lokalität mit vollständiger Adresse und Geokoordinaten
+- Start- und Enddatum (für Events), inklusive Uhrzeiten oder Öffnungszeiten
+- Ein Link zur Website oder – falls vorhanden – direkt zur Buchungsseite
+- Kategorie-Angabe und Keywords (siehe Übersicht unten)
+- Bildmaterial mit Open-Data-Lizenzen (CC0, CC BY oder CC BY-SA). Bitte stellt sicher, dass die Urheber- und Lizenzhinweise korrekt hinterlegt sind.
+- Infos zu Veranstalter
+
+## Kategorie-Angabe & Keywords im Überblick
+
+Nutzt die folgenden Kategorien und Keywords, um eure kulinarischen Highlights optimal zu beschreiben und die Auffindbarkeit in der Kampagne zu erhöhen.
+
+export const CategoriesGrid = ({ items }) => (
+  <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3'>
+    {items.map((item) => (
+      <span key={item} className='bg-bayern-himmelblau/10 text-bayern-himmelblau px-3 py-2 rounded-sm text-sm'>{item}</span>
+    ))}
+  </div>
+);
+
+export const ExpandableCategory = ({ title, icon: Icon, items }) => (
+  <details className='border border-bayern-himmelblau/20 rounded-lg p-6 hover:border-bayern-himmelblau/40 transition-colors cursor-pointer'>
+    <summary className='font-semibold text-lg cursor-pointer flex items-center gap-2'>
+      <Icon size={24} className='text-bayern-himmelblau shrink-0' />
+      {title}
+    </summary>
+    <div className='mt-4'>
+      <CategoriesGrid items={items} />
+    </div>
+  </details>
+);
+
+<div className='space-y-6'>
+  <ExpandableCategory 
+    title="Küche (Küchenarten)" 
+    icon={UtensilsCrossed}
+    items={['Bistroküche', 'Brasserie-Küche', 'Bürgerliche Küche', 'Deutsche Küche', 'Gehobene Küche', 'Hausmannskost', 'Moderne Küche', 'Regionale Küche', 'Saisonale Küche', 'Sterneküche', 'Street-Food-Küche', 'Traditionelle Küche']}
+  />
+  
+  <ExpandableCategory 
+    title="Spezielle Ausrichtung / Angebot" 
+    icon={Sparkles}
+    items={['Vegan', 'Vegetarisch', 'Glutenfrei', 'Laktosefrei', 'Allergiker freundlich']}
+  />
+  
+  <ExpandableCategory 
+    title="Gastronomischer Ort / POI (Points of Interest)" 
+    icon={MapPin}
+    items={['Almhütte / Hütte', 'Ausflugslokal', 'Bäckerei / Backstube', 'Bauernmarkt', 'Besenwirtschaft', 'Besucherzentrum mit Verkostung', 'Biergarten', 'Bierkeller', 'Brauerei / Schaubrauerei', 'Brauhaus', 'Brennerei / Destillerie', 'Eisdiele / Eiscafé', 'Fine-Dining-Restaurant', 'Fischmarkt', 'Food Hall', 'Food Truck', 'Gasthaus', 'Gasthof', 'Genussroute', 'Gourmetrestaurant', 'Hofladen / Bauernhof mit Direktverkauf', 'Imbiss', 'Jausenstation', 'Käserei', 'Kneipe', 'Konditorei / Patisserie', 'Manufaktur', 'Markthalle', 'Metzgerei / Wurstmanufaktur', 'Restaurant', 'Rösterei / Kaffeemanufaktur', 'Schankwirtschaft', 'Schokoladenmanufaktur', 'Sternerestaurant', 'Strandbar', 'Straußwirtschaft', 'Street-Food-Markt', 'Street-Food-Spot', 'Teehaus / Teestube', 'Vinothek', 'Waldgaststätte', 'Weihnachtsmarkt', 'Weingut', 'Weinstube', 'Wirtshaus', 'Wochenmarkt']}
+  />
+  
+  <ExpandableCategory 
+    title="Kulinarische Events" 
+    icon={PartyPopper}
+    items={['BBQ- & Grillfestival', 'Bierfest / Brauereifest / Starkbierfest', 'Brot- & Backfest / Bäckerfest', 'Craft-Beer-Festival', 'Fischmarkt / Fischfest', 'Genussfestival / Gourmetfestival', 'Genusswanderung / Kulinarische Radtour', 'Gin-/Whisky-/Spirituosen-Festival', 'Kaffee-Festival / Specialty-Coffee-Event', 'Käsemarkt / Käsefestival', 'Kochkurs-Event / Kochshow', 'Kulinarische Stadtführung / Food Tour', 'Pop-up-Dinner / Gastkoch-Event', 'Regionalmarkt / Genussmarkt / Bauernmarkt', 'Saison-Events', 'Schokoladen- / Dessertfestival', 'Street-Food-Festival / Foodtruck-Festival', 'Verkostung/Tasting', 'Weihnachtsmarkt (kulinarischer Schwerpunkt)', 'Weinfest / Winzerfest', 'Winzerabend / Küchenparty / Degustationsabend', 'Wochenmarkt-Special / Themenmarkt']}
+  />
+  
+  <ExpandableCategory 
+    title="Regionale Bezeichnungen" 
+    icon={Map}
+    items={['Bayerisch', 'Schwäbisch', 'Fränkisch', 'Rheinisch', 'Pfälzisch', 'Norddeutsch', 'Sächsisch', 'Hessisch', 'Badisch']}
+  />
+  
+  <p className='text-sm text-muted-foreground'>Diese Liste kann gerne individuell erweitert werden.</p>
+</div>
+
+## Warum lohnt sich die Teilnahme?
+
+- **Internationale Reichweite:** Erreicht Millionen von Touristen in zehn wichtigen Auslandsmärkten
+- **Kostenfreie Teilnahme:** Eure Daten werden automatisch in die Kampagne integriert
+- **Erhöhte Sichtbarkeit:** Kleinere und regionale Angebote profitieren besonders von der DZT-Reichweite
+- **Datenqualität:** Offene Daten fördern Verlässlichkeit und Aktualität
+
+<section className='mt-16 rounded-lg border border-bayern-himmelblau/20 bg-bayern-himmelblau/5 p-8'>
+  <p className='text-lg font-semibold mb-4 mt-0'>Ihr habt Fragen zur Kampagne oder zur Datenintegration in der BayernCloud Tourismus?</p>
+  <LinkExternal link='mailto:bayerncloud@bayern.info' text='Email an uns' />      
+</section>

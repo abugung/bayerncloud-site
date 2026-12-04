@@ -1,0 +1,48 @@
+<datacycle-widget
+  widget-identifier='dc-demo/collection'
+  api-endpoint='dfecd685-5055-48ee-9a61-2d89b536eb6b'
+  widget-type='map'
+  show-widget-footer='false'
+  language='de'
+  locale='de'
+  detail-view='true'
+  map-side-panel-style='both'
+  map-show-nested-geo-objects='false'
+  map-enable-clustering='true'
+  map-enable-perimeter-filter='false'
+  map-marker-color='#001f47'
+  map-marker-size='70'
+  map-data-source-type='vector'
+  map-center='11.576124, 48.137154'
+  map-enable-concept-filter='true'
+  map-include-empty-concepts='false'
+  map-concept-scheme-filter-ids='46b5ba65-a569-42ae-9b31-6e57f011e344'
+  map-enable-fulltext-search='true'
+  map-icon-size='30'
+  map-tour-render-type='icon'
+  crop-image='true'></datacycle-widget>
+
+<script is:inline type='module' src='https://widgets.bayerncloud.digital/v3/map/assets/widget.js' defer></script>
+
+<style lang='scss' is:inline>
+  datacycle-widget,
+  #datacycle-widget,
+  .dc-map-container,
+  .maplibregl-map.mapboxgl-map {
+    display: block;
+    width: 100%;
+    height: 550px !important;
+  }
+  .map-filter-overlay {
+    z-index: 1 !important;
+  }
+  .dc-map-menu-overlay--container--search-input--field,
+  .dc-map-menu-overlay--container--search-input--field::placeholder,
+  .dc-map-side-panel-wrapper,
+  .dc-map-menu-overlay--container--range-form--conditional-inputs-wrap {
+    color: #222 !important;
+  }
+  .maplibregl-map.mapboxgl-map {
+    width: 100%;
+  }
+</style>

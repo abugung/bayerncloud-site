@@ -1,0 +1,86 @@
+---
+import RootLayout from "@/layouts/RootLayout.astro";
+import PageFooter from "@/components/shared/layout/PageFooter.astro";
+import { BookOpen, List, Database, Layers } from 'lucide-react';
+import { getLink } from '@/lib/links-utils';
+
+const sections = [
+  {
+    title: "Datensatz",
+    description: "Erhalten Sie eine detaillierte Erklärung der Datensatzstruktur und ihrer Komponenten.",
+    icon: Database,
+    href: "internal-daten-in-bct-datensatz"
+  },
+  {
+    title: "Kategoriebaum",
+    description: "Entdecken Sie die Kategoriestruktur und Klassifizierung der touristischen Daten.",
+    icon: List,
+    href: "internal-daten-in-bct-kategoriebaum"
+  },
+  {
+    title: "Datenqualitätskriterien",
+    description: "Verstehen Sie die Standards und Kriterien für hochwertige Daten in der BayernCloud.",
+    icon: Layers,
+    href: "internal-daten-in-bct-datenqualitaetskriterien"
+  },
+  {
+    title: "Datenstandards",
+    description: "Lesen Sie über die technischen Standards und Spezifikationen für Datenformate.",
+    icon: BookOpen,
+    href: "internal-daten-in-bct-datenstandards"
+  }
+];
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Daten in BCT",
+  "description": "Erfahren Sie mehr über Datensätze, Standards und Qualitätskriterien in der BayernCloud Tourismus.",
+  "url": `${Astro.url.origin}/daten-in-bct`
+};
+---
+
+<RootLayout 
+  title="Daten in BCT"
+  description="Erfahren Sie mehr über Datensätze, Standards und Qualitätskriterien in der BayernCloud Tourismus."
+  canonical={`${Astro.url.origin}/daten-in-bct`}
+  structuredData={structuredData}
+>
+  <div>
+    <!-- Hero Section -->
+    <div class="mb-16">
+      <h1 class="text-4xl font-bold mb-4">Daten in BCT</h1>
+      <p class="text-xl text-muted-foreground leading-relaxed">
+        Tauchen Sie ein in die Grundlagen der BayernCloud Tourismus. Verstehen Sie, wie Datensätze strukturiert sind, 
+        welche Standards gelten und wie Sie hochwertige touristische Daten bereitstellen.
+      </p>
+    </div>
+
+    <!-- Sections Grid -->
+    <section>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {sections.map((section) => {
+          const Icon = section.icon;
+          return (
+            <a 
+              href={getLink(section.href)}
+              class="group rounded-lg border p-6 hover:shadow-lg hover:border-primary/50 transition-all"
+            >
+              <div class="flex items-start gap-4 mb-4">
+                <Icon size={28} className="text-primary mt-1 shrink-0" />
+                <h3 class="text-lg font-semibold group-hover:text-primary transition-colors">
+                  {section.title}
+                </h3>
+              </div>
+              <p class="text-muted-foreground text-sm leading-relaxed">
+                {section.description}
+              </p>
+            </a>
+          );
+        })}
+      </div>
+    </section>
+
+    <PageFooter />
+  </div>
+</RootLayout>

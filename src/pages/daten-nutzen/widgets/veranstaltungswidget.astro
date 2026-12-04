@@ -1,0 +1,216 @@
+---
+import { Image } from 'astro:assets';
+import RootLayout from '@/layouts/RootLayout.astro';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import PageFooter from '@/components/shared/layout/PageFooter.astro';
+import { DatasetSelectionTabs } from '@/components/widgets/entdeckerwidget/DatasetSelectionTabs';
+import { WidgetConfigTabsWithImages } from '@/components/widgets/entdeckerwidget/WidgetConfigTabsWithImages';
+import { PrivacyNoticeAccordion } from '@/components/widgets/entdeckerwidget/PrivacyNoticeAccordion';
+import { veranstaltungswidgetData } from '@/data/veranstaltungswidget';
+import { Calendar, Target, MapPin, RotateCw } from 'lucide-react';
+
+// Widget screenshot
+import VW_Poster from '@/images/veranstaltungswidget/VW_Poster.webp';
+
+// Use-case images
+import LibreLogo from '@/images/libre-logo.svg';
+import Lindau_Bregenz_Use_Case from '@/images/veranstaltungswidget/Lindau_Bregenz_Use_Case.webp';
+
+// Configuration images
+import configBild1 from '@/images/veranstaltungswidget/VW_ConfigImage.webp';
+import configBild2 from '@/images/veranstaltungswidget/VW_ConfigImage2.webp';
+import configBild3 from '@/images/veranstaltungswidget/VW_ConfigImage3.webp';
+import configBild4 from '@/images/veranstaltungswidget/VW_ConfigImage4.webp';
+import configBild5 from '@/images/veranstaltungswidget/VW_ConfigImage5.webp';
+import configBild6 from '@/images/veranstaltungswidget/VW_ConfigImage6.webp';
+import configBild7 from '@/images/veranstaltungswidget/VW_ConfigImage7.webp';
+
+const configImages = [configBild1, configBild2, configBild3, configBild4, configBild5, configBild6, configBild7];
+
+// Icon mapping
+const iconMap: Record<string, any> = {
+  Calendar,
+  Target,
+  MapPin,
+  RotateCw,
+};
+
+const getIcon = (iconName: string) => iconMap[iconName];
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Veranstaltungs-Widget",
+  "description": "Widget zur Integration von Veranstaltungsdaten und Events",
+  "url": `${Astro.url.origin}/daten-nutzen/widgets/veranstaltungswidget`,
+  "applicationCategory": "Widget"
+};
+---
+
+<RootLayout 
+  title="Veranstaltungs-Widget" 
+  description="Entdecken Sie das Veranstaltungs-Widget: Ein vielseitiges Tool zur Integration von BayernCloud Tourismus Daten in Ihre Webseite. Erfahren Sie mehr über die Funktionen, Konfiguration und Integrationsmöglichkeiten dieses benutzerfreundlichen Widgets."
+  canonical={`${Astro.url.origin}/daten-nutzen/widgets/veranstaltungswidget`}
+  structuredData={structuredData}
+>
+  <div class="">
+    <!-- Header -->
+    <h1 class="text-4xl font-bold mb-2">{veranstaltungswidgetData.overview.title}</h1>
+    <p class="text-xl text-muted-foreground mb-12">{veranstaltungswidgetData.overview.subtitle}</p>
+    <p class="text-lg text-muted-foreground mb-8 leading-relaxed">
+      {veranstaltungswidgetData.overview.description}
+    </p>
+
+    <!-- Use Cases Section -->
+    <section class="mb-20">
+      <h2 class="text-3xl font-bold mb-8">Anwendungsmöglichkeiten</h2>
+      <div class="grid gap-6 md:grid-cols-2 2xl:grid-cols-4">
+        {veranstaltungswidgetData.useCases.map((useCase) => {
+          const IconComponent = getIcon(useCase.icon);
+          return (
+            <Card className="transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
+              <CardHeader>
+                {IconComponent && <IconComponent className="text-bayern-himmelblau mb-4" size={32} />}
+                <CardTitle>{useCase.title}</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p class="text-base text-muted-foreground">{useCase.description}</p>
+              </CardContent>
+            </Card>
+          );
+        })}
+      </div>
+    </section>
+
+    <!-- Video Section -->
+    <section class="mb-20">
+      <div class="relative max-w-(--breakpoint-lg)">
+        <video controls poster={VW_Poster.src} class="rounded-lg shadow-lg w-full">
+          <source src="/widgets/VeranstaltungswidgetScreencast.webm" type="video/webm" />
+          <source src="/widgets/VeranstaltungswidgetScreencast.mp4" type="video/mp4" />
+        </video>
+      </div>
+    </section>
+
+    <!-- Configuration Section -->
+    <section class="mb-20">
+      <h2 class="text-3xl font-bold mb-8">{veranstaltungswidgetData.configuration.endpoint.title}</h2>
+      
+      <!-- Endpoint Config -->
+      <div class="mb-16">
+        <p class="text-lg mb-4 mt-8">{veranstaltungswidgetData.configuration.endpoint.description}</p>
+        <div class="rounded-lg bg-muted/60 p-4 mb-6">
+          <p class="text-base font-semibold mb-2">⚠️ Anforderung</p>
+          <p class="text-base">{veranstaltungswidgetData.configuration.endpoint.requirement}</p>
+          <p class="text-base"><a href="/kontakt" class="text-bayern-himmelblau hover:underline">{veranstaltungswidgetData.configuration.endpoint.contact}</a></p>
+        </div>
+
+        <h3 class="text-xl font-bold mb-6">{veranstaltungswidgetData.configuration.endpoint.sections[0].title}</h3>
+        <p class="text-muted-foreground mb-4">
+          {veranstaltungswidgetData.configuration.endpoint.sections[0].description}
+        </p>
+        <p class="text-sm italic mb-6" set:html={veranstaltungswidgetData.configuration.endpoint.sections[0].intro}></p>
+
+        <DatasetSelectionTabs client:load options={veranstaltungswidgetData.configuration.endpoint.sections[0].options} />
+      </div>
+
+      <!-- Widget Configuration -->
+      <h3 class="text-3xl font-bold mb-8">{veranstaltungswidgetData.configuration.widget.title}</h3>
+      
+      <div>
+        <WidgetConfigTabsWithImages client:load tabs={veranstaltungswidgetData.configuration.widget.tabs} images={configImages} />
+      </div>
+    </section>
+
+    <!-- Integration Section -->
+    <section class="mb-20">
+      <h2 class="text-3xl font-bold mb-8">{veranstaltungswidgetData.integration.title}</h2>
+      
+      <div class="space-y-6">
+        {veranstaltungswidgetData.integration.steps.map((step) => (
+          <Card key={step.number} className="border-l-4 border-l-bayern-himmelblau max-w-(--breakpoint-lg)">
+            <CardHeader>
+              <div class="flex items-start gap-4">
+                <div class="flex h-10 w-10 items-center justify-center rounded-full bg-bayern-himmelblau text-white font-bold text-lg shrink-0">
+                  {step.number}
+                </div>
+                <div class="flex-1">
+                  <CardTitle className="text-lg">{step.title}</CardTitle>
+                  <CardDescription className="mt-2">{step.description}</CardDescription>
+                </div>
+              </div>
+            </CardHeader>
+          </Card>
+        ))}
+      </div>
+
+      <!-- Privacy Notice Section -->
+      <section class="my-20">
+        <h2 class="text-3xl font-bold mb-8">{veranstaltungswidgetData.privacyNotice.title}</h2>
+        
+        <PrivacyNoticeAccordion
+          client:load
+          content={veranstaltungswidgetData.privacyNotice.content}
+          textProposal={veranstaltungswidgetData.privacyNotice.textProposal}
+          privacyLink={veranstaltungswidgetData.privacyNotice.privacyLink}
+        />
+      </section>
+    </section>
+
+    <!-- Use-Case Section -->
+    <section class="mb-20">
+      <h2 class="text-3xl font-bold mb-8">Use-Case</h2>
+      
+      <div class="bg-card/50">
+        <div class="flex items-center gap-4 mb-6">
+          <Image
+            src={LibreLogo}
+            alt="Lindau & Bregenz Logo"
+            class="h-12 w-16 rounded-md border border-gray-300 bg-gray-50 px-2 dark:border-gray-700"
+          />
+          <h3 class="text-2xl font-bold">
+            <a href="https://www.libre-bodensee.com" target="_blank" rel="noopener noreferrer" class="text-bayern-himmelblau hover:underline">
+              Webseite von Lindau & Bregenz
+            </a>
+          </h3>
+        </div>
+        
+        <div class="space-y-4 mb-6">
+          <p class="text-muted-foreground">
+            Das Veranstaltungswidget findet bereits Anwendung auf der Webseite
+            <a href="https://www.libre-bodensee.com/events" target="_blank" rel="noopener noreferrer" class="text-bayern-himmelblau hover:underline">
+              libre-bodensee
+            </a>
+            – ein gemeinsamer Veranstaltungskalender der Destinationen Lindau und Bregenz.
+          </p>
+          <p class="text-muted-foreground">
+            Das Widget greift stets auf die aktuellen Veranstaltungsdaten aus der BayernCloud Tourismus zu und muss daher nicht weiter gepflegt werden.
+          </p>
+          <p class="text-muted-foreground">
+            Das spart nicht nur Zeit, sondern gewährleistet auch, dass das Veranstaltungswidget immer auf dem neuesten Stand ist.
+          </p>
+        </div>
+        
+        <div class="mb-4">
+          <Image
+            src={Lindau_Bregenz_Use_Case}
+            alt="Lindau & Bregenz Use Case"
+            class="w-full rounded-md border border-gray-300 dark:border-gray-700"
+          />
+        </div>
+        <p class="text-right text-xs text-muted-foreground">
+          Einbindung auf <a href="https://www.libre-bodensee.com/events" target="_blank" rel="noopener noreferrer" class="hover:underline">libre-bodensee.com Webseite</a> (Stand 09.09.2024)
+        </p>
+      </div>
+    </section>
+
+    <!-- Quality Improvement Section -->
+    <section class="rounded-lg border border-border bg-linear-to-r from-bayern-himmelblau/5 to-bayern-royalblau/5 p-8">
+      <h2 class="text-2xl font-bold mb-4">{veranstaltungswidgetData.improvement.title}</h2>
+      <p class="text-muted-foreground leading-relaxed" set:html={veranstaltungswidgetData.improvement.content}></p>
+    </section>
+
+    <!-- Footer -->
+    <PageFooter />
+  </div>
+</RootLayout>

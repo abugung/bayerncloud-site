@@ -1,0 +1,126 @@
+name: bayerncloud.digital GitHub Actions
+on:
+  push:
+    branches:
+      - main
+  # Lets a deploy be started by hand from the Actions tab ("Run workflow"), for
+  # example after a secret or variable changed and there is nothing to commit.
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+env:
+  SSH_PATH: /home/baytm/Docker/bayerncloud-digital/
+jobs:
+  build-job:
+    runs-on: ubuntu-latest
+    env:
+      IMAGE_NAME_ASTRO: bayerncloud-digital/astro
+    steps:
+      - name: Log in to the Container registry
+        uses: docker/login-action@650006c6eb7dba73a995cc03b0b2d7f5ca915bee # v4.2.0
+        with:
+          registry: ${{ secrets.REGISTRY }}
+          username: ${{ secrets.REGISTRY_USER }}
+          password: ${{ secrets.REGISTRY_PASSWORD }}
+
+      - name: Checkout repository
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+
+      - name: Create remote directory
+        uses: appleboy/ssh-action@0ff4204d59e8e51228ff73bce53f80d53301dee2 # v1.2.5
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USER }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          port: ${{ secrets.SSH_PORT }}
+          script: |
+            mkdir -p ${{ env.SSH_PATH }}
+
+      - name: Copy docker-compose.prod.yml
+        uses: appleboy/scp-action@ff85246acaad7bdce478db94a363cd2bf7c90345 # v1.0.0
+        with:
+          source: docker-compose.prod.yml
+          target: ${{ env.SSH_PATH }}
+          host: ${{ secrets.SSH_HOST }}
+          port: ${{ secrets.SSH_PORT }}
+          username: ${{ secrets.SSH_USER }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+
+      # Astro inlines these at build time (see Dockerfile), so the app does not
+      # read this file today. It is written anyway so the server always has the
+      # current values, and a later switch to runtime env needs no change here.
+      - name: Create .env file on server
+        uses: appleboy/ssh-action@0ff4204d59e8e51228ff73bce53f80d53301dee2 # v1.2.5
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USER }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          port: ${{ secrets.SSH_PORT }}
+          script: |
+            umask 077
+            cat > ${{ env.SSH_PATH }}.env << 'EOF'
+            VITE_APP_BASE_URL=${{ vars.VITE_APP_BASE_URL || 'https://bayerncloud.digital' }}
+            BCT_API_TOKEN=${{ secrets.BCT_API_TOKEN }}
+            TURNSTILE_SITEKEY=${{ vars.TURNSTILE_SITEKEY }}
+            TURNSTILE_SECRET_KEY=${{ secrets.TURNSTILE_SECRET_KEY }}
+            SMTP_HOST=${{ secrets.SMTP_HOST }}
+            SMTP_USER=${{ secrets.SMTP_USER }}
+            SMTP_PASSWORD=${{ secrets.SMTP_PASSWORD }}
+            EOF
+            chmod 600 ${{ env.SSH_PATH }}.env
+
+      - name: astro metadata (tags, labels)
+        id: meta_astro
+        uses: docker/metadata-action@80c7e94dd9b9319bd5eb7a0e0fe9291e23a2a2e9 # v6.1.0
+        with:
+          images: ${{ secrets.REGISTRY }}/${{ env.IMAGE_NAME_ASTRO }}
+          tags: |
+            latest
+            type=sha,prefix={{branch}}-
+
+      - name: Build astro image
+        uses: docker/build-push-action@f9f3042f7e2789586610d6e8b85c8f03e5195baf # v7.2.0
+        with:
+          context: ./
+          file: ./Dockerfile
+          push: true
+          tags: ${{ steps.meta_astro.outputs.tags }}
+          labels: ${{ steps.meta_astro.outputs.labels }}
+          # Not secret: these end up in the HTML or are plain URLs/hosts.
+          build-args: |
+            VITE_APP_BASE_URL=${{ vars.VITE_APP_BASE_URL || 'https://bayerncloud.digital' }}
+            TURNSTILE_SITEKEY=${{ vars.TURNSTILE_SITEKEY }}
+            SMTP_HOST=${{ secrets.SMTP_HOST }}
+            SMTP_USER=${{ secrets.SMTP_USER }}
+          # Build secrets, not build args: they must not show up in the image
+          # metadata or `docker history`.
+          secrets: |
+            bct_api_token=${{ secrets.BCT_API_TOKEN }}
+            smtp_password=${{ secrets.SMTP_PASSWORD }}
+            turnstile_secret_key=${{ secrets.TURNSTILE_SECRET_KEY }}
+          no-cache: true
+          pull: true
+
+      - name: Logout Docker
+        if: always()
+        run: docker logout ${{ secrets.REGISTRY }}
+
+  deploy-job:
+    needs: [build-job]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Executing remote ssh commands...
+        uses: appleboy/ssh-action@0ff4204d59e8e51228ff73bce53f80d53301dee2 # v1.2.5
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USER }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          port: ${{ secrets.SSH_PORT }}
+          script: |
+            echo "${{ secrets.REGISTRY_PASSWORD }}" | docker login -u ${{ secrets.REGISTRY_USER }} --password-stdin ${{ secrets.REGISTRY }}
+            docker compose -f ${{ env.SSH_PATH }}docker-compose.prod.yml pull
+            docker compose -f ${{ env.SSH_PATH }}docker-compose.prod.yml up -d --remove-orphans
+            docker logout ${{ secrets.REGISTRY }}

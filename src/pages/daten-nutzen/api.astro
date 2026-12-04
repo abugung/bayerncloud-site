@@ -1,0 +1,110 @@
+---
+import SwaggerDocs from '@/components/swagger/SwaggerDocs.astro';
+import RootLayout from '@/layouts/RootLayout.astro';
+import PageLayout from '@/layouts/PageLayout.astro';
+import { ArrowRight } from 'lucide-react';
+
+export const prerender = true;
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "BayernCloud Tourismus API",
+  "description": "Die API der BayernCloud Tourismus für den Zugriff auf touristische Daten in Bayern.",
+  "url": `${Astro.url.origin}/daten-nutzen/api`,
+  "applicationCategory": "DataAPI",
+  "operatingSystem": "Web"
+};
+---
+
+<RootLayout 
+  title='API' 
+  description='Erkunden Sie die Endpoints der BayernCloud Tourismus API.'
+  canonical={`${Astro.url.origin}/daten-nutzen/api`}
+  structuredData={structuredData}
+>
+  <PageLayout title='API Dokumentation' heading='API Dokumentation' subheading=''>
+    <p class="text-xl text-muted-foreground leading-relaxed mb-12">Erkunden Sie die Endpoints der BayernCloud Tourismus API.</p>
+    
+    <SwaggerDocs />
+  </PageLayout>
+</RootLayout>
+
+<style lang='scss' is:inline>
+  #swagger-ui {
+    font-family: 'museo-sans', sans-serif !important;
+    margin-top: -1rem;
+    .wrapper {
+      max-width: unset;
+      .btn {
+        &.authorize {
+          padding-left: 10px;
+          padding-right: 10px;
+          margin-right: 0;
+          margin-left: 0;
+          > span {
+            padding-right: 10px;
+          }
+        }
+      }
+    }
+    .information-container {
+      padding: 0;
+      max-width: unset;
+      padding-top: 0 !important;
+      .title {
+        font-family: 'museo-slab', serif;
+        color: #008cef;
+        font-weight: 700;
+      }
+      .info {
+        h2 {
+          font-size: 44px;
+          margin-top: 30px;
+        }
+        .description {
+          .renderedMarkdown {
+            > p {
+              line-height: 1.5 !important;
+              font-family: 'museo-sans', sans-serif !important;
+              font-size: 1.125rem !important;
+              a {
+                font-size: 1.125rem !important;
+              }
+            }
+          }
+        }
+        .title {
+          line-height: 1;
+        }
+      }
+    }
+    .scheme-container {
+      > .wrapper {
+        align-items: flex-end;
+        > div {
+          flex: 1;
+          .servers {
+            min-height: 34px;
+          }
+        }
+        .auth-btn-wrapper {
+          gap: 30px;
+          margin-top: 50px;
+        }
+        .dialog-ux {
+          .backdrop-ux {
+            background: rgba(220, 220, 220, 0.4);
+          }
+        }
+      }
+    }
+  }
+  @media only screen and (max-width: 560px) {
+    #swagger-ui {
+      .renderedMarkdown {
+        display: none;
+      }
+    }
+  }
+</style>

@@ -1,0 +1,32 @@
+node_modules
+dist
+.astro
+.git
+.gitignore
+.github
+.env
+.env.*
+.DS_Store
+.vscode
+.zed
+.idea
+.agents
+.claude
+.codex
+.opencode
+.mcp.json
+
+# Docker files themselves
+Dockerfile
+docker-compose*.yml
+
+# Dev, test and docs files not needed for the build
+docs-ai
+scripts
+test
+test-results
+playwright-report
+playwright_report
+playwright*.config.js
+package-lock.json
+README.md

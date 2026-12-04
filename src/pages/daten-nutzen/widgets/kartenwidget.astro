@@ -1,0 +1,305 @@
+---
+import { Image } from 'astro:assets';
+import RootLayout from '@/layouts/RootLayout.astro';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import PageFooter from '@/components/shared/layout/PageFooter.astro';
+import { DatasetSelectionTabs } from '@/components/widgets/entdeckerwidget/DatasetSelectionTabs';
+import { WidgetConfigTabsWithImages } from '@/components/widgets/entdeckerwidget/WidgetConfigTabsWithImages';
+import { PrivacyNoticeAccordion } from '@/components/widgets/entdeckerwidget/PrivacyNoticeAccordion';
+import { kartenwidgetData } from '@/data/kartenwidget';
+import { Map, Search, RotateCw, Smartphone, AlertTriangle } from 'lucide-react';
+import MapComponentV3 from '@/components/map/MapComponentV3.astro';
+
+// Widget screenshot
+import posterWidgetMap from '@/images/kartenwidget/kartenwidget-screenshot.webp';
+
+// Use-case images and logos
+import BlauerGockel from '@/images/blauer-gockel.svg';
+import ErlebeBayern_Color from '@/images/logo-bayern-rgb.svg';
+import ErlebeBayern_White from '@/images/logo-bayern-white.svg';
+import punkt4_1 from '@/images/kartenwidget/widget-map_punkt4_1.png';
+import punkt4_2 from '@/images/kartenwidget/widget-map_punkt4_2.png';
+
+// Configuration images
+import configBild1 from '@/images/kartenwidget/Map1.png';
+import configBild2 from '@/images/kartenwidget/Map2.png';
+import configBild3 from '@/images/kartenwidget/Map3.png';
+import configBild4 from '@/images/kartenwidget/Map4.png';
+import configBild5 from '@/images/kartenwidget/Map5.png';
+import configBild6 from '@/images/kartenwidget/Map6.png';
+
+const configImages = [configBild1, configBild2, configBild3, configBild4, configBild5, configBild6];
+
+// Icon mapping
+const iconMap: Record<string, any> = {
+  Map,
+  Search,
+  RotateCw,
+  Smartphone,
+};
+
+const getIcon = (iconName: string) => iconMap[iconName];
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Karten-Widget",
+  "description": "Widget zur Integration von touristischen Daten auf interaktiven Karten",
+  "url": `${Astro.url.origin}/daten-nutzen/widgets/kartenwidget`,
+  "applicationCategory": "Widget"
+};
+---
+
+<RootLayout 
+  title="Karten-Widget" 
+  description="Entdecken Sie das Karten-Widget: Ein vielseitiges Tool zur Integration von BayernCloud Tourismus Daten in Ihre Webseite. Erfahren Sie mehr über die Funktionen, Konfiguration und Integrationsmöglichkeiten dieses benutzerfreundlichen Widgets."
+  canonical={`${Astro.url.origin}/daten-nutzen/widgets/kartenwidget`}
+  structuredData={structuredData}
+>
+  <div class="">
+    <!-- Header -->
+    <h1 class="text-4xl font-bold mb-2">{kartenwidgetData.overview.title}</h1>
+    <p class="text-xl text-muted-foreground mb-12">{kartenwidgetData.overview.subtitle}</p>
+    <p class="text-lg text-muted-foreground mb-8 leading-relaxed">
+      {kartenwidgetData.overview.description}
+    </p>
+
+    <!-- Use Cases Section -->
+    <section class="mb-20">
+      <h2 class="text-3xl font-bold mb-8">Anwendungsmöglichkeiten</h2>
+      <div class="grid gap-6 md:grid-cols-2 2xl:grid-cols-4">
+        {kartenwidgetData.useCases.map((useCase) => {
+          const IconComponent = getIcon(useCase.icon);
+          return (
+            <Card className="transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
+              <CardHeader>
+                {IconComponent && <IconComponent className="text-bayern-himmelblau mb-4" size={32} />}
+                <CardTitle>{useCase.title}</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p class="text-base text-muted-foreground">{useCase.description}</p>
+              </CardContent>
+            </Card>
+          );
+        })}
+      </div>
+    </section>
+
+    <!-- Video Section -->
+    <section class="mb-20">
+      <div class="relative max-w-(--breakpoint-lg)">
+        <video controls poster={posterWidgetMap.src} class="rounded-lg shadow-lg w-full">
+          <source src="/widgets/widget-map.webm" type="video/webm" />
+          <source src="/widgets/widget-map.mp4" type="video/mp4" />
+        </video>
+      </div>
+    </section>
+
+    <!-- Configuration Section -->
+    <section class="mb-20">
+      <h2 class="text-3xl font-bold mb-8">{kartenwidgetData.configuration.endpoint.title}</h2>
+      
+      <!-- Endpoint Config -->
+      <div class="mb-16">
+        <p class="text-lg mb-4 mt-8">{kartenwidgetData.configuration.endpoint.description}</p>
+        <div class="rounded-lg bg-muted/60 p-4 mb-6">
+          <p class="text-base font-semibold mb-2 flex items-center gap-2">
+            <AlertTriangle className="text-yellow-600" size={18} />
+            Anforderung
+          </p>
+          <p class="text-base">{kartenwidgetData.configuration.endpoint.requirement}</p>
+          <p class="text-base"><a href="/kontakt" class="text-bayern-himmelblau hover:underline">{kartenwidgetData.configuration.endpoint.contact}</a></p>
+        </div>
+
+        <h3 class="text-xl font-bold mb-6">{kartenwidgetData.configuration.endpoint.sections[0].title}</h3>
+        <p class="text-muted-foreground mb-4">
+          {kartenwidgetData.configuration.endpoint.sections[0].description}
+        </p>
+        <p class="text-sm italic mb-6" set:html={kartenwidgetData.configuration.endpoint.sections[0].intro}></p>
+
+        <DatasetSelectionTabs client:load options={kartenwidgetData.configuration.endpoint.sections[0].options} />
+      </div>
+
+      <!-- Widget Configuration -->
+      <h3 class="text-3xl font-bold mb-8">{kartenwidgetData.configuration.widget.title}</h3>
+      
+      <div>
+        <WidgetConfigTabsWithImages client:load tabs={kartenwidgetData.configuration.widget.tabs} images={configImages} />
+      </div>
+    </section>
+
+    <!-- Integration Section -->
+    <section class="mb-20">
+      <h2 class="text-3xl font-bold mb-8">{kartenwidgetData.integration.title}</h2>
+      
+      <div class="space-y-6">
+        {kartenwidgetData.integration.steps.map((step) => (
+          <Card key={step.number} className="border-l-4 border-l-bayern-himmelblau max-w-(--breakpoint-lg)">
+            <CardHeader>
+              <div class="flex items-start gap-4">
+                <div class="flex h-10 w-10 items-center justify-center rounded-full bg-bayern-himmelblau text-white font-bold text-lg shrink-0">
+                  {step.number}
+                </div>
+                <div class="flex-1">
+                  <CardTitle className="text-lg">{step.title}</CardTitle>
+                  <CardDescription className="mt-2">{step.description}</CardDescription>
+                </div>
+              </div>
+            </CardHeader>
+          </Card>
+        ))}
+      </div>
+    </section>
+
+    <!-- Privacy Notice Section -->
+    <section class="mb-20">
+      <h2 class="text-3xl font-bold mb-8">{kartenwidgetData.privacyNotice.title}</h2>
+      
+      <PrivacyNoticeAccordion
+        client:load
+        content={kartenwidgetData.privacyNotice.content}
+        textProposal={kartenwidgetData.privacyNotice.textProposal}
+        privacyLink={kartenwidgetData.privacyNotice.privacyLink}
+      />
+    </section>
+
+    <!-- Use-Cases Section -->
+    <section class="mb-20">
+      <h2 class="text-3xl font-bold mb-8">Use-Cases</h2>
+      
+      <div class="space-y-16">
+        <!-- Live-Demo -->
+        <div class="bg-card/50">
+          <div class="flex items-center gap-4 mb-6">
+            <Image
+              src={ErlebeBayern_Color}
+              alt="Live-Demo Kartenwidget Logo"
+              class="h-12 w-12 rounded-md dark:hidden"
+            />
+            <Image
+              src={ErlebeBayern_White}
+              alt="Live-Demo Kartenwidget Logo"
+              class="h-12 w-12 rounded-md hidden dark:inline"
+            />
+            <h3 class="text-2xl font-bold text-bayern-himmelblau">Live-Demo Kartenwidget</h3>
+          </div>
+          <p class="text-muted-foreground mb-6">
+            Testet die Funktionen des Kartenwidget direkt in unserer Live-Demo.
+          </p>
+          <div class="rounded-lg overflow-hidden shadow-md">
+            <MapComponentV3 />
+          </div>
+          <p class="mt-4 text-right text-xs text-muted-foreground">
+            Live-Demo Kartenwidget (Stand 24.02.2025)
+          </p>
+        </div>
+
+        <!-- Blauer Gockel -->
+        <div class="bg-card/50">
+          <div class="flex items-center gap-4 mb-6">
+            <Image
+              src={BlauerGockel}
+              alt="Blauer Gockel Logo"
+              class="h-10 w-10 rounded-md"
+            />
+            <h3 class="text-2xl font-bold">
+              <a href="https://www.blauergockel.de/ferienhof/beim-hoelzl-lenggries-0762#eobuchung-dv-map" target="_blank" rel="noopener noreferrer" class="text-bayern-himmelblau hover:underline">
+                Webseite des Blauen Gockel – Bauernhof- und Landurlaub e.V.
+              </a>
+            </h3>
+          </div>
+          <p class="text-muted-foreground mb-4">
+            Das Kartenwidget findet bereits Anwendung auf der Webseite des Blauen Gockel, um Attraktionen und Touren in der Nähe der Unterkünfte anzuzeigen.
+          </p>
+          <p class="text-muted-foreground mb-4">
+            Es greift stets auf die aktuellen Daten aus der BayernCloud Tourismus zu und muss daher nicht weiter gepflegt werden.
+          </p>
+          <p class="text-muted-foreground mb-6">
+            Das spart nicht nur Zeit, sondern gewährleistet auch, dass das Karten-Widget immer auf dem neuesten Stand ist.
+          </p>
+          <div class="mb-4">
+            <Image
+              src={punkt4_1}
+              alt="Blauer Gockel Einbindung"
+              class="w-full rounded-md border border-gray-300 dark:border-gray-700"
+            />
+          </div>
+          <p class="text-right text-xs text-muted-foreground">
+            Einbindung auf der Blauen Gockel Webseite (Stand 15.03.2024)
+          </p>
+        </div>
+
+        <!-- erlebe.bayern -->
+        <div class="bg-card/50">
+          <div class="flex items-center gap-4 mb-6">
+            <Image
+              src={ErlebeBayern_Color}
+              alt="Erlebe.Bayern Logo"
+              class="h-12 w-12 rounded-md dark:hidden"
+            />
+            <Image
+              src={ErlebeBayern_White}
+              alt="Erlebe.Bayern Logo"
+              class="h-12 w-12 rounded-md hidden dark:inline"
+            />
+            <h3 class="text-2xl font-bold">
+              <a href="https://erlebe.bayern" target="_blank" rel="noopener noreferrer" class="text-bayern-himmelblau hover:underline">
+                Integration auf erlebe.bayern
+              </a>
+            </h3>
+          </div>
+          <p class="text-muted-foreground mb-6">
+            Kürzlich wurden auch die ersten Einbindungen auf erlebe.bayern implementiert. Dort wurden Informationsseiten zu verschiedenen Ausflugszielen in Bayern mit der interaktiven Karte ergänzt.
+          </p>
+          <h4 class="font-semibold mb-3">Beispiele:</h4>
+          <ul class="list-disc pl-6 mb-8 text-muted-foreground space-y-2">
+            <li>
+              <a href="https://erlebe.bayern/listicles/schloesser" target="_blank" rel="noopener noreferrer" class="text-bayern-himmelblau hover:underline">
+                16 Schlösser in Bayern
+              </a>
+            </li>
+            <li>
+              <a href="https://erlebe.bayern/listicles/kuriose-museen" target="_blank" rel="noopener noreferrer" class="text-bayern-himmelblau hover:underline">
+                12 extravagante Museen
+              </a>
+            </li>
+            <li>
+              <a href="https://erlebe.bayern/listicles/thermen" target="_blank" rel="noopener noreferrer" class="text-bayern-himmelblau hover:underline">
+                13 Thermen in Bayern
+              </a>
+            </li>
+            <li>
+              <a href="https://erlebe.bayern/listicles/erlebnisbaeder" target="_blank" rel="noopener noreferrer" class="text-bayern-himmelblau hover:underline">
+                Erlebnisbad in Bayern – 7 Tipps
+              </a>
+            </li>
+            <li>
+              <a href="https://erlebe.bayern/listicles/sehenswuerdigkeiten-passau" target="_blank" rel="noopener noreferrer" class="text-bayern-himmelblau hover:underline">
+                Passau Sehenswürdigkeiten und Erlebnisse: 10 Tipps
+              </a>
+            </li>
+          </ul>
+          <div class="mb-4">
+            <Image
+              src={punkt4_2}
+              alt="erlebe.bayern Einbindung"
+              class="w-full rounded-md border border-gray-300 dark:border-gray-700"
+            />
+          </div>
+          <p class="text-right text-xs text-muted-foreground">
+            Einbindung auf <a href="https://erlebe.bayern" target="_blank" rel="noopener noreferrer" class="hover:underline">erlebe.bayern Webseite</a> (Stand 15.03.2024)
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quality Improvement Section -->
+    <section class="rounded-lg border border-border bg-linear-to-r from-bayern-himmelblau/5 to-bayern-royalblau/5 p-8">
+      <h2 class="text-2xl font-bold mb-4">{kartenwidgetData.improvement.title}</h2>
+      <p class="text-muted-foreground leading-relaxed" set:html={kartenwidgetData.improvement.content}></p>
+    </section>
+
+    <!-- Footer -->
+    <PageFooter />
+  </div>
+</RootLayout>

@@ -1,0 +1,74 @@
+---
+import RootLayout from "@/layouts/RootLayout.astro";
+import { datenpflegeStrategieContent } from "@/data/datenpflege-strategie-page";
+import PageFooter from "@/components/shared/layout/PageFooter.astro";
+import { DatenpflegeStrategieAccordion } from "@/components/shared/data-display/DatenpflegeStrategieAccordion";
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": datenpflegeStrategieContent.title,
+  "description": datenpflegeStrategieContent.description,
+  "url": `${Astro.url.origin}/daten-liefern/datenpflege/datenpflegestrategie`
+};
+---
+
+<RootLayout 
+  title={datenpflegeStrategieContent.title} 
+  description={datenpflegeStrategieContent.description}
+  canonical={`${Astro.url.origin}/daten-liefern/datenpflege/datenpflegestrategie`}
+  structuredData={structuredData}
+>
+  <div class="">
+    <!-- Hero Section -->
+    <div class="mb-12">
+      <h1 class="text-4xl font-bold mb-2">{datenpflegeStrategieContent.heroTitle}</h1>
+      <p class="text-sm text-muted-foreground mb-6 font-semibold tracking-wide">
+        {datenpflegeStrategieContent.heroSubtitle}
+      </p>
+    </div>
+
+    <!-- Introduction -->
+    <section class="mb-12 bg-muted/30">
+      <p class="text-lg leading-relaxed">
+        {datenpflegeStrategieContent.introduction}
+      </p>
+    </section>
+
+    <!-- Goals Section -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-semibold mb-6">Die folgenden Ziele verfolgt eine Datenpflegestrategie:</h2>
+      <div class="grid gap-4 md:grid-cols-2">
+        {
+          datenpflegeStrategieContent.goals.map((goal) => (
+            <div class="rounded-lg border p-6 hover:shadow-md transition-shadow">
+              <h3 class="font-semibold mb-2 text-primary">{goal.title}</h3>
+              <p class="text-sm text-muted-foreground">{goal.description}</p>
+            </div>
+          ))
+        }
+      </div>
+      <div class="mt-8 p-6 rounded-lg border border-blue-200 bg-blue-50/50 dark:border-blue-900/30 dark:bg-blue-950/20">
+        <p class="font-semibold mb-2 text-base">Hinweis:</p>
+        <p class="text-sm text-muted-foreground leading-relaxed">
+          {datenpflegeStrategieContent.goalsHint}
+        </p>
+      </div>
+    </section>
+
+    <!-- Process Steps -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-semibold mb-8">Der Prozess in 6 Schritten</h2>
+      <DatenpflegeStrategieAccordion client:load />
+    </section>
+
+    <!-- PDF Download Section -->
+    <section class="bg-blue-50 dark:bg-blue-950/20 rounded-lg p-6">
+      <a href={datenpflegeStrategieContent.pdfLink.url} class="text-blue-600 dark:text-blue-400 hover:underline font-semibold">
+        {datenpflegeStrategieContent.pdfLink.title}
+      </a>
+    </section>
+
+    <PageFooter />
+  </div>
+</RootLayout>
