@@ -2,7 +2,12 @@ import json
 import urllib.request
 
 # Hardcoded IDs from classification tree 32816428-4847-4b37-b534-9553c2ccaf6c
-# All except Parkplatz (d233c8f8-d8ec-4c40-99b5-f7193e1a19d3)
+# All except Parkplatz (d233c8f8-d8ec-4c40-99b5-f7193e1a19d3), das bewusst nicht
+# enthalten ist. Stand der Liste: 4. Dez. 2026.
+# Hinweis: "Barrierefrei" (49f12ae3-...) ist hier ein Konzept des Klassifizierungsbaums.
+# Das Merkmal "barrierefrei" im Schema BayernCloud Merkmale hat eine andere ID
+# (71c64a47-f969-497c-825b-b3408cb47891). Ob beide dasselbe Konzept meinen, ist offen.
+# Die Liste wird nur kommentiert, nicht geändert; Zählung: scripts/count_classification_ids.py
 ids = [
     "f879f996-89e5-471c-b053-08104146a1b3",  # Natur und Outdoor
     "4d08f549-ee88-4e5f-856d-050238289db8",  # Gewässer
