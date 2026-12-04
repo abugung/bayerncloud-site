@@ -9,13 +9,15 @@ import  DataImportsWithInfo  from '@/components/startpage/DataImportsWithInfo.as
 import { ContentScoresAll } from '@/components/startpage/ContentScoresAll';
 import PageFooter from '@/components/shared/layout/PageFooter.astro';
 
+const siteOrigin = Astro.site?.origin ?? Astro.url.origin;
+
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
   "name": "BayernCloud Tourismus",
   "description": "Zentrale Anlaufstelle für touristische Daten in Bayern",
-  "url": Astro.url.origin,
-  "logo": new URL("/bayern-cloud-logo/logo.png", Astro.url.origin).href,
+  "url": siteOrigin,
+  "logo": new URL("/bayern-cloud-logo/logo.png", siteOrigin).href,
   "areaServed": "Bavaria, Germany",
   "geo": {
     "@type": "GeoShape",
@@ -28,7 +30,7 @@ const structuredData = {
   title="Startseite" 
   description="Willkommen bei der BayernCloud Tourismus (BCT) – Ihrer zentralen Anlaufstelle für touristische Daten in Bayern. Entdecken Sie unsere umfangreiche Sammlung von Datenquellen, APIs und Tools, die Ihnen helfen, die vielfältigen Möglichkeiten des bayerischen Tourismussektors zu nutzen. Erfahren Sie mehr über unsere Mission, unsere Datenangebote und wie Sie von der BCT profitieren können."
   canonical={Astro.url.origin}
-  ogImage="/bayern-cloud-logo/logo.png"
+  ogImage="/og-image.png"
   structuredData={structuredData}
 >
 	<div>
