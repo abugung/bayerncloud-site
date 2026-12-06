@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 
 import logo from "@/images/only-bayern-logo.png";
+
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import {
   Sidebar,
@@ -35,6 +36,9 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar";
 import { getLink } from "@/lib/links-utils";
+
+// Original logo file served from public/ (no screenshot, transparent background).
+const HEADER_LOGO_SRC = "/bayern-cloud-logo/bayern-cloud-logo_light-b0999ce9.svg";
 
 interface Anleitung {
   title: string;
@@ -308,12 +312,22 @@ export function AppSidebar({ anleitungen = [], apiExamples = [], pathname = "", 
           <SidebarMenuItem>
             <SidebarMenuButton asChild className="h-auto py-2 group-data-[collapsible=icon]:p-0! group-data-[collapsible=icon]:size-auto!">
               <a href="/" className="no-underline! px-0!">
-                <div className="flex flex-row items-center gap-2 lg:gap-4">
-                  <img src={logo.src} alt="BayernCloud Tourismus Logo" className="logo size-10 shrink-0" />
-                  <div className="logo-text-wrap group-data-[collapsible=icon]:hidden">
-                    <span className="block text-xl font-bold text-bayern-royalblau dark:text-[whitesmoke]">BayernCloud</span>
-                    <span className="block mb-0! -mt-1 text-center text-lg! text-bayern-himmelblau dark:text-bayern-lichtblau">Tourismus</span>
-                  </div>
+                <div className="flex flex-row items-center">
+                  {/* Querformat-Logo (Bildmarke links, Schriftzug rechts), abgenommen in #36.
+                      Original-SVG, 3,52 : 1, bei 40 px Höhe 141 px breit. */}
+                  <img
+                    src={HEADER_LOGO_SRC}
+                    alt="BayernCloud Tourismus"
+                    width={141}
+                    height={40}
+                    className="logo-header h-10 w-auto shrink-0 group-data-[collapsible=icon]:hidden"
+                  />
+                  {/* Eingeklappte Seitenleiste: nur die Bildmarke */}
+                  <img
+                    src={logo.src}
+                    alt="BayernCloud Tourismus"
+                    className="logo-mark hidden size-10 shrink-0 group-data-[collapsible=icon]:block"
+                  />
                 </div>
               </a>
             </SidebarMenuButton>
